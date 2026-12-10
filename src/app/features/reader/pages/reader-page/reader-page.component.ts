@@ -623,8 +623,72 @@ export class ReaderPageComponent {
   }
 
   getVerseTokens(verse: Verse, lang: SupportedLanguage): WordToken[] {
-    const trans = verse.translations[lang] || verse.translations['pt'];
-    return trans.tokens || [];
+    const trans = verse?.translations?.[lang] || verse?.translations?.['pt'];
+    if (!trans || !trans.fullText) return [];
+
+    if (trans.tokens && trans.tokens.length > 1) {
+      return trans.tokens;
+    }
+
+    return this.splitTextToTokens(trans.fullText, lang);
+  }
+
+  splitTextToTokens(fullText: string, lang: SupportedLanguage): WordToken[] {
+    if (!fullText) return [];
+
+    if (lang === 'ja') {
+      try {
+        if (typeof Intl !== 'undefined' && (Intl as any).Segmenter) {
+          const segmenter = new (Intl as any).Segmenter('ja', { granularity: 'word' });
+          const segments = Array.from(segmenter.segment(fullText));
+          const result: WordToken[] = [];
+          let idx = 0;
+          for (const s of segments) {
+            const word = (s as any).segment.trim();
+            if (word.length > 0) {
+              result.push({
+                index: idx++,
+                rawWord: word,
+                conceptId: this.detectConcept(word, 'ja')
+              });
+            }
+          }
+          if (result.length > 0) return result;
+        }
+      } catch(e) {}
+
+      const parts = fullText.split(/([。、\s]+)/).filter(p => p.trim().length > 0);
+      return parts.map((w, idx) => ({
+        index: idx,
+        rawWord: w,
+        conceptId: this.detectConcept(w, 'ja')
+      }));
+    }
+
+    const words = fullText.split(/\s+/).filter(w => w.trim().length > 0);
+    return words.map((word, idx) => ({
+      index: idx,
+      rawWord: word,
+      conceptId: this.detectConcept(word, lang)
+    }));
+  }
+
+  private detectConcept(word: string, lang: SupportedLanguage): string | undefined {
+    const cleanWord = word.toLowerCase().replace(/[.,;:!?()""'']/g, '').trim();
+    if (!cleanWord || cleanWord.length < 2) return undefined;
+
+    const concepts = this.appState.concepts();
+    for (const cId in concepts) {
+      const c = concepts[cId];
+      const trans = c?.translations?.[lang];
+      if (trans && trans.word) {
+        const cWord = trans.word.toLowerCase().replace(/[.,;:!?()""'']/g, '').trim();
+        if (cleanWord === cWord || (cleanWord.length > 3 && cleanWord.includes(cWord))) {
+          return cId;
+        }
+      }
+    }
+    return undefined;
   }
 
   filteredVerses = computed(() => {

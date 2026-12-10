@@ -10,7 +10,18 @@ import { environment } from '../../../environments/environment';
 export class TursoBibleService {
   // Configuração das Credenciais do Turso via Environment
   private get tursoUrl(): string {
-    return environment.tursoUrl;
+    let url = (environment.tursoUrl || '').trim();
+    if (!url) return '';
+    if (url.startsWith('libsql://')) {
+      url = 'https://' + url.substring(9);
+    } else if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = 'https://' + url;
+    }
+    url = url.replace(/\/+$/, '');
+    if (!url.endsWith('/v2/pipeline')) {
+      url += '/v2/pipeline';
+    }
+    return url;
   }
 
   private get authToken(): string {
@@ -164,39 +175,41 @@ export class TursoBibleService {
     // Indexar Tokens por [verseId_language]
     const tokenGroupMap = new Map<string, WordToken[]>();
     for (const tok of tokensRows) {
-      const key = `${tok.verseId}_${tok.language}`;
+      const vId = tok.verseId || tok.verse_id;
+      const key = `${vId}_${tok.language}`;
       if (!tokenGroupMap.has(key)) {
         tokenGroupMap.set(key, []);
       }
       tokenGroupMap.get(key)!.push({
-        index: tok.tokenIndex,
-        rawWord: tok.rawWord,
-        romajiReading: tok.romajiReading || undefined,
-        furiganaReading: tok.furiganaReading || undefined,
-        conceptId: tok.conceptId || undefined
+        index: Number(tok.tokenIndex ?? tok.token_index ?? 0),
+        rawWord: tok.rawWord || tok.raw_word || '',
+        romajiReading: tok.romajiReading || tok.romaji_reading || undefined,
+        furiganaReading: tok.furiganaReading || tok.furigana_reading || undefined,
+        conceptId: tok.conceptId || tok.concept_id || undefined
       });
     }
 
     // Montar estrutura de Versículos
     for (const vRow of versesRows) {
-      if (!verseMap.has(vRow.id)) {
-        verseMap.set(vRow.id, {
-          id: vRow.id,
-          passageId: vRow.passageId,
-          chapter: vRow.chapter,
-          verseNumber: vRow.verseNumber,
+      const vId = vRow.id;
+      if (!verseMap.has(vId)) {
+        verseMap.set(vId, {
+          id: vId,
+          passageId: vRow.passageId || vRow.passage_id || 'gen-1-1-31',
+          chapter: Number(vRow.chapter || 1),
+          verseNumber: Number(vRow.verseNumber ?? vRow.verse_number ?? 1),
           translations: {} as any
         });
       }
 
-      const verse = verseMap.get(vRow.id)!;
+      const verse = verseMap.get(vId)!;
       const langKey = vRow.language as SupportedLanguage;
-      const tokKey = `${vRow.id}_${vRow.language}`;
+      const tokKey = `${vId}_${langKey}`;
 
       verse.translations[langKey] = {
         language: langKey,
-        versionName: vRow.versionName,
-        fullText: vRow.fullText,
+        versionName: vRow.versionName || vRow.version_name || '',
+        fullText: vRow.fullText || vRow.full_text || '',
         tokens: tokenGroupMap.get(tokKey) || []
       };
     }

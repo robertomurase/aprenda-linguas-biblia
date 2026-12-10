@@ -1,5 +1,5 @@
 export const environment = {
   production: false,
-  tursoUrl: 'libsql://aprenda-linguas-com-biblia-rmurase.aws-us-west-2.turso.io',
+  tursoUrl: 'https://aprenda-linguas-com-biblia-rmurase.aws-us-west-2.turso.io',
   tursoAuthToken: 'eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTY4NDYyNTMsImlkIjoiMDFhMjVjNjEtNzkwMS03ODEzLTk5ZmYtYzM5Mzg5YmQ1YTk1Iiwia2lkIjoiRUpvMm5ackw3V3JVMHZ3QW9pdXd0V2t1M29MUzMzZEVYSnhIVWhqUTVuNCIsInJpZCI6IjFlODBhNWFjLWY0MGMtNGRjYS1iYmI5LTRmM2U1MjE3NmMwZSJ9.SNuUEJyMjJ2H-JJ0CvpLd4g8gGKRb0bDOdePVMaXspjMy5qC3z72WNrvjtYP9ji7F3St43hYp4aAPHuAiMTLBg'
 };
