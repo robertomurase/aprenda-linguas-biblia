@@ -996,6 +996,34 @@ export class ReaderPageComponent {
       tokens = this.splitTextToTokens(trans.fullText, lang);
     }
 
+    if (lang !== 'ja') {
+      const singleWordTokens: WordToken[] = [];
+      let idx = 0;
+      for (const tok of tokens) {
+        const parts = tok.rawWord.split(/\s+/).filter(p => p.trim().length > 0);
+        for (const p of parts) {
+          singleWordTokens.push({
+            index: idx++,
+            rawWord: p,
+            conceptId: tok.conceptId ? tok.conceptId : this.detectConcept(p, lang)
+          });
+        }
+      }
+      tokens = singleWordTokens;
+    } else {
+      tokens.forEach(t => {
+        const [f, r] = this.getJapaneseReadings(t.rawWord);
+        if (f) t.furiganaReading = f;
+        if (r) t.romajiReading = r;
+      });
+    }
+
+    return tokens;
+  }
+
+  splitTextToTokens(trans.fullText, lang);
+    }
+
     if (lang === 'ja') {
       tokens.forEach(t => {
         const [f, r] = this.getJapaneseReadings(t.rawWord);
@@ -1068,16 +1096,16 @@ export class ReaderPageComponent {
   }
 
   private detectConcept(word: string, lang: SupportedLanguage): string | undefined {
-    const cleanWord = word.toLowerCase().replace(/[.,;:!?()""''「」。（）]/g, '').trim();
-    if (!cleanWord) return undefined;
+    const cleanWord = word.toLowerCase().replace(/[.,;:!?()""'']/g, '').trim();
+    if (!cleanWord || cleanWord.length < 2) return undefined;
 
     const concepts = this.appState.concepts();
     for (const cId in concepts) {
       const c = concepts[cId];
       const trans = c?.translations?.[lang];
       if (trans && trans.word) {
-        const cWord = trans.word.toLowerCase().replace(/[.,;:!?()""''「」。（）]/g, '').trim();
-        if (cleanWord === cWord || cleanWord.startsWith(cWord) || cWord.startsWith(cleanWord) || cleanWord.includes(cWord)) {
+        const cWord = trans.word.toLowerCase().replace(/[.,;:!?()""'']/g, '').trim();
+        if (cleanWord === cWord || (cleanWord.length > 3 && cleanWord.includes(cWord))) {
           return cId;
         }
       }
