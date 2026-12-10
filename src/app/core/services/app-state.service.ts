@@ -146,6 +146,16 @@ export class AppStateService {
     this.saveToStorage();
   }
 
+  toggleRomaji(): void {
+    this.showRomaji.set(!this.showRomaji());
+    this.saveToStorage();
+  }
+
+  toggleFurigana(): void {
+    this.showFurigana.set(!this.showFurigana());
+    this.saveToStorage();
+  }
+
   toggleVerseCompleted(verseId: string): void {
     const list = this.completedVerses();
     if (list.includes(verseId)) {
@@ -218,6 +228,8 @@ export class AppStateService {
       localStorage.setItem('biblia_studyLang', this.studyLang());
       localStorage.setItem('biblia_transLang', this.transLang());
       localStorage.setItem('biblia_viewMode', this.viewMode());
+      localStorage.setItem('biblia_showRomaji', JSON.stringify(this.showRomaji()));
+      localStorage.setItem('biblia_showFurigana', JSON.stringify(this.showFurigana()));
     } catch (e) {}
   }
 
@@ -234,6 +246,10 @@ export class AppStateService {
       if (tl) this.transLang.set(tl);
       const vm = localStorage.getItem('biblia_viewMode') as any;
       if (vm) this.viewMode.set(vm);
+      const sr = localStorage.getItem('biblia_showRomaji');
+      if (sr !== null) this.showRomaji.set(JSON.parse(sr));
+      const sf = localStorage.getItem('biblia_showFurigana');
+      if (sf !== null) this.showFurigana.set(JSON.parse(sf));
     } catch (e) {}
   }
 }

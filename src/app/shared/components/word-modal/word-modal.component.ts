@@ -286,23 +286,45 @@ export class WordModalComponent {
     const modal = this.appState.activeWordModal();
     if (!modal) return this.createDynamicConcept('', 'pt');
     const token = modal.token;
+    
+    // 1. Tentar id direto do token
     if (token.conceptId && CONCEPTS[token.conceptId]) {
       return CONCEPTS[token.conceptId];
     }
+
+    // 2. Busca inteligente para vincular partículas ao conceito base (ex: '神は' -> 'god')
+    const clean = token.rawWord.replace(/[.,;:!?()""''「」。（）]/g, '').trim();
+    for (const cId in CONCEPTS) {
+      const c = CONCEPTS[cId];
+      for (const l in c.translations) {
+        const w = c.translations[l as SupportedLanguage]?.word || '';
+        if (w && (clean === w || clean.startsWith(w) || w.startsWith(clean))) {
+          return c;
+        }
+      }
+    }
+
     return this.createDynamicConcept(token.rawWord, modal.lang, token);
   }
 
   createDynamicConcept(rawWord: string, lang: SupportedLanguage, token?: WordToken): Concept {
-    const wordClean = rawWord.replace(/[.,;!?:""'']/g, '').trim();
+    const wordClean = rawWord.replace(/[.,;!?:""''「」。（）]/g, '').trim();
+    const isJapanese = /[一-龯㐀-䮿ぁ-んァ-ン]/.test(wordClean);
+    
+    const ptWord = isJapanese ? 'Palavra em estudo' : wordClean;
+    const enWord = isJapanese ? 'Word in context' : wordClean;
+    const frWord = isJapanese ? 'Mot étudié' : wordClean;
+    const jaWord = token?.furiganaReading || wordClean || '単語';
+
     return {
       id: token?.conceptId || wordClean.toLowerCase() || 'vocabu-token',
-      rootNote: `Exegese Bíblica: Estudo da palavra '${wordClean}' em seu contexto textual original.`,
-      linguisticNote: token?.furiganaReading ? `${wordClean} (leitura: ${token.furiganaReading})` : `Vocabulário e construção gramatical para '${wordClean}'.`,
+      rootNote: `Exegese Bíblica: Análise textual da palavra '${wordClean}' em seu contexto original.`,
+      linguisticNote: token?.furiganaReading ? `${wordClean} (leitura: ${token.furiganaReading})` : `Estudo gramatical de '${wordClean}'.`,
       translations: {
-        pt: { word: wordClean || 'Palavra', ipa: '', partOfSpeech: 'Vocabulário / Gramática', meaning: `Significado e uso bíblico de '${wordClean}' no texto.` },
-        en: { word: wordClean || 'Word', ipa: '', partOfSpeech: 'Vocabulary / Grammar', meaning: `Biblical usage and contextual meaning of '${wordClean}'.` },
-        ja: { word: token?.furiganaReading || wordClean || '単語', pronunciation: token?.romajiReading || '', ipa: '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${wordClean}' no contexto da passagem.` },
-        fr: { word: wordClean || 'Mot', ipa: '', partOfSpeech: 'Vocabulaire / Grammaire', meaning: `Sens biblique et grammatical de '${wordClean}'.` }
+        pt: { word: ptWord, ipa: '', partOfSpeech: 'Vocabulário / Gramática', meaning: `Significado e uso bíblico de '${wordClean}' no texto.` },
+        en: { word: enWord, ipa: '', partOfSpeech: 'Vocabulary / Grammar', meaning: `Biblical usage and contextual meaning of '${wordClean}'.` },
+        ja: { word: jaWord, pronunciation: token?.romajiReading || '', ipa: '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${wordClean}' no contexto da passagem.` },
+        fr: { word: frWord, ipa: '', partOfSpeech: 'Vocabulaire / Grammaire', meaning: `Sens biblique et grammatical de '${wordClean}'.` }
       }
     };
   }
