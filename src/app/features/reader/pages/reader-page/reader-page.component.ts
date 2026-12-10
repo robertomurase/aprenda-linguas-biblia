@@ -1005,7 +1005,7 @@ export class ReaderPageComponent {
           singleWordTokens.push({
             index: idx++,
             rawWord: p,
-            conceptId: tok.conceptId ? tok.conceptId : this.detectConcept(p, lang)
+            conceptId: this.detectConcept(p, lang)
           });
         }
       }
@@ -1082,7 +1082,8 @@ export class ReaderPageComponent {
   }
 
   private detectConcept(word: string, lang: SupportedLanguage): string | undefined {
-    const cleanWord = word.toLowerCase().replace(/[.,;:!?()""'']/g, '').trim();
+    let cleanWord = word.toLowerCase().replace(/[.,;:!?()"''«»「」『』\u3001\u3002、。]/g, '').trim();
+    cleanWord = cleanWord.replace(/^(l'|d'|n'|j'|s'|c'|t'|m'|qu'|l’|d’)/i, '').trim();
     if (!cleanWord || cleanWord.length < 2) return undefined;
 
     const concepts = this.appState.concepts();
@@ -1090,8 +1091,9 @@ export class ReaderPageComponent {
       const c = concepts[cId];
       const trans = c?.translations?.[lang];
       if (trans && trans.word) {
-        const cWord = trans.word.toLowerCase().replace(/[.,;:!?()""'']/g, '').trim();
-        if (cleanWord === cWord || (cleanWord.length > 3 && cleanWord.includes(cWord))) {
+        let cWord = trans.word.toLowerCase().replace(/[.,;:!?()"''«»「」『』\u3001\u3002、。]/g, '').trim();
+        cWord = cWord.replace(/^(l'|d'|n'|j'|s'|c'|t'|m'|qu'|l’|d’)/i, '').trim();
+        if (cleanWord === cWord) {
           return cId;
         }
       }
