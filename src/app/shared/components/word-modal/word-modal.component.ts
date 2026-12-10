@@ -290,7 +290,7 @@ export const GENESIS_DICTIONARY: Record<string, any> = {
     pt: { word: 'Deus', ipa: '/ˈdewʃ/', partOfSpeech: 'Substantivo Próprio', meaning: 'O Ser Supremo, Criador e Sustentador do universo.' },
     en: { word: 'God', ipa: '/ɡɒd/', partOfSpeech: 'Proper Noun', meaning: 'The Supreme Creator and Sovereign.' },
     ja: { word: '神', pronunciation: 'Kami', ipa: 'kami', partOfSpeech: 'Substantivo Próprio', meaning: 'O Criador Divino e Supremo.' },
-    fr: { word: 'Dieu', ipa: '/djø/', partOfSpeech: 'Nom propre', meaning: 'L\'Être Suprême et Créateur.' },
+    fr: { word: 'Dieu', ipa: '/djø/', partOfSpeech: 'Nom propre', meaning: "L'Être Suprême et Créateur." },
     rootNote: 'Heb: אֱלֹהִים (Elohim) - Deus em majestade. Grk: Θεός (Theos).',
     linguisticNote: '神 (Kami) = Ideograma supremo para a Divindade Criadora.'
   },
@@ -298,7 +298,7 @@ export const GENESIS_DICTIONARY: Record<string, any> = {
     pt: { word: 'Deus', ipa: '/ˈdewʃ/', partOfSpeech: 'Substantivo Próprio + Partícula', meaning: 'O Ser Supremo, Criador e Sustentador (como sujeito da ação).' },
     en: { word: 'God', ipa: '/ɡɒd/', partOfSpeech: 'Proper Noun + Particle', meaning: 'The Supreme Creator as subject of the sentence.' },
     ja: { word: '神は', pronunciation: 'Kami wa', ipa: 'kami wa', partOfSpeech: 'Substantivo + Partícula (は)', meaning: 'Deus, o sujeito soberano que realiza a criação.' },
-    fr: { word: 'Dieu', ipa: '/djø/', partOfSpeech: 'Nom propre + Particule', meaning: 'Dieu en tant que sujet de l\'action créatrice.' },
+    fr: { word: 'Dieu', ipa: '/djø/', partOfSpeech: 'Nom propre + Particule', meaning: "Dieu en tant que sujet de l'action créatrice." },
     rootNote: 'Heb: אֱלֹהִים (Elohim) - Deus em majestade. Grk: Θεός (Theos).',
     linguisticNote: '神 (Kami: Deus) + は (wa: partícula indicadora de tópico/sujeito).'
   },
@@ -346,7 +346,7 @@ export const GENESIS_DICTIONARY: Record<string, any> = {
     pt: { word: 'vazia', ipa: '/va.ˈzi.ɐ/', partOfSpeech: 'Expressão Adjetiva', meaning: 'Ausência total de vida ou habitantes primordiais.' },
     en: { word: 'empty', ipa: '/ˈɛmp.ti/', partOfSpeech: 'Adjective Phrase', meaning: 'Void, unfilled and uninhabited.' },
     ja: { word: '何もなかった', pronunciation: 'Nani mo nakatta', ipa: 'nani mo nakatta', partOfSpeech: 'Expressão', meaning: 'Vazio de vida e de habitantes.' },
-    fr: { word: 'vide', ipa: '/vid/', partOfSpeech: 'Adjectif', meaning: 'Dénué de vie et d\'habitants.' },
+    fr: { word: 'vide', ipa: '/vid/', partOfSpeech: 'Adjectif', meaning: "Dénué de vie et d'habitants." },
     rootNote: 'Heb: בֹּהוּ (Bohu) - vazio primordial. Grk: ἀκατασκεύαστος (akataskeuastos).',
     linguisticNote: '何も (nani mo: nada) + なかった (nakatta: não havia).'
   },
@@ -354,21 +354,21 @@ export const GENESIS_DICTIONARY: Record<string, any> = {
     pt: { word: 'trevas', ipa: '/ˈtɾɛ.vɐʃ/', partOfSpeech: 'Substantivo + Partícula', meaning: 'Escuridão profunda cobrindo o abismo primordial.' },
     en: { word: 'darkness', ipa: '/ˈdɑːk.nɪs/', partOfSpeech: 'Noun + Particle', meaning: 'Deep darkness over the surface of the deep.' },
     ja: { word: 'やみが', pronunciation: 'Yami ga', ipa: 'yami ga', partOfSpeech: 'Substantivo + Partícula (が)', meaning: 'A escuridão primordial.' },
-    fr: { word: 'ténèbres', ipa: '/te.nɛbʁ/', partOfSpeech: 'Nom pluriel', meaning: 'L\'obscurité profonde première.' },
+    fr: { word: 'ténèbres', ipa: '/te.nɛbʁ/', partOfSpeech: 'Nom pluriel', meaning: "L'obscurité profonde première." },
     rootNote: 'Heb: חֹשֶׁךְ (Choshek) - escuridão primordial. Grk: σκότος (skotos).',
     linguisticNote: 'やみ (yami: trevas) + が (ga: partícula de sujeito).'
   },
   '大水の': {
     pt: { word: 'do abismo', ipa: '/du a.ˈbiz.mu/', partOfSpeech: 'Substantivo + Preposição', meaning: 'As águas profundas do abismo primordial.' },
     en: { word: 'of the deep', ipa: '/ɒv ðə diːp/', partOfSpeech: 'Noun Phrase', meaning: 'The primordial deep water abyss.' },
-    ja: { word: '大水の', pronunciation: 'Ōmizu no', ipa: 'ōmizu no', partOfSpeech: 'Substantivo + Partícula (の)', meaning: 'Do grande abismo d\'água.' },
-    fr: { word: 'de l\'abîme', ipa: '/də l a.bim/', partOfSpeech: 'Nom masculin', meaning: 'De l\'abîme primordial.' },
+    ja: { word: '大水の', pronunciation: 'Ōmizu no', ipa: 'ōmizu no', partOfSpeech: 'Substantivo + Partícula (の)', meaning: "Do grande abismo d'água." },
+    fr: { word: "de l'abîme", ipa: '/də l a.bim/', partOfSpeech: 'Nom masculin', meaning: "De l'abîme primordial." },
     rootNote: 'Heb: תְּהוֹם (Tehom) - águas abissais primordiais. Grk: ἄβυσσος (abyssos).',
     linguisticNote: '大水 (ōmizu: grandes águas/abismo) + の (no: genitivo).'
   },
   '水の上を': {
-    pt: { word: 'sobre as águas', ipa: '/ˈsɔ.bɾi aʃ ˈa.ɡwɐʃ/', partOfSpeech: 'Locução Prepositiva', meaning: 'A superfície da massa d\'água primordial sob o cuidado do Espírito.' },
-    en: { word: 'over the waters', ipa: '/ˈoʊ.vɚ ðə ˈwɑː.tɚz/', partOfSpeech: 'Prepositional Phrase', meaning: 'The surface of the fluid waters under God\'s Spirit.' },
+    pt: { word: 'sobre as águas', ipa: '/ˈsɔ.bɾi aʃ ˈa.ɡwɐʃ/', partOfSpeech: 'Locução Prepositiva', meaning: "A superfície da massa d'água primordial sob o cuidado do Espírito." },
+    en: { word: 'over the waters', ipa: '/ˈoʊ.vɚ ðə ˈwɑː.tɚz/', partOfSpeech: 'Prepositional Phrase', meaning: "The surface of the fluid waters under God's Spirit." },
     ja: { word: '水の上を', pronunciation: 'Mizu no ue wo', ipa: 'mizu no ue wo', partOfSpeech: 'Substantivo + Locução + Partícula', meaning: 'Pela superfície das águas primordiais.' },
     fr: { word: 'au-dessus des eaux', ipa: '/o.dy.sy de.z o/', partOfSpeech: 'Locution prépositive', meaning: 'À la surface des eaux premières.' },
     rootNote: 'Heb: מַיִם (Mayim) - águas da criação. Grk: ὕδωρ (hydor).',
@@ -430,14 +430,6 @@ export class WordModalComponent {
       }
     }
 
-    return this.createDynamicConcept(token.rawWord, modal.lang, token);
-  }
-
-  createDynamicConcept('', 'pt');
-    const token = modal.token;
-    if (token.conceptId && CONCEPTS[token.conceptId]) {
-      return CONCEPTS[token.conceptId];
-    }
     return this.createDynamicConcept(token.rawWord, modal.lang, token);
   }
 
