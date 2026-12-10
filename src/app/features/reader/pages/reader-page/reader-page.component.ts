@@ -993,48 +993,6 @@ export class ReaderPageComponent {
     if (trans.tokens && trans.tokens.length > 1 && !trans.tokens.some(t => t.rawWord.length > 12)) {
       tokens = trans.tokens;
     } else {
-      tokens = this.splitTextToTokens(trans.fullText, lang);
-    }
-
-    if (lang !== 'ja') {
-      const singleWordTokens: WordToken[] = [];
-      let idx = 0;
-      for (const tok of tokens) {
-        const parts = tok.rawWord.split(/\s+/).filter(p => p.trim().length > 0);
-        for (const p of parts) {
-          singleWordTokens.push({
-            index: idx++,
-            rawWord: p,
-            conceptId: tok.conceptId ? tok.conceptId : this.detectConcept(p, lang)
-          });
-        }
-      }
-      tokens = singleWordTokens;
-    } else {
-      tokens.forEach(t => {
-        const [f, r] = this.getJapaneseReadings(t.rawWord);
-        if (f) t.furiganaReading = f;
-        if (r) t.romajiReading = r;
-      });
-    }
-
-    return tokens;
-  }
-
-  splitTextToTokens(trans.fullText, lang);
-    }
-
-    if (lang === 'ja') {
-      tokens.forEach(t => {
-        const [f, r] = this.getJapaneseReadings(t.rawWord);
-        if (f) t.furiganaReading = f;
-        if (r) t.romajiReading = r;
-      });
-    }
-
-    return tokens;
-  }
-
   splitTextToTokens(fullText: string, lang: SupportedLanguage): WordToken[] {
     if (!fullText) return [];
 
