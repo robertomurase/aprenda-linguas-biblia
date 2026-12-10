@@ -7,410 +7,671 @@ import { Concept, SupportedLanguage, ConceptTranslation, WordToken } from '../..
 
 export const GENESIS_DICTIONARY: Record<string, any> = {
   "beginning": {
-      "pt": {
-          "word": "princípio",
-          "ipa": "/pɾĩ.ˈsi.pju/",
-          "partOfSpeech": "Substantivo / Locução",
-          "meaning": "Origem primordial de todas as coisas e do tempo antes da criação."
-      },
-      "en": {
-          "word": "beginning",
-          "ipa": "/bɪˈɡɪn.ɪŋ/",
-          "partOfSpeech": "Noun / Phrase",
-          "meaning": "The absolute start of time and creation."
-      },
-      "ja": {
-          "word": "初めに",
-          "pronunciation": "Hajime ni",
-          "ipa": "hajime ni",
-          "partOfSpeech": "Substantivo + Partícula",
-          "meaning": "No começo supremo antes do tempo."
-      },
-      "fr": {
-          "word": "au commencement",
-          "ipa": "/o kɔ.mɑ̃s.mɑ̃/",
-          "partOfSpeech": "Locution nominale",
-          "meaning": "Origine première du cosmos et du temps."
-      },
-      "rootNote": "Heb: בְּרֵאשִׁית (Bereshit) - \"no princípio\", derivado de rosh (cabeça/início). Grk: ἐν ἀρχῇ (en archē).",
-      "linguisticNote": "Au commencement = Em francês, locução nominal que traduz o termo hebraico Bereshit."
+    "pt": {
+      "word": "princípio",
+      "ipa": "/pɾĩ.ˈsi.pju/",
+      "partOfSpeech": "Substantivo Masculino",
+      "meaning": "Origem primordial de todas as coisas e do tempo antes da criação."
+    },
+    "en": {
+      "word": "beginning",
+      "ipa": "/bɪˈɡɪn.ɪŋ/",
+      "partOfSpeech": "Noun",
+      "meaning": "The absolute start of time and creation."
+    },
+    "ja": {
+      "word": "初めに",
+      "pronunciation": "Hajime ni",
+      "ipa": "hajime ni",
+      "partOfSpeech": "Substantivo + Partícula",
+      "meaning": "No começo supremo antes do tempo."
+    },
+    "fr": {
+      "word": "au commencement",
+      "ipa": "/o kɔ.mɑ̃s.mɑ̃/",
+      "partOfSpeech": "Locution nominale",
+      "meaning": "Origine première du cosmos et du temps."
+    },
+    "rootNote": "Heb: בְּרֵאשִׁית (Bereshit) - \"no princípio\". Grk: ἐν ἀρχῇ (en archē).",
+    "linguisticNote": "Au commencement = Em francês, locução nominal."
   },
   "god": {
-      "pt": {
-          "word": "Deus",
-          "ipa": "/ˈdewʃ/",
-          "partOfSpeech": "Substantivo Próprio",
-          "meaning": "O Ser Supremo, Criador e Sustentador do universo."
-      },
-      "en": {
-          "word": "God",
-          "ipa": "/ɡɒd/",
-          "partOfSpeech": "Proper Noun",
-          "meaning": "The Supreme Creator and Sovereign."
-      },
-      "ja": {
-          "word": "神",
-          "pronunciation": "Kami",
-          "ipa": "kami",
-          "partOfSpeech": "Substantivo Próprio",
-          "meaning": "O Criador Divino e Supremo."
-      },
-      "fr": {
-          "word": "Dieu",
-          "ipa": "/djø/",
-          "partOfSpeech": "Nom propre",
-          "meaning": "L'Être Suprême et Créateur du cosmos."
-      },
-      "rootNote": "Heb: אֱלֹהִים (Elohim) - Deus em majestade. Grk: Θεός (Theos).",
-      "linguisticNote": "Dieu = Nome próprio do Criador em francês, derivado do latim Deus."
-  },
-  "神は": {
-      "pt": {
-          "word": "Deus",
-          "ipa": "/ˈdewʃ/",
-          "partOfSpeech": "Substantivo Próprio + Partícula",
-          "meaning": "O Ser Supremo, Criador e Sustentador (como sujeito da ação)."
-      },
-      "en": {
-          "word": "God",
-          "ipa": "/ɡɒd/",
-          "partOfSpeech": "Proper Noun + Particle",
-          "meaning": "The Supreme Creator as subject of the sentence."
-      },
-      "ja": {
-          "word": "神は",
-          "pronunciation": "Kami wa",
-          "ipa": "kami wa",
-          "partOfSpeech": "Substantivo + Partícula (は)",
-          "meaning": "Deus, o sujeito soberano que realiza a criação."
-      },
-      "fr": {
-          "word": "Dieu",
-          "ipa": "/djø/",
-          "partOfSpeech": "Nom propre + Particule",
-          "meaning": "Dieu en tant que sujet de l'action créatrice."
-      },
-      "rootNote": "Heb: אֱלֹהִים (Elohim) - Deus em majestade. Grk: Θεός (Theos).",
-      "linguisticNote": "神 (Kami: Deus) + は (wa: partícula indicadora de tópico/sujeito)."
+    "pt": {
+      "word": "Deus",
+      "ipa": "/ˈdewʃ/",
+      "partOfSpeech": "Substantivo Próprio",
+      "meaning": "O Ser Supremo, Criador e Sustentador do universo."
+    },
+    "en": {
+      "word": "God",
+      "ipa": "/ɡɒd/",
+      "partOfSpeech": "Proper Noun",
+      "meaning": "The Supreme Creator and Sovereign."
+    },
+    "ja": {
+      "word": "神",
+      "pronunciation": "Kami",
+      "ipa": "kami",
+      "partOfSpeech": "Substantivo Próprio",
+      "meaning": "O Criador Divino e Supremo."
+    },
+    "fr": {
+      "word": "Dieu",
+      "ipa": "/djø/",
+      "partOfSpeech": "Nom propre",
+      "meaning": "L'Être Suprême et Créateur du cosmos."
+    },
+    "rootNote": "Heb: אֱלֹהִים (Elohim) - Deus em majestade. Grk: Θεός (Theos).",
+    "linguisticNote": "Dieu = Nome próprio do Criador em francês."
   },
   "created": {
-      "pt": {
-          "word": "criou",
-          "ipa": "/kɾi.ˈow/",
-          "partOfSpeech": "Verbo (Passado)",
-          "meaning": "Fez existir a matéria e o cosmos do nada por poder divino."
-      },
-      "en": {
-          "word": "created",
-          "ipa": "/kɹi.ˈeɪ.tɪd/",
-          "partOfSpeech": "Verb (Past)",
-          "meaning": "Brought into existence out of nothing."
-      },
-      "ja": {
-          "word": "創造した",
-          "pronunciation": "Sōzō shita",
-          "ipa": "sōzō shita",
-          "partOfSpeech": "Verbo Composto",
-          "meaning": "Criou ex nihilo."
-      },
-      "fr": {
-          "word": "créa",
-          "ipa": "/kʁe.a/",
-          "partOfSpeech": "Verbe (Passé simple)",
-          "meaning": "A donné l'existence à la matière à partir de rien."
-      },
-      "rootNote": "Heb: בָּרָא (bara) - criar do nada, ato exclusivo de Deus. Grk: ἐποίησεν (epoiēsen).",
-      "linguisticNote": "créa = Verbo francês no passé simple, indicando ação pontual perfeita no passado."
+    "pt": {
+      "word": "criou",
+      "ipa": "/kɾi.ˈow/",
+      "partOfSpeech": "Verbo (Passado)",
+      "meaning": "Fez existir a matéria e o cosmos do nada por poder divino."
+    },
+    "en": {
+      "word": "created",
+      "ipa": "/kɹi.ˈeɪ.tɪd/",
+      "partOfSpeech": "Verb (Past)",
+      "meaning": "Brought into existence out of nothing."
+    },
+    "ja": {
+      "word": "創造した",
+      "pronunciation": "Sōzō shita",
+      "ipa": "sōzō shita",
+      "partOfSpeech": "Verbo Composto",
+      "meaning": "Criou ex nihilo."
+    },
+    "fr": {
+      "word": "créa",
+      "ipa": "/kʁe.a/",
+      "partOfSpeech": "Verbe (Passé simple)",
+      "meaning": "A donné l'existence à la matière à partir de rien."
+    },
+    "rootNote": "Heb: בָּרָא (bara) - criar do nada. Grk: ἐποίησεν (epoiēsen).",
+    "linguisticNote": "créa = Passé simple do verbo francês créer."
   },
   "heavens": {
-      "pt": {
-          "word": "céus",
-          "ipa": "/ˈsɛwʃ/",
-          "partOfSpeech": "Substantivo Plural",
-          "meaning": "As regiões celestes e o universo sideral."
-      },
-      "en": {
-          "word": "heavens",
-          "ipa": "/ˈhɛv.ənz/",
-          "partOfSpeech": "Plural Noun",
-          "meaning": "The celestial realm and outer expanse."
-      },
-      "ja": {
-          "word": "天",
-          "pronunciation": "Ten",
-          "ipa": "ten",
-          "partOfSpeech": "Substantivo",
-          "meaning": "Os céus e o reino celestial."
-      },
-      "fr": {
-          "word": "cieux",
-          "ipa": "/sjø/",
-          "partOfSpeech": "Nom masculin pluriel",
-          "meaning": "Le domaine céleste et la voûte des cieux."
-      },
-      "rootNote": "Heb: שָׁמַיִם (Shamayim) - céus em plural de majestade. Grk: οὐρανός (ouranos).",
-      "linguisticNote": "cieux = Plural de ciel em francês, denotando as alturas cósmicas."
+    "pt": {
+      "word": "os céus",
+      "ipa": "/uʃ ˈsɛ.uʃ/",
+      "partOfSpeech": "Substantivo Plural",
+      "meaning": "A amplidão celestial, firmamento e o cosmos."
+    },
+    "en": {
+      "word": "the heavens",
+      "ipa": "/ðə ˈhɛv.ənz/",
+      "partOfSpeech": "Plural Noun",
+      "meaning": "The sky, celestial realm, and cosmos."
+    },
+    "ja": {
+      "word": "天",
+      "pronunciation": "Ten",
+      "ipa": "ten",
+      "partOfSpeech": "Substantivo",
+      "meaning": "O firmamento e os céus."
+    },
+    "fr": {
+      "word": "les cieux",
+      "ipa": "/le sjø/",
+      "partOfSpeech": "Nom masculin pluriel",
+      "meaning": "L'espace céleste et le firmament."
+    },
+    "rootNote": "Heb: שָׁמַיִם (Shamayim) - a expansão dos céus. Grk: οὐρανός (ouranos).",
+    "linguisticNote": "les cieux = Plural do substantivo francês ciel."
   },
   "earth": {
-      "pt": {
-          "word": "terra",
-          "ipa": "/ˈtɛ.ʁɐ/",
-          "partOfSpeech": "Substantivo Feminino",
-          "meaning": "O planeta terrestre e a matéria física criada."
-      },
-      "en": {
-          "word": "earth",
-          "ipa": "/ɜːθ/",
-          "partOfSpeech": "Noun",
-          "meaning": "The physical planet and terrestrial realm."
-      },
-      "ja": {
-          "word": "地",
-          "pronunciation": "Chi",
-          "ipa": "chi",
-          "partOfSpeech": "Substantivo",
-          "meaning": "A terra física e o mundo visível."
-      },
-      "fr": {
-          "word": "terre",
-          "ipa": "/tɛʁ/",
-          "partOfSpeech": "Nom féminin",
-          "meaning": "Le monde physique et la terre créée."
-      },
-      "rootNote": "Heb: אֶרֶץ (Eretz) - terra física e planeta. Grk: γῆ (gē).",
-      "linguisticNote": "la terre = Substantivo feminino em francês."
-  },
-  "形がなく": {
-      "pt": {
-          "word": "sem forma",
-          "ipa": "/sẽ ˈfɔʁ.mɐ/",
-          "partOfSpeech": "Expressão Adjetiva",
-          "meaning": "Estado caótico amorfo e não estruturado da matéria inicial."
-      },
-      "en": {
-          "word": "formless",
-          "ipa": "/ˈfɔːm.lɪs/",
-          "partOfSpeech": "Adjective",
-          "meaning": "Unformed, chaotic initial matter."
-      },
-      "ja": {
-          "word": "形がなく",
-          "pronunciation": "Katachi ga naku",
-          "ipa": "katachi ga naku",
-          "partOfSpeech": "Expressão Adjetiva",
-          "meaning": "Sem forma e amorfo."
-      },
-      "fr": {
-          "word": "informe",
-          "ipa": "/ɛ̃.fɔʁm/",
-          "partOfSpeech": "Adjectif",
-          "meaning": "Sans forme, état primordial non structuré."
-      },
-      "rootNote": "Heb: תֹּהוּ (Tohu) - caos informe primordial. Grk: ἀόρατος (aoratos).",
-      "linguisticNote": "informe = Adjectivo francês derivado do latim informis (sem forma)."
-  },
-  "何もなかった": {
-      "pt": {
-          "word": "vazia",
-          "ipa": "/va.ˈzi.ɐ/",
-          "partOfSpeech": "Expressão Adjetiva",
-          "meaning": "Ausência total de vida ou habitantes primordiais."
-      },
-      "en": {
-          "word": "empty",
-          "ipa": "/ˈɛmp.ti/",
-          "partOfSpeech": "Adjective Phrase",
-          "meaning": "Void, unfilled and uninhabited."
-      },
-      "ja": {
-          "word": "何もなかった",
-          "pronunciation": "Nani mo nakatta",
-          "ipa": "nani mo nakatta",
-          "partOfSpeech": "Expressão",
-          "meaning": "Vazio de vida e de habitantes."
-      },
-      "fr": {
-          "word": "vide",
-          "ipa": "/vid/",
-          "partOfSpeech": "Adjectif",
-          "meaning": "Dénué de vie et d'habitants."
-      },
-      "rootNote": "Heb: בֹּהוּ (Bohu) - vazio primordial. Grk: ἀκατασκεύαστος (akataskeuastos).",
-      "linguisticNote": "vide = Adjectivo francês que indica vácuo e ausência de ocupação."
-  },
-  "やみが": {
-      "pt": {
-          "word": "trevas",
-          "ipa": "/ˈtɾɛ.vɐʃ/",
-          "partOfSpeech": "Substantivo + Partícula",
-          "meaning": "Escuridão profunda cobrindo o abismo primordial."
-      },
-      "en": {
-          "word": "darkness",
-          "ipa": "/ˈdɑːk.nɪs/",
-          "partOfSpeech": "Noun + Particle",
-          "meaning": "Deep darkness over the surface of the deep."
-      },
-      "ja": {
-          "word": "やみが",
-          "pronunciation": "Yami ga",
-          "ipa": "yami ga",
-          "partOfSpeech": "Substantivo + Partícula (が)",
-          "meaning": "A escuridão primordial."
-      },
-      "fr": {
-          "word": "ténèbres",
-          "ipa": "/te.nɛbʁ/",
-          "partOfSpeech": "Nom pluriel",
-          "meaning": "L'obscurité profonde première."
-      },
-      "rootNote": "Heb: חֹשֶׁךְ (Choshek) - escuridão primordial. Grk: σκότος (skotos).",
-      "linguisticNote": "ténèbres = Substantivo feminino plural em francês significando escuridão profunda."
-  },
-  "大水の": {
-      "pt": {
-          "word": "do abismo",
-          "ipa": "/du a.ˈbiz.mu/",
-          "partOfSpeech": "Substantivo + Preposição",
-          "meaning": "As águas profundas do abismo primordial."
-      },
-      "en": {
-          "word": "of the deep",
-          "ipa": "/ɒv ðə diːp/",
-          "partOfSpeech": "Noun Phrase",
-          "meaning": "The primordial deep water abyss."
-      },
-      "ja": {
-          "word": "大水の",
-          "pronunciation": "Ōmizu no",
-          "ipa": "ōmizu no",
-          "partOfSpeech": "Substantivo + Partícula (の)",
-          "meaning": "Do grande abismo d'água."
-      },
-      "fr": {
-          "word": "de l'abîme",
-          "ipa": "/də l a.bim/",
-          "partOfSpeech": "Nom masculin",
-          "meaning": "De l'abîme primordial."
-      },
-      "rootNote": "Heb: תְּהוֹם (Tehom) - águas abissais primordiais. Grk: ἄβυσσος (abyssos).",
-      "linguisticNote": "l'abîme = Em francês, substantivo masculino com elisão da vogal de le."
-  },
-  "水の上を": {
-      "pt": {
-          "word": "sobre as águas",
-          "ipa": "/ˈsɔ.bɾi aʃ ˈa.ɡwɐʃ/",
-          "partOfSpeech": "Locução Prepositiva",
-          "meaning": "A superfície da massa d'água primordial sob o cuidado do Espírito."
-      },
-      "en": {
-          "word": "over the waters",
-          "ipa": "/ˈoʊ.vɚ ðə ˈwɑː.tɚz/",
-          "partOfSpeech": "Prepositional Phrase",
-          "meaning": "The surface of the fluid waters under God's Spirit."
-      },
-      "ja": {
-          "word": "水の上を",
-          "pronunciation": "Mizu no ue wo",
-          "ipa": "mizu no ue wo",
-          "partOfSpeech": "Substantivo + Locução + Partícula",
-          "meaning": "Pela superfície das águas primordiais."
-      },
-      "fr": {
-          "word": "au-dessus des eaux",
-          "ipa": "/o.dy.sy de.z o/",
-          "partOfSpeech": "Locution prépositive",
-          "meaning": "À la surface des eaux premières."
-      },
-      "rootNote": "Heb: מַיִם (Mayim) - águas da criação. Grk: ὕδωρ (hydor).",
-      "linguisticNote": "les eaux = Plural irregular de l'eau em francês."
+    "pt": {
+      "word": "a terra",
+      "ipa": "/a ˈtɛ.ʁɐ/",
+      "partOfSpeech": "Substantivo Feminino",
+      "meaning": "O mundo físico e a habitação terrestre criada por Deus."
+    },
+    "en": {
+      "word": "the earth",
+      "ipa": "/ði ɜːθ/",
+      "partOfSpeech": "Noun",
+      "meaning": "The physical world and terrestrial realm."
+    },
+    "ja": {
+      "word": "地",
+      "pronunciation": "Chi",
+      "ipa": "chi",
+      "partOfSpeech": "Substantivo",
+      "meaning": "A terra e o mundo físico."
+    },
+    "fr": {
+      "word": "la terre",
+      "ipa": "/la tɛʁ/",
+      "partOfSpeech": "Nom féminin",
+      "meaning": "Le monde physique et la terre créée."
+    },
+    "rootNote": "Heb: אֶרֶץ (Eretz) - o mundo terrestre. Grk: γῆ (gē).",
+    "linguisticNote": "la terre = Substantivo feminino francês."
   },
   "light": {
-      "pt": {
-          "word": "luz",
-          "ipa": "/lus/",
-          "partOfSpeech": "Substantivo Feminino",
-          "meaning": "A primeira criação energética trazendo ordem, vida e revelação."
-      },
-      "en": {
-          "word": "light",
-          "ipa": "/laɪt/",
-          "partOfSpeech": "Noun",
-          "meaning": "The first radiant energy bringing order and illumination."
-      },
-      "ja": {
-          "word": "光",
-          "pronunciation": "Hikari",
-          "ipa": "hikari",
-          "partOfSpeech": "Substantivo",
-          "meaning": "A luz criada."
-      },
-      "fr": {
-          "word": "lumière",
-          "ipa": "/ly.mjɛʁ/",
-          "partOfSpeech": "Nom féminin",
-          "meaning": "La première création énergétique apportant l'ordre."
-      },
-      "rootNote": "Heb: אוֹר (Or) - luz física e espiritual. Grk: φῶς (phōs).",
-      "linguisticNote": "la lumière = Substantivo feminino francês derivado do latim luminaria."
+    "pt": {
+      "word": "luz",
+      "ipa": "/luʃ/",
+      "partOfSpeech": "Substantivo Feminino",
+      "meaning": "A iluminação e glória primeira criada pela palavra de Deus."
+    },
+    "en": {
+      "word": "light",
+      "ipa": "/laɪt/",
+      "partOfSpeech": "Noun",
+      "meaning": "The initial illumination created by God's command."
+    },
+    "ja": {
+      "word": "光",
+      "pronunciation": "Hikari",
+      "ipa": "hikari",
+      "partOfSpeech": "Substantivo",
+      "meaning": "A luz e iluminação divina."
+    },
+    "fr": {
+      "word": "la lumière",
+      "ipa": "/la ly.mjɛʁ/",
+      "partOfSpeech": "Nom féminin",
+      "meaning": "L'illumination première créée par la parole de Dieu."
+    },
+    "rootNote": "Heb: אוֹר (Or) - iluminação primordial. Grk: φῶς (phōs).",
+    "linguisticNote": "la lumière = Substantivo feminino em francês."
   },
   "firmament": {
-      "pt": {
-          "word": "expansão",
-          "ipa": "/eʃ.pɐ̃.ˈsɐ̃w/",
-          "partOfSpeech": "Substantivo Feminino",
-          "meaning": "A abóboda celeste separando as águas superiores das inferiores."
-      },
-      "en": {
-          "word": "expanse",
-          "ipa": "/ɪkˈspæns/",
-          "partOfSpeech": "Noun",
-          "meaning": "The heavenly vault separating atmospheric and space waters."
-      },
-      "ja": {
-          "word": "大空",
-          "pronunciation": "Ōzora",
-          "ipa": "ōzora",
-          "partOfSpeech": "Substantivo",
-          "meaning": "O firmamento e a expansão dos céus."
-      },
-      "fr": {
-          "word": "l'étendue",
-          "ipa": "/l e.tɑ̃.dy/",
-          "partOfSpeech": "Nom féminin",
-          "meaning": "La voûte céleste séparant les eaux."
-      },
-      "rootNote": "Heb: רָקִיעַ (Raqia) - expansão/firmamento estendido. Grk: στερέωμα (stereoma).",
-      "linguisticNote": "l'étendue = Em francês, a grande abóboda do céu estendida."
+    "pt": {
+      "word": "expansão",
+      "ipa": "/eʃ.pɐ̃.ˈsɐ̃w/",
+      "partOfSpeech": "Substantivo Feminino",
+      "meaning": "A abóbada celeste e firmamento que separa as águas."
+    },
+    "en": {
+      "word": "expanse",
+      "ipa": "/ɪkˈspæns/",
+      "partOfSpeech": "Noun",
+      "meaning": "The firmament and vault of the sky separating the waters."
+    },
+    "ja": {
+      "word": "大空",
+      "pronunciation": "Ōzora",
+      "ipa": "ōzora",
+      "partOfSpeech": "Substantivo",
+      "meaning": "O firmamento e a expansão dos céus."
+    },
+    "fr": {
+      "word": "l'étendue",
+      "ipa": "/l e.tɑ̃.dy/",
+      "partOfSpeech": "Nom féminin",
+      "meaning": "La voûte céleste et le firmament séparant les eaux."
+    },
+    "rootNote": "Heb: רָקִיעַ (Raqia) - expansão/firmamento. Grk: στερέωμα (stereoma).",
+    "linguisticNote": "l'étendue = Em francês, a grande extensão do céu."
   },
   "good": {
-      "pt": {
-          "word": "bom",
-          "ipa": "/bõ/",
-          "partOfSpeech": "Adjetivo",
-          "meaning": "Aprovação moral, funcional e estética de Deus sobre a criação."
-      },
-      "en": {
-          "word": "good",
-          "ipa": "/ɡʊd/",
-          "partOfSpeech": "Adjective",
-          "meaning": "Divine moral, functional, and aesthetic approval."
-      },
-      "ja": {
-          "word": "良し",
-          "pronunciation": "Yoshi",
-          "ipa": "yoshi",
-          "partOfSpeech": "Adjetivo",
-          "meaning": "Aprovação e perfeição divina."
-      },
-      "fr": {
-          "word": "bon",
-          "ipa": "/bɔ̃/",
-          "partOfSpeech": "Adjectif",
-          "meaning": "Approbation morale, fonctionnelle et esthétique de Dieu."
-      },
-      "rootNote": "Heb: טוֹב (Tov) - bom/perfeito/harmonioso. Grk: καλός (kalos).",
-      "linguisticNote": "bon = Adjectivo masculino em francês."
+    "pt": {
+      "word": "bom",
+      "ipa": "/bõ/",
+      "partOfSpeech": "Adjetivo",
+      "meaning": "Aprovação moral, funcional e estética de Deus sobre a criação."
+    },
+    "en": {
+      "word": "good",
+      "ipa": "/ɡʊd/",
+      "partOfSpeech": "Adjective",
+      "meaning": "Divine moral, functional, and aesthetic approval."
+    },
+    "ja": {
+      "word": "良し",
+      "pronunciation": "Yoshi",
+      "ipa": "yoshi",
+      "partOfSpeech": "Adjetivo",
+      "meaning": "Aprovação e perfeição divina."
+    },
+    "fr": {
+      "word": "bon",
+      "ipa": "/bɔ̃/",
+      "partOfSpeech": "Adjectif",
+      "meaning": "Approbation morale, fonctionnelle et esthétique de Dieu."
+    },
+    "rootNote": "Heb: טוֹב (Tov) - bom/perfeito/harmonioso. Grk: καλός (kalos).",
+    "linguisticNote": "bon = Adjetivo masculino em francês."
+  },
+  "formless": {
+    "pt": {
+      "word": "sem forma",
+      "ipa": "/sẽ ˈfɔʁ.mɐ/",
+      "partOfSpeech": "Expressão Adjetiva",
+      "meaning": "Estado caótico amorfo e não estruturado da matéria inicial."
+    },
+    "en": {
+      "word": "formless",
+      "ipa": "/ˈfɔːm.lɪs/",
+      "partOfSpeech": "Adjective",
+      "meaning": "Unformed, chaotic initial matter."
+    },
+    "ja": {
+      "word": "形がなく",
+      "pronunciation": "Katachi ga naku",
+      "ipa": "katachi ga naku",
+      "partOfSpeech": "Expressão Adjetiva",
+      "meaning": "Sem forma e amorfo."
+    },
+    "fr": {
+      "word": "informe",
+      "ipa": "/ɛ̃.fɔʁm/",
+      "partOfSpeech": "Adjectif",
+      "meaning": "Sans forme, état primordial non structuré."
+    },
+    "rootNote": "Heb: תֹּהוּ (Tohu) - caos informe primordial. Grk: ἀóρατος (aoratos).",
+    "linguisticNote": "informe = Adjetivo francês derivado do latim informis."
+  },
+  "empty": {
+    "pt": {
+      "word": "vazia",
+      "ipa": "/va.ˈzi.ɐ/",
+      "partOfSpeech": "Expressão Adjetiva",
+      "meaning": "Ausência total de vida ou habitantes primordiais."
+    },
+    "en": {
+      "word": "empty",
+      "ipa": "/ˈɛmp.ti/",
+      "partOfSpeech": "Adjective",
+      "meaning": "Void, unfilled and uninhabited."
+    },
+    "ja": {
+      "word": "何もなかった",
+      "pronunciation": "Nani mo nakatta",
+      "ipa": "nani mo nakatta",
+      "partOfSpeech": "Expressão",
+      "meaning": "Vazio de vida e de habitantes."
+    },
+    "fr": {
+      "word": "vide",
+      "ipa": "/vid/",
+      "partOfSpeech": "Adjectif",
+      "meaning": "Dénué de vie et d'habitants."
+    },
+    "rootNote": "Heb: בֹּהוּ (Bohu) - vazio primordial. Grk: ἀκατασκεύαστος (akataskeuastos).",
+    "linguisticNote": "vide = Adjetivo francês desprovido de conteúdo."
+  },
+  "darkness": {
+    "pt": {
+      "word": "trevas",
+      "ipa": "/ˈtɾɛ.vɐʃ/",
+      "partOfSpeech": "Substantivo Feminino Plural",
+      "meaning": "Escuridão profunda cobrindo o abismo primordial."
+    },
+    "en": {
+      "word": "darkness",
+      "ipa": "/ˈdɑːk.nɪs/",
+      "partOfSpeech": "Noun",
+      "meaning": "Deep darkness over the surface of the deep."
+    },
+    "ja": {
+      "word": "やみが",
+      "pronunciation": "Yami ga",
+      "ipa": "yami ga",
+      "partOfSpeech": "Substantivo + Partícula (が)",
+      "meaning": "A escuridão primordial."
+    },
+    "fr": {
+      "word": "ténèbres",
+      "ipa": "/te.nɛbʁ/",
+      "partOfSpeech": "Nom féminin pluriel",
+      "meaning": "L'obscurité profunda primeira."
+    },
+    "rootNote": "Heb: חֹשֶׁךְ (Choshek) - escuridão primordial. Grk: σκότος (skotos).",
+    "linguisticNote": "ténèbres = Substantivo feminino plural em francês."
+  },
+  "deep": {
+    "pt": {
+      "word": "do abismo",
+      "ipa": "/du a.ˈbiz.mu/",
+      "partOfSpeech": "Substantivo Masculino",
+      "meaning": "As águas profundas do abismo primordial."
+    },
+    "en": {
+      "word": "of the deep",
+      "ipa": "/ɒv ðə diːp/",
+      "partOfSpeech": "Noun Phrase",
+      "meaning": "The primordial deep water abyss."
+    },
+    "ja": {
+      "word": "大水の",
+      "pronunciation": "Ōmizu no",
+      "ipa": "ōmizu no",
+      "partOfSpeech": "Substantivo + Partícula (の)",
+      "meaning": "Do grande abismo d'água."
+    },
+    "fr": {
+      "word": "de l'abîme",
+      "ipa": "/də l a.bim/",
+      "partOfSpeech": "Nom masculin",
+      "meaning": "L'abîme d'eau primordial."
+    },
+    "rootNote": "Heb: תְּהוֹם (Tehom) - águas abissais primordiais. Grk: ἄβυσσος (abyssos).",
+    "linguisticNote": "de l'abîme = Preposição de + artigo l' + abîme em francês."
+  },
+  "spirit": {
+    "pt": {
+      "word": "Espírito",
+      "ipa": "/eʃ.ˈpi.ɾi.tu/",
+      "partOfSpeech": "Substantivo Próprio",
+      "meaning": "O Espírito de Deus pairando atenciosamente sobre as águas."
+    },
+    "en": {
+      "word": "Spirit",
+      "ipa": "/ˈspɪɹ.ɪt/",
+      "partOfSpeech": "Proper Noun",
+      "meaning": "The Spirit of God hovering over the waters."
+    },
+    "ja": {
+      "word": "霊",
+      "pronunciation": "Rei",
+      "ipa": "rei",
+      "partOfSpeech": "Substantivo",
+      "meaning": "O Espírito de Deus."
+    },
+    "fr": {
+      "word": "l'Esprit",
+      "ipa": "/l ɛs.pʁi/",
+      "partOfSpeech": "Nom masculin",
+      "meaning": "L'Esprit de Dieu se mouvant au-dessus des eaux."
+    },
+    "rootNote": "Heb: רוּחַ (Ruach) - vento/sopro/espírito de Deus. Grk: πνεῦμα (pneuma).",
+    "linguisticNote": "l'Esprit = O Espírito Divino em francês."
+  },
+  "waters": {
+    "pt": {
+      "word": "águas",
+      "ipa": "/ˈa.ɡwɐʃ/",
+      "partOfSpeech": "Substantivo Feminino Plural",
+      "meaning": "A massa d'água primordial sob a ação do Espírito."
+    },
+    "en": {
+      "word": "waters",
+      "ipa": "/ˈwɑː.tɚz/",
+      "partOfSpeech": "Plural Noun",
+      "meaning": "The fluid primordial waters."
+    },
+    "ja": {
+      "word": "水",
+      "pronunciation": "Mizu",
+      "ipa": "mizu",
+      "partOfSpeech": "Substantivo",
+      "meaning": "As águas da criação."
+    },
+    "fr": {
+      "word": "les eaux",
+      "ipa": "/le.z o/",
+      "partOfSpeech": "Nom féminin pluriel",
+      "meaning": "La masse d'eau fluide première."
+    },
+    "rootNote": "Heb: מַיִם (Mayim) - águas primordiais. Grk: ὕδωρ (hydor).",
+    "linguisticNote": "les eaux = Plural do substantivo francês eau (água)."
+  },
+  "hovering": {
+    "pt": {
+      "word": "se movia",
+      "ipa": "/si mo.ˈvi.ɐ/",
+      "partOfSpeech": "Verbo (Imperfeito)",
+      "meaning": "Pairava atenciosamente cuidando e gerando vida."
+    },
+    "en": {
+      "word": "was hovering",
+      "ipa": "/wɒz ˈhʌv.ə.ɹɪŋ/",
+      "partOfSpeech": "Verb (Past)",
+      "meaning": "Hovering attentively to bring forth life."
+    },
+    "ja": {
+      "word": "動いていた",
+      "pronunciation": "Ugoite ita",
+      "ipa": "ugoite ita",
+      "partOfSpeech": "Verbo (Forma em Andamento)",
+      "meaning": "Estava em movimento gerando vida."
+    },
+    "fr": {
+      "word": "se mouvait",
+      "ipa": "/sə mu.vɛ/",
+      "partOfSpeech": "Verbe (Imparfait)",
+      "meaning": "Planait avec soin sur la surface des eaux."
+    },
+    "rootNote": "Heb: מְרַחֶפֶת (Merachephet) - pairar/chocar com carinho criador.",
+    "linguisticNote": "se mouvait = Verbo pronominal em francês no imperfeito."
+  },
+  "said": {
+    "pt": {
+      "word": "disse",
+      "ipa": "/ˈdi.si/",
+      "partOfSpeech": "Verbo (Passado)",
+      "meaning": "Decretou categoricamente pela palavra criadora."
+    },
+    "en": {
+      "word": "said",
+      "ipa": "/sɛd/",
+      "partOfSpeech": "Verb (Past)",
+      "meaning": "Decreed sovereignly by divine word."
+    },
+    "ja": {
+      "word": "仰せられた",
+      "pronunciation": "Ōserareta",
+      "ipa": "ōserareta",
+      "partOfSpeech": "Verbo Honorífico",
+      "meaning": "Decretou soberanamente."
+    },
+    "fr": {
+      "word": "dit",
+      "ipa": "/di/",
+      "partOfSpeech": "Verbe (Passé simple)",
+      "meaning": "Décréta souverainement par la parole."
+    },
+    "rootNote": "Heb: וַיֹּאמֶר (Vayomer) - e disse. Grk: εἶπεν (eipen).",
+    "linguisticNote": "dit = Passé simple do verbo francês dire."
+  },
+  "saw": {
+    "pt": {
+      "word": "viu",
+      "ipa": "/vi.w/",
+      "partOfSpeech": "Verbo (Passado)",
+      "meaning": "Observou e contemplou com aprovação divina."
+    },
+    "en": {
+      "word": "saw",
+      "ipa": "/sɔː/",
+      "partOfSpeech": "Verb (Past)",
+      "meaning": "Observed and contemplated with divine approval."
+    },
+    "ja": {
+      "word": "見られた",
+      "pronunciation": "Mirareta",
+      "ipa": "mirareta",
+      "partOfSpeech": "Verbo (Passado)",
+      "meaning": "Contemplou com aprovação."
+    },
+    "fr": {
+      "word": "vit",
+      "ipa": "/vi/",
+      "partOfSpeech": "Verbe (Passé simple)",
+      "meaning": "Observa et contempla avec approbation."
+    },
+    "rootNote": "Heb: וַיַּרְא (Vayar) - e viu. Grk: εἶδεν (eiden).",
+    "linguisticNote": "vit = Passé simple do verbo francês voir."
+  },
+  "day": {
+    "pt": {
+      "word": "dia",
+      "ipa": "/ˈdi.ɐ/",
+      "partOfSpeech": "Substantivo Masculino",
+      "meaning": "Período de luz ou ciclo da criação."
+    },
+    "en": {
+      "word": "day",
+      "ipa": "/deɪ/",
+      "partOfSpeech": "Noun",
+      "meaning": "Period of light or creative cycle."
+    },
+    "ja": {
+      "word": "昼",
+      "pronunciation": "Hiru",
+      "ipa": "hiru",
+      "partOfSpeech": "Substantivo",
+      "meaning": "Período diurno/dia."
+    },
+    "fr": {
+      "word": "jour",
+      "ipa": "/ʒuʁ/",
+      "partOfSpeech": "Nom masculin",
+      "meaning": "Période de lumière ou cycle créatif."
+    },
+    "rootNote": "Heb: יוֹם (Yom) - dia/período. Grk: ἡμέρα (hēmera).",
+    "linguisticNote": "jour = Substantivo masculino francês."
+  },
+  "night": {
+    "pt": {
+      "word": "noite",
+      "ipa": "/ˈnɔj.ti/",
+      "partOfSpeech": "Substantivo Feminino",
+      "meaning": "Período noturno de escuridão."
+    },
+    "en": {
+      "word": "night",
+      "ipa": "/naɪt/",
+      "partOfSpeech": "Noun",
+      "meaning": "Nighttime period of darkness."
+    },
+    "ja": {
+      "word": "夜",
+      "pronunciation": "Yoru",
+      "ipa": "yoru",
+      "partOfSpeech": "Substantivo",
+      "meaning": "A noite."
+    },
+    "fr": {
+      "word": "nuit",
+      "ipa": "/nɥi/",
+      "partOfSpeech": "Nom féminin",
+      "meaning": "Période nocturne d'obscurité."
+    },
+    "rootNote": "Heb: לַיְלָה (Laylah) - noite. Grk: νύξ (nyx).",
+    "linguisticNote": "nuit = Substantivo feminino francês."
+  },
+  "evening": {
+    "pt": {
+      "word": "tarde",
+      "ipa": "/ˈtaɾ.di/",
+      "partOfSpeech": "Substantivo Feminino",
+      "meaning": "O declínio do dia e início do ciclo."
+    },
+    "en": {
+      "word": "evening",
+      "ipa": "/ˈiːv.nɪŋ/",
+      "partOfSpeech": "Noun",
+      "meaning": "The close of day."
+    },
+    "ja": {
+      "word": "夕",
+      "pronunciation": "Yū",
+      "ipa": "yū",
+      "partOfSpeech": "Substantivo",
+      "meaning": "A tarde/anoitecer."
+    },
+    "fr": {
+      "word": "soir",
+      "ipa": "/swaʁ/",
+      "partOfSpeech": "Nom masculin",
+      "meaning": "Le déclin du jour."
+    },
+    "rootNote": "Heb: עֶרֶב (Erev) - tarde/entardecer. Grk: ἑσπέρα (hespera).",
+    "linguisticNote": "soir = Substantivo masculino em francês."
+  },
+  "morning": {
+    "pt": {
+      "word": "manhã",
+      "ipa": "/mɐ.ˈɲɐ̃/",
+      "partOfSpeech": "Substantivo Feminino",
+      "meaning": "O amanhecer e alvorada."
+    },
+    "en": {
+      "word": "morning",
+      "ipa": "/ˈmɔː.nɪŋ/",
+      "partOfSpeech": "Noun",
+      "meaning": "The break of day."
+    },
+    "ja": {
+      "word": "朝",
+      "pronunciation": "Asa",
+      "ipa": "asa",
+      "partOfSpeech": "Substantivo",
+      "meaning": "A manhã/alvorada."
+    },
+    "fr": {
+      "word": "matin",
+      "ipa": "/ma.tɛ̃/",
+      "partOfSpeech": "Nom masculin",
+      "meaning": "L'aube et le lever du jour."
+    },
+    "rootNote": "Heb: בֹּקֶר (Boker) - manhã/alvorada. Grk: πρωΐ (prōi).",
+    "linguisticNote": "matin = Substantivo masculino em francês."
+  },
+  "and": {
+    "pt": {
+      "word": "e",
+      "ipa": "/i/",
+      "partOfSpeech": "Conjunção Aditiva",
+      "meaning": "Conecta frases e ações consecutivas na narrativa."
+    },
+    "en": {
+      "word": "and",
+      "ipa": "/ænd/",
+      "partOfSpeech": "Conjunction",
+      "meaning": "Connects sentences and narrative steps."
+    },
+    "ja": {
+      "word": "と",
+      "pronunciation": "to",
+      "ipa": "to",
+      "partOfSpeech": "Conjunção / Partícula",
+      "meaning": "Conecta termos e orações."
+    },
+    "fr": {
+      "word": "et",
+      "ipa": "/e/",
+      "partOfSpeech": "Conjonction de coordination",
+      "meaning": "Relie les mots et les propositions."
+    },
+    "rootNote": "Heb: וַ (Vav) - conjunção narrativa consecutiva.",
+    "linguisticNote": "et = Conjunção aditiva em francês."
+  },
+  "in": {
+    "pt": {
+      "word": "em",
+      "ipa": "/ẽj/",
+      "partOfSpeech": "Preposição",
+      "meaning": "Indica localização no tempo ou espaço."
+    },
+    "en": {
+      "word": "in",
+      "ipa": "/ɪn/",
+      "partOfSpeech": "Preposition",
+      "meaning": "Indicates location in time or space."
+    },
+    "ja": {
+      "word": "に",
+      "pronunciation": "ni",
+      "ipa": "ni",
+      "partOfSpeech": "Partícula",
+      "meaning": "Indica tempo e lugar."
+    },
+    "fr": {
+      "word": "en",
+      "ipa": "/ɑ̃/",
+      "partOfSpeech": "Préposition",
+      "meaning": "Indique le temps ou le lieu."
+    },
+    "rootNote": "Heb: בְּ (Bet) - preposição em/no.",
+    "linguisticNote": "en / dans = Preposição em francês."
   }
 };
 @Component({
