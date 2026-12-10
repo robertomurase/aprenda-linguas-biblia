@@ -1,0 +1,66 @@
+<div class="vocab-container">
+  <div class="vocab-header">
+    <div>
+      <h2>Seu Vocabulário Bíblico</h2>
+      <p>Gerencie e pratique seus termos salvos.</p>
+    </div>
+
+    <div class="actions">
+      <button class="mode-btn" [class.active]="viewMode() === 'list'" (click)="viewMode.set('list')">📋 Lista</button>
+      <button class="mode-btn" [class.active]="viewMode() === 'cards'" (click)="viewMode.set('cards')">🎴 Flashcards</button>
+      <button class="export-btn" (click)="exportCSV()">📥 Exportar CSV</button>
+    </div>
+  </div>
+
+  <div *ngIf="state.savedVocab().length === 0" class="empty-state">
+    <span class="icon">🌱</span>
+    <h3>Nenhuma palavra salva ainda</h3>
+    <p>Clique sobre qualquer palavra no leitor bíblico para adicioná-la ao seu vocabulário.</p>
+  </div>
+
+  <!-- Modo Lista -->
+  <div class="vocab-list" *ngIf="viewMode() === 'list' && state.savedVocab().length > 0">
+    <div class="vocab-card" *ngFor="let item of state.savedVocab()">
+      <div class="word-col">
+        <span class="badge" [ngClass]="item.language">{{ item.language | uppercase }}</span>
+        <h4>{{ item.word }}</h4>
+        <span class="reading" *ngIf="item.reading">🗣 {{ item.reading }}</span>
+      </div>
+
+      <div class="meaning-col">
+        <span class="pos" *ngIf="item.partOfSpeech">{{ item.partOfSpeech }}</span>
+        <p class="meaning">{{ item.meaning }}</p>
+      </div>
+
+      <div class="card-actions">
+        <button class="icon-btn" (click)="speech.speak(item.word, item.language)">🔊</button>
+        <button class="check-btn" [class.mastered]="item.isMastered" (click)="state.toggleMastered(item.id)">
+          {{ item.isMastered ? '★ Dominado' : '☆ Marcar Dominado' }}
+        </button>
+        <button class="delete-btn" (click)="state.deleteVocab(item.id)">🗑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modo Flashcards -->
+  <div class="cards-grid" *ngIf="viewMode() === 'cards' && state.savedVocab().length > 0">
+    <div
+      class="flashcard"
+      *ngFor="let item of state.savedVocab()"
+      [class.flipped]="cardFlipped()[item.id]"
+      (click)="toggleFlip(item.id)"
+    >
+      <div class="card-front">
+        <span class="badge" [ngClass]="item.language">{{ item.language | uppercase }}</span>
+        <h3>{{ item.word }}</h3>
+        <span class="reading" *ngIf="item.reading">{{ item.reading }}</span>
+        <p class="hint">Clique para revelar a tradução</p>
+      </div>
+
+      <div class="card-back">
+        <span class="pos" *ngIf="item.partOfSpeech">{{ item.partOfSpeech }}</span>
+        <p class="meaning">{{ item.meaning }}</p>
+      </div>
+    </div>
+  </div>
+</div>

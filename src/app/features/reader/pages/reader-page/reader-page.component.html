@@ -1,0 +1,117 @@
+<div class="reader-container">
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Pesquisar termo, palavra ou romaji..."
+        [ngModel]="searchFilter()"
+        (ngModelChange)="searchFilter.set($event)"
+      />
+    </div>
+
+    <select [ngModel]="selectedVerseId()" (ngModelChange)="selectedVerseId.set($event)" class="select-verse">
+      <option value="all">Todas as Passagens</option>
+      <option *ngFor="let v of verses" [value]="v.id">{{ v.ref }} - {{ v.theme }}</option>
+    </select>
+  </div>
+
+  <div class="verses-list">
+    <article class="verse-card" *ngFor="let verse of filteredVerses()" [class.read]="state.readVerseIds().has(verse.id)">
+      <header class="verse-header">
+        <div class="ref-badge">
+          <h3>{{ verse.ref }}</h3>
+          <span class="theme">{{ verse.theme }}</span>
+        </div>
+        <button
+          class="read-check-btn"
+          [class.checked]="state.readVerseIds().has(verse.id)"
+          (click)="state.toggleReadVerse(verse.id)"
+        >
+          {{ state.readVerseIds().has(verse.id) ? '✓ Lido' : 'Marcar como Lido' }}
+        </button>
+      </header>
+
+      <div class="langs-grid" [class.grid-mode]="state.gridMode()">
+        <!-- PT -->
+        <div class="lang-block pt" *ngIf="state.visibleLangs().pt">
+          <div class="lang-title">
+            <span class="badge pt">PT</span>
+            <span>Português</span>
+            <button class="audio-mini" (click)="speakVerse(verse, 'pt')">🔊</button>
+          </div>
+          <div class="tokens-wrap">
+            <span
+              *ngFor="let token of verse.tokens.pt"
+              class="token-btn"
+              [class.saved]="state.highlightSaved() && isSaved(verse.id, 'pt', token.index)"
+              (click)="onTokenClick(verse, 'pt', token)"
+            >
+              {{ token.rawWord }}
+            </span>
+          </div>
+        </div>
+
+        <!-- EN -->
+        <div class="lang-block en" *ngIf="state.visibleLangs().en">
+          <div class="lang-title">
+            <span class="badge en">EN</span>
+            <span>English</span>
+            <button class="audio-mini" (click)="speakVerse(verse, 'en')">🔊</button>
+          </div>
+          <div class="tokens-wrap">
+            <span
+              *ngFor="let token of verse.tokens.en"
+              class="token-btn"
+              [class.saved]="state.highlightSaved() && isSaved(verse.id, 'en', token.index)"
+              (click)="onTokenClick(verse, 'en', token)"
+            >
+              {{ token.rawWord }}
+            </span>
+          </div>
+        </div>
+
+        <!-- JA -->
+        <div class="lang-block ja" *ngIf="state.visibleLangs().ja">
+          <div class="lang-title">
+            <span class="badge ja">JA</span>
+            <span>日本語</span>
+            <button class="audio-mini" (click)="speakVerse(verse, 'ja')">🔊</button>
+          </div>
+          <div class="tokens-wrap">
+            <div
+              *ngFor="let token of verse.tokens.ja"
+              class="ja-token-group"
+              [class.saved]="state.highlightSaved() && isSaved(verse.id, 'ja', token.index)"
+              (click)="onTokenClick(verse, 'ja', token)"
+            >
+              <span class="romaji" *ngIf="state.showRomaji() && token.romajiReading">
+                {{ token.romajiReading }}
+              </span>
+              <span class="token-btn ja-word">{{ token.rawWord }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FR -->
+        <div class="lang-block fr" *ngIf="state.visibleLangs().fr">
+          <div class="lang-title">
+            <span class="badge fr">FR</span>
+            <span>Français</span>
+            <button class="audio-mini" (click)="speakVerse(verse, 'fr')">🔊</button>
+          </div>
+          <div class="tokens-wrap">
+            <span
+              *ngFor="let token of verse.tokens.fr"
+              class="token-btn"
+              [class.saved]="state.highlightSaved() && isSaved(verse.id, 'fr', token.index)"
+              (click)="onTokenClick(verse, 'fr', token)"
+            >
+              {{ token.rawWord }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>

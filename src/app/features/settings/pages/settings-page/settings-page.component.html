@@ -1,0 +1,48 @@
+<div class="settings-container">
+  <h2>Configurações do Leitor</h2>
+
+  <section class="settings-group">
+    <h3>Idiomas Visíveis no Leitor</h3>
+    <div class="toggle-list">
+      <label class="toggle-item">
+        <span>🇵🇹 Português</span>
+        <input type="checkbox" [checked]="state.visibleLangs().pt" (change)="toggleLang('pt')">
+      </label>
+
+      <label class="toggle-item">
+        <span>🇬🇧 English</span>
+        <input type="checkbox" [checked]="state.visibleLangs().en" (change)="toggleLang('en')">
+      </label>
+
+      <label class="toggle-item">
+        <span>🇯🇵 日本語 (Japonês)</span>
+        <input type="checkbox" [checked]="state.visibleLangs().ja" (change)="toggleLang('ja')">
+      </label>
+
+      <label class="toggle-item">
+        <span>🇫🇷 Français</span>
+        <input type="checkbox" [checked]="state.visibleLangs().fr" (change)="toggleLang('fr')">
+      </label>
+    </div>
+  </section>
+
+  <section class="settings-group">
+    <h3>Opções de Exibição</h3>
+    <div class="toggle-list">
+      <label class="toggle-item">
+        <span>Exibir Romaji abaixo do Japonês</span>
+        <input type="checkbox" [checked]="state.showRomaji()" (change)="toggleRomaji()">
+      </label>
+
+      <label class="toggle-item">
+        <span>Destacar palavras salvas no texto</span>
+        <input type="checkbox" [checked]="state.highlightSaved()" (change)="toggleHighlight()">
+      </label>
+
+      <label class="toggle-item">
+        <span>Layout em Grade (2x2)</span>
+        <input type="checkbox" [checked]="state.gridMode()" (change)="toggleGrid()">
+      </label>
+    </div>
+  </section>
+</div>

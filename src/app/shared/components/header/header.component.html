@@ -1,0 +1,26 @@
+<header class="app-header">
+  <div class="header-content">
+    <div class="logo">
+      <span class="icon">📖</span>
+      <div>
+        <h1>Aprenda Línguas com a Bíblia</h1>
+        <p class="subtitle">v18 • Edição Haven (Multilíngue)</p>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-label">Lidos</span>
+        <span class="stat-value">{{ state.readCount() }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Vocabulário</span>
+        <span class="stat-value">{{ state.savedCount() }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Idiomas</span>
+        <span class="stat-value">{{ state.activeLangsCount() }}</span>
+      </div>
+    </div>
+  </div>
+</header>

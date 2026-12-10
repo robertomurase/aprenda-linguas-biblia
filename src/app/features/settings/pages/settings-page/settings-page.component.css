@@ -1,0 +1,40 @@
+.settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.settings-group {
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+.settings-group h3 {
+  font-size: 1rem;
+  color: var(--color-primary);
+  margin-bottom: 14px;
+}
+.toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.toggle-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bg-main);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.toggle-item:last-child {
+  border-bottom: none;
+}
+.toggle-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}

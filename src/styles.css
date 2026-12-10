@@ -1,0 +1,29 @@
+@import "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap";
+
+:root {
+  --primary: #3c5a6e;
+  --secondary: #4f6b53;
+  --background: #f5f6f5;
+  --surface: #ffffff;
+  --surface-container: #e3ebe2;
+  --text-primary: #1c1d1c;
+  --text-secondary: #444846;
+  --accent-gold: #c5a059;
+  --lang-pt-bg: #dcfce7;
+  --lang-pt-fg: #166534;
+  --lang-en-bg: #dbeafe;
+  --lang-en-fg: #1e40af;
+  --lang-ja-bg: #fef3c7;
+  --lang-ja-fg: #92400e;
+  --lang-fr-bg: #fce7f3;
+  --lang-fr-fg: #9d174d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  line-height: 1.5;
+  padding-bottom: 80px;
+}

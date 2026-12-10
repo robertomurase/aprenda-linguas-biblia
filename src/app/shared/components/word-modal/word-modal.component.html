@@ -1,0 +1,45 @@
+<div class="modal-overlay" *ngIf="modalData" (click)="close()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <header class="modal-header">
+      <span class="lang-tag" [ngClass]="modalData.lang">{{ modalData.lang | uppercase }}</span>
+      <h3>Análise Morfológica</h3>
+      <button class="close-btn" (click)="close()">✕</button>
+    </header>
+
+    <div class="modal-body" *ngIf="currentTranslation">
+      <div class="word-hero">
+        <h2>{{ currentTranslation.word }}</h2>
+        <p class="reading" *ngIf="currentTranslation.pronunciation">
+          🗣 {{ currentTranslation.pronunciation }}
+        </p>
+        <button class="audio-btn" (click)="speak()">🔊 Ouvir Pronúncia</button>
+      </div>
+
+      <div class="info-group">
+        <label>Classe Gramatical:</label>
+        <span>{{ currentTranslation.partOfSpeech || 'Substantivo/Verbo' }}</span>
+      </div>
+
+      <div class="info-group">
+        <label>Significado no Contexto:</label>
+        <p class="meaning">{{ currentTranslation.meaning }}</p>
+      </div>
+
+      <div class="concept-box" *ngIf="concept">
+        <h4>Equivalentes Teológicos nos 4 Idiomas:</h4>
+        <div class="concept-grid">
+          <div class="c-item" *ngFor="let item of concept.translations | keyvalue">
+            <strong [ngClass]="item.key">{{ item.key | uppercase }}:</strong>
+            <span>{{ item.value.word }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="save-btn" [class.saved]="isSaved" (click)="toggleSave()">
+        {{ isSaved ? '⭐ Salvo no Vocabulário' : '☆ Salvar Palavra' }}
+      </button>
+    </footer>
+  </div>
+</div>
