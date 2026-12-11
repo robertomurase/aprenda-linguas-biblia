@@ -37,7 +37,7 @@ export class TursoBibleService {
 
   private get headers(): HttpHeaders {
     return new HttpHeaders({
-      'Authorization': `Bearer ${this.authToken}`,
+      'Authorization': 'Bearer ' + this.authToken,
       'Content-Type': 'application/json'
     });
   }
@@ -83,11 +83,7 @@ export class TursoBibleService {
    * Obtém todas as passagens bíblicas cadastradas no Turso
    */
   getPassages(): Observable<Passage[]> {
-    const sql = `
-      SELECT id, reference, title, description, total_verses as totalVerses 
-      FROM passages 
-      ORDER BY id
-    `;
+    const sql = 'SELECT id, reference, title, description, total_verses as totalVerses FROM passages ORDER BY id';
     return this.executeQuery<Passage>(sql);
   }
 
@@ -95,26 +91,9 @@ export class TursoBibleService {
    * Obtém os versículos completos de uma passagem com todas as traduções e tokens palavra por palavra
    */
   getVersesByPassage(passageId: string): Observable<Verse[]> {
-    const sqlVerses = `
-      SELECT 
-        v.id, v.passage_id as passageId, v.chapter, v.verse_number as verseNumber,
-        vt.language, vt.version_name as versionName, vt.full_text as fullText
-      FROM verses v
-      JOIN verse_translations vt ON v.id = vt.verse_id
-      WHERE v.passage_id = ?
-      ORDER BY v.verse_number, vt.language
-    `;
+    const sqlVerses = 'SELECT v.id, v.passage_id as passageId, v.chapter, v.verse_number as verseNumber, vt.language, vt.version_name as versionName, vt.full_text as fullText FROM verses v JOIN verse_translations vt ON v.id = vt.verse_id WHERE v.passage_id = ? ORDER BY v.verse_number, vt.language';
 
-    const sqlTokens = `
-      SELECT 
-        wt.verse_id as verseId, wt.language, wt.token_index as tokenIndex, 
-        wt.raw_word as rawWord, wt.romaji_reading as romajiReading, 
-        wt.furigana_reading as furiganaReading, wt.concept_id as conceptId
-      FROM word_tokens wt
-      JOIN verses v ON wt.verse_id = v.id
-      WHERE v.passage_id = ?
-      ORDER BY wt.verse_id, wt.language, wt.token_index
-    `;
+    const sqlTokens = 'SELECT wt.verse_id as verseId, wt.language, wt.token_index as tokenIndex, wt.raw_word as rawWord, wt.romaji_reading as romajiReading, wt.furigana_reading as furiganaReading, wt.concept_id as conceptId FROM word_tokens wt JOIN verses v ON wt.verse_id = v.id WHERE v.passage_id = ? ORDER BY wt.verse_id, wt.language, wt.token_index';
 
     return forkJoin({
       versesData: this.executeQuery(sqlVerses, [passageId]),
@@ -130,8 +109,8 @@ export class TursoBibleService {
    * Obtém todos os conceitos morfológicos com traduções, raízes bíblicas e notas linguísticas
    */
   getConcepts(): Observable<Record<string, Concept>> {
-    const sqlConcepts = `SELECT id, root_note as rootNote, linguistic_note as linguisticNote FROM concepts`;
-    const sqlTrans = `SELECT concept_id as conceptId, language, word, ipa, pronunciation, part_of_speech as partOfSpeech, meaning FROM concept_translations`;
+    const sqlConcepts = 'SELECT id, root_note as rootNote, linguistic_note as linguisticNote FROM concepts';
+    const sqlTrans = 'SELECT concept_id as conceptId, language, word, ipa, pronunciation, part_of_speech as partOfSpeech, meaning FROM concept_translations';
 
     return forkJoin({
       conceptsRows: this.executeQuery(sqlConcepts),
@@ -150,8 +129,13 @@ export class TursoBibleService {
         }
 
         for (const t of transRows) {
-          if (conceptMap[t.conceptId]) {
-            conceptMap[t.conceptId].translations[t.language as SupportedLanguage] = {
+          const cId = t.conceptId;
+          if (cId && conceptMap[cId]) {
+            const targetConcept = conceptMap[cId];
+            if (!targetConcept.translations) {
+              targetConcept.translations = {} as any;
+            }
+            (targetConcept.translations as any)[t.language as SupportedLanguage] = {
               word: t.word,
               ipa: t.ipa,
               pronunciation: t.pronunciation,
@@ -176,7 +160,7 @@ export class TursoBibleService {
     const tokenGroupMap = new Map<string, WordToken[]>();
     for (const tok of tokensRows) {
       const vId = tok.verseId || tok.verse_id;
-      const key = `${vId}_${tok.language}`;
+      const key = vId + '_' + tok.language;
       if (!tokenGroupMap.has(key)) {
         tokenGroupMap.set(key, []);
       }
@@ -204,7 +188,7 @@ export class TursoBibleService {
 
       const verse = verseMap.get(vId)!;
       const langKey = vRow.language as SupportedLanguage;
-      const tokKey = `${vId}_${langKey}`;
+      const tokKey = vId + '_' + langKey;
 
       verse.translations[langKey] = {
         language: langKey,

@@ -9,10 +9,15 @@ export interface ConceptTranslation {
 }
 
 export interface Concept {
-  id: string;
+  id?: string;
   rootNote?: string;
   linguisticNote?: string;
-  translations: Record<SupportedLanguage, ConceptTranslation>;
+  translations?: Record<SupportedLanguage, ConceptTranslation>;
+  pt?: ConceptTranslation;
+  en?: ConceptTranslation;
+  ja?: ConceptTranslation;
+  fr?: ConceptTranslation;
+  [key: string]: any;
 }
 
 export interface WordToken {
@@ -20,7 +25,7 @@ export interface WordToken {
   rawWord: string;
   romajiReading?: string;
   furiganaReading?: string;
-  conceptId?: string;
+  conceptId?: string | null;
 }
 
 export interface VerseTranslation {
@@ -50,7 +55,7 @@ export interface SavedVocabItem {
   id: string;
   rawWord: string;
   language: SupportedLanguage;
-  conceptId?: string;
+  conceptId?: string | null;
   mastered: boolean;
   dateAdded: string;
 }
