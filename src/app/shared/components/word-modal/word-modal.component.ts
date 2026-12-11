@@ -437,12 +437,12 @@ export const GENESIS_DICTIONARY: Record<string, any> = {
           <!-- Phonetic & Meaning -->
           <div class="analysis-section">
             <div class="section-label">CLASSE GRAMATICAL E MORFOLOGIA</div>
-            <div class="analysis-value">{{ getTranslation(c, modal.lang).partOfSpeech || 'Gramática e Análise Morfológica' }}</div>
+            <div class="analysis-value">{{ getTranslation(c, 'pt').partOfSpeech || getTranslation(c, modal.lang).partOfSpeech || 'Gramática e Análise Morfológica' }}</div>
           </div>
 
           <div class="analysis-section">
             <div class="section-label">SIGNIFICADO E SENTIDO NO VERSÍCULO</div>
-            <div class="analysis-value">{{ getTranslation(c, modal.lang).meaning || 'Vocabulário Bíblico Multilíngue' }}</div>
+            <div class="analysis-value">{{ getTranslation(c, 'pt').meaning || getTranslation(c, modal.lang).meaning || 'Vocabulário Bíblico Multilíngue' }}</div>
           </div>
 
           <!-- Equivalents Grid -->

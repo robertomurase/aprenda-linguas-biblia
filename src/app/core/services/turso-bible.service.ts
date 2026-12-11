@@ -1,14 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, map, forkJoin, of } from 'rxjs';
-import { Passage, Verse, Concept, WordToken, SupportedLanguage, VerseTranslation } from '../models/bible.model';
+import { Observable, map, forkJoin } from 'rxjs';
+import { Passage, Verse, Concept, WordToken, SupportedLanguage } from '../models/bible.model';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TursoBibleService {
-  // Configuração das Credenciais do Turso via Environment
   private get tursoUrl(): string {
     let url = (environment.tursoUrl || '').trim();
     if (!url) return '';
@@ -42,9 +41,6 @@ export class TursoBibleService {
     });
   }
 
-  /**
-   * Executa uma consulta SQL na API REST de Pipeline do Turso (libsql over HTTP)
-   */
   private executeQuery<T = any>(sql: string, args: any[] = []): Observable<T[]> {
     const body = {
       requests: [
@@ -79,20 +75,13 @@ export class TursoBibleService {
     );
   }
 
-  /**
-   * Obtém todas as passagens bíblicas cadastradas no Turso
-   */
   getPassages(): Observable<Passage[]> {
     const sql = 'SELECT id, reference, title, description, total_verses as totalVerses FROM passages ORDER BY id';
     return this.executeQuery<Passage>(sql);
   }
 
-  /**
-   * Obtém os versículos completos de uma passagem com todas as traduções e tokens palavra por palavra
-   */
   getVersesByPassage(passageId: string): Observable<Verse[]> {
     const sqlVerses = 'SELECT v.id, v.passage_id as passageId, v.chapter, v.verse_number as verseNumber, vt.language, vt.version_name as versionName, vt.full_text as fullText FROM verses v JOIN verse_translations vt ON v.id = vt.verse_id WHERE v.passage_id = ? ORDER BY v.verse_number, vt.language';
-
     const sqlTokens = 'SELECT wt.verse_id as verseId, wt.language, wt.token_index as tokenIndex, wt.raw_word as rawWord, wt.romaji_reading as romajiReading, wt.furigana_reading as furiganaReading, wt.concept_id as conceptId FROM word_tokens wt JOIN verses v ON wt.verse_id = v.id WHERE v.passage_id = ? ORDER BY wt.verse_id, wt.language, wt.token_index';
 
     return forkJoin({
@@ -105,9 +94,6 @@ export class TursoBibleService {
     );
   }
 
-  /**
-   * Obtém todos os conceitos morfológicos com traduções, raízes bíblicas e notas linguísticas
-   */
   getConcepts(): Observable<Record<string, Concept>> {
     const sqlConcepts = 'SELECT id, root_note as rootNote, linguistic_note as linguisticNote FROM concepts';
     const sqlTrans = 'SELECT concept_id as conceptId, language, word, ipa, pronunciation, part_of_speech as partOfSpeech, meaning FROM concept_translations';
@@ -150,13 +136,9 @@ export class TursoBibleService {
     );
   }
 
-  /**
-   * Agrupa as linhas de versículos e tokens no modelo de dados do Angular
-   */
   private assembleVerses(versesRows: any[], tokensRows: any[]): Verse[] {
     const verseMap = new Map<string, Verse>();
 
-    // Indexar Tokens por [verseId_language]
     const tokenGroupMap = new Map<string, WordToken[]>();
     for (const tok of tokensRows) {
       const vId = tok.verseId || tok.verse_id;
@@ -173,7 +155,6 @@ export class TursoBibleService {
       });
     }
 
-    // Montar estrutura de Versículos
     for (const vRow of versesRows) {
       const vId = vRow.id;
       if (!verseMap.has(vId)) {
