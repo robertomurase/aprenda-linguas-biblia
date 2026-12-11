@@ -2,19 +2,76 @@ import { Passage, Verse, Concept } from '../models/bible.model';
 
 export const PASSAGES: Passage[] = [
   {
-    "id": "gen-1-1-31",
-    "reference": "Gênesis 1:1-31",
-    "title": "A Criação do Mundo",
-    "description": "O relato bíblico da criação do universo por Deus.",
-    "totalVerses": 31
+    id: 'gen-1-1-31',
+    reference: 'Gênesis 1:1-31',
+    title: 'A Criação do Mundo',
+    description: 'O relato bíblico da criação do universo por Deus.',
+    totalVerses: 31
   }
 ];
 
 export const CONCEPTS: Record<string, Concept> = {
+  "beginning": {
+    "id": "beginning",
+    "rootNote": "Heb: בְּרֵאשִׁית (Bereshit) - \"no princípio\", de rosh (cabeça). Grk: ἐν ἀρχῇ (en archē).",
+    "linguisticNote": "Au commencement = Em francês, locução nominal que traduz o termo hebraico Bereshit.",
+    "translations": {
+      "pt": {
+        "word": "princípio",
+        "ipa": "/pɾĩ.ˈsi.pju/",
+        "partOfSpeech": "Substantivo Masculino",
+        "meaning": "Origem primordial de todas as coisas e do tempo."
+      },
+      "en": {
+        "word": "beginning",
+        "ipa": "/bɪˈɡɪn.ɪŋ/",
+        "partOfSpeech": "Noun",
+        "meaning": "The absolute start of time and creation."
+      },
+      "ja": {
+        "word": "初めに",
+        "pronunciation": "Hajime ni",
+        "ipa": "hajime ni",
+        "partOfSpeech": "Substantivo + Partícula",
+        "meaning": "No começo supremo antes do tempo."
+      },
+      "fr": {
+        "word": "commencement",
+        "ipa": "/kɔ.mɑ̃s.mɑ̃/",
+        "partOfSpeech": "Nom masculin",
+        "meaning": "Origine première du cosmos et du temps."
+      }
+    },
+    "pt": {
+      "word": "princípio",
+      "ipa": "/pɾĩ.ˈsi.pju/",
+      "partOfSpeech": "Substantivo Masculino",
+      "meaning": "Origem primordial de todas as coisas e do tempo."
+    },
+    "en": {
+      "word": "beginning",
+      "ipa": "/bɪˈɡɪn.ɪŋ/",
+      "partOfSpeech": "Noun",
+      "meaning": "The absolute start of time and creation."
+    },
+    "ja": {
+      "word": "初めに",
+      "pronunciation": "Hajime ni",
+      "ipa": "hajime ni",
+      "partOfSpeech": "Substantivo + Partícula",
+      "meaning": "No começo supremo antes do tempo."
+    },
+    "fr": {
+      "word": "commencement",
+      "ipa": "/kɔ.mɑ̃s.mɑ̃/",
+      "partOfSpeech": "Nom masculin",
+      "meaning": "Origine première du cosmos et du temps."
+    }
+  },
   "god": {
     "id": "god",
-    "rootNote": "Heb: אֱלֹהִים (Elohim) - Deus em majestade. Grk: Θεός (Theos).",
-    "linguisticNote": "Dieu = Nome próprio do Criador em francês, derivado do latim Deus.",
+    "rootNote": "Heb: אֱלֹהִים (Elohim) - Deus em majestade (plural majestático). Grk: Θεός (Theos).",
+    "linguisticNote": "Dieu = Nome próprio do Criador em francês, do latim Deus.",
     "translations": {
       "pt": {
         "word": "Deus",
@@ -68,63 +125,6 @@ export const CONCEPTS: Record<string, Concept> = {
       "meaning": "L'Être Suprême et Créateur du cosmos."
     }
   },
-  "beginning": {
-    "id": "beginning",
-    "rootNote": "Heb: בְּרֵאשִׁית (Bereshit) - \"no princípio\", de rosh (cabeça/início). Grk: ἐν ἀρχῇ (en archē).",
-    "linguisticNote": "Au commencement = Locução nominal em francês para o hebraico Bereshit.",
-    "translations": {
-      "pt": {
-        "word": "princípio",
-        "ipa": "/pɾĩ.ˈsi.pju/",
-        "partOfSpeech": "Substantivo Masculino",
-        "meaning": "Origem primordial de todas as coisas e do tempo antes da criação."
-      },
-      "en": {
-        "word": "beginning",
-        "ipa": "/bɪˈɡɪn.ɪŋ/",
-        "partOfSpeech": "Noun / Phrase",
-        "meaning": "The absolute start of time and creation."
-      },
-      "ja": {
-        "word": "初めに",
-        "pronunciation": "Hajime ni",
-        "ipa": "hajime ni",
-        "partOfSpeech": "Substantivo + Partícula",
-        "meaning": "No começo supremo antes do tempo."
-      },
-      "fr": {
-        "word": "commencement",
-        "ipa": "/o kɔ.mɑ̃s.mɑ̃/",
-        "partOfSpeech": "Nom masculin",
-        "meaning": "Origine première du cosmos et du temps."
-      }
-    },
-    "pt": {
-      "word": "princípio",
-      "ipa": "/pɾĩ.ˈsi.pju/",
-      "partOfSpeech": "Substantivo Masculino",
-      "meaning": "Origem primordial de todas as coisas e do tempo antes da criação."
-    },
-    "en": {
-      "word": "beginning",
-      "ipa": "/bɪˈɡɪn.ɪŋ/",
-      "partOfSpeech": "Noun / Phrase",
-      "meaning": "The absolute start of time and creation."
-    },
-    "ja": {
-      "word": "初めに",
-      "pronunciation": "Hajime ni",
-      "ipa": "hajime ni",
-      "partOfSpeech": "Substantivo + Partícula",
-      "meaning": "No começo supremo antes do tempo."
-    },
-    "fr": {
-      "word": "commencement",
-      "ipa": "/o kɔ.mɑ̃s.mɑ̃/",
-      "partOfSpeech": "Nom masculin",
-      "meaning": "Origine première du cosmos et du temps."
-    }
-  },
   "created": {
     "id": "created",
     "rootNote": "Heb: בָּרָא (bara) - criar do nada, ato exclusivo de Deus. Grk: ἐποίησεν (epoiēsen).",
@@ -134,7 +134,7 @@ export const CONCEPTS: Record<string, Concept> = {
         "word": "criou",
         "ipa": "/kɾi.ˈow/",
         "partOfSpeech": "Verbo (Passado)",
-        "meaning": "Fez existir a matéria e o cosmos do nada por poder divino."
+        "meaning": "Fez existir do nada por poder supremo divino."
       },
       "en": {
         "word": "created",
@@ -153,14 +153,14 @@ export const CONCEPTS: Record<string, Concept> = {
         "word": "créa",
         "ipa": "/kʁe.a/",
         "partOfSpeech": "Verbe (Passé simple)",
-        "meaning": "A donné l'existence à la matière à partir de rien."
+        "meaning": "A donné l'existence à partir de rien."
       }
     },
     "pt": {
       "word": "criou",
       "ipa": "/kɾi.ˈow/",
       "partOfSpeech": "Verbo (Passado)",
-      "meaning": "Fez existir a matéria e o cosmos do nada por poder divino."
+      "meaning": "Fez existir do nada por poder supremo divino."
     },
     "en": {
       "word": "created",
@@ -179,25 +179,25 @@ export const CONCEPTS: Record<string, Concept> = {
       "word": "créa",
       "ipa": "/kʁe.a/",
       "partOfSpeech": "Verbe (Passé simple)",
-      "meaning": "A donné l'existence à la matière à partir de rien."
+      "meaning": "A donné l'existence à partir de rien."
     }
   },
   "heavens": {
     "id": "heavens",
-    "rootNote": "Heb: שָׁמַיִם (Shamayim) - a expansão celestial. Grk: οὐρανός (ouranos).",
-    "linguisticNote": "cieux = Plural de ciel em francês.",
+    "rootNote": "Heb: שָׁמַיִם (Shamayim) - céus no plural majestático. Grk: οὐρανός (ouranos).",
+    "linguisticNote": "les cieux = Plural de ciel em francês.",
     "translations": {
       "pt": {
         "word": "céus",
         "ipa": "/ˈsɛ.uʃ/",
         "partOfSpeech": "Substantivo Plural",
-        "meaning": "A amplidão celestial e o cosmos estelar."
+        "meaning": "A amplidão celestial e o cosmos estendido."
       },
       "en": {
         "word": "heavens",
         "ipa": "/ˈhɛv.ənz/",
         "partOfSpeech": "Plural Noun",
-        "meaning": "The sky and celestial realm."
+        "meaning": "The celestial realm and outer expanse."
       },
       "ja": {
         "word": "天",
@@ -208,22 +208,22 @@ export const CONCEPTS: Record<string, Concept> = {
       },
       "fr": {
         "word": "cieux",
-        "ipa": "/le sjø/",
+        "ipa": "/sjø/",
         "partOfSpeech": "Nom masculin pluriel",
-        "meaning": "L'espace céleste et la voûte céleste."
+        "meaning": "L'espace céleste et le cosmos."
       }
     },
     "pt": {
       "word": "céus",
       "ipa": "/ˈsɛ.uʃ/",
       "partOfSpeech": "Substantivo Plural",
-      "meaning": "A amplidão celestial e o cosmos estelar."
+      "meaning": "A amplidão celestial e o cosmos estendido."
     },
     "en": {
       "word": "heavens",
       "ipa": "/ˈhɛv.ənz/",
       "partOfSpeech": "Plural Noun",
-      "meaning": "The sky and celestial realm."
+      "meaning": "The celestial realm and outer expanse."
     },
     "ja": {
       "word": "天",
@@ -234,135 +234,78 @@ export const CONCEPTS: Record<string, Concept> = {
     },
     "fr": {
       "word": "cieux",
-      "ipa": "/le sjø/",
+      "ipa": "/sjø/",
       "partOfSpeech": "Nom masculin pluriel",
-      "meaning": "L'espace céleste et la voûte céleste."
+      "meaning": "L'espace céleste et le cosmos."
     }
   },
   "earth": {
     "id": "earth",
-    "rootNote": "Heb: אֶרֶץ (Eretz) - o mundo terrestre. Grk: γῆ (gē).",
+    "rootNote": "Heb: אֶרֶץ (Eretz) - terra/solo habitável. Grk: γῆ (gē).",
     "linguisticNote": "la terre = Substantivo feminino em francês.",
     "translations": {
       "pt": {
         "word": "terra",
         "ipa": "/ˈtɛ.ʁɐ/",
         "partOfSpeech": "Substantivo Feminino",
-        "meaning": "O mundo físico e habitação terrestre."
+        "meaning": "O mundo físico terrestre e habitação da criação."
       },
       "en": {
         "word": "earth",
         "ipa": "/ɜːθ/",
         "partOfSpeech": "Noun",
-        "meaning": "The physical world and earthly domain."
+        "meaning": "The physical terrestrial world."
       },
       "ja": {
         "word": "地",
         "pronunciation": "Chi",
         "ipa": "chi",
         "partOfSpeech": "Substantivo",
-        "meaning": "A terra física e o mundo."
+        "meaning": "A terra e o mundo terrestre."
       },
       "fr": {
         "word": "terre",
-        "ipa": "/la tɛʁ/",
+        "ipa": "/tɛʁ/",
         "partOfSpeech": "Nom féminin",
-        "meaning": "Le monde physique et la demeure terrestre."
+        "meaning": "Le monde terrestre et la planète."
       }
     },
     "pt": {
       "word": "terra",
       "ipa": "/ˈtɛ.ʁɐ/",
       "partOfSpeech": "Substantivo Feminino",
-      "meaning": "O mundo físico e habitação terrestre."
+      "meaning": "O mundo físico terrestre e habitação da criação."
     },
     "en": {
       "word": "earth",
       "ipa": "/ɜːθ/",
       "partOfSpeech": "Noun",
-      "meaning": "The physical world and earthly domain."
+      "meaning": "The physical terrestrial world."
     },
     "ja": {
       "word": "地",
       "pronunciation": "Chi",
       "ipa": "chi",
       "partOfSpeech": "Substantivo",
-      "meaning": "A terra física e o mundo."
+      "meaning": "A terra e o mundo terrestre."
     },
     "fr": {
       "word": "terre",
-      "ipa": "/la tɛʁ/",
+      "ipa": "/tɛʁ/",
       "partOfSpeech": "Nom féminin",
-      "meaning": "Le monde physique et la demeure terrestre."
-    }
-  },
-  "light": {
-    "id": "light",
-    "rootNote": "Heb: אוֹר (Or) - iluminação física e espiritual. Grk: φῶς (phōs).",
-    "linguisticNote": "lumière = Substantivo feminino em francês.",
-    "translations": {
-      "pt": {
-        "word": "luz",
-        "ipa": "/luʃ/",
-        "partOfSpeech": "Substantivo Feminino",
-        "meaning": "Iluminação primordial criada por ordem de Deus."
-      },
-      "en": {
-        "word": "light",
-        "ipa": "/laɪt/",
-        "partOfSpeech": "Noun",
-        "meaning": "Primordial illumination brought by divine command."
-      },
-      "ja": {
-        "word": "光",
-        "pronunciation": "Hikari",
-        "ipa": "hikari",
-        "partOfSpeech": "Substantivo",
-        "meaning": "A luz primordial divina."
-      },
-      "fr": {
-        "word": "lumière",
-        "ipa": "/ly.mjɛʁ/",
-        "partOfSpeech": "Nom féminin",
-        "meaning": "Illumination première créée par la parole de Dieu."
-      }
-    },
-    "pt": {
-      "word": "luz",
-      "ipa": "/luʃ/",
-      "partOfSpeech": "Substantivo Feminino",
-      "meaning": "Iluminação primordial criada por ordem de Deus."
-    },
-    "en": {
-      "word": "light",
-      "ipa": "/laɪt/",
-      "partOfSpeech": "Noun",
-      "meaning": "Primordial illumination brought by divine command."
-    },
-    "ja": {
-      "word": "光",
-      "pronunciation": "Hikari",
-      "ipa": "hikari",
-      "partOfSpeech": "Substantivo",
-      "meaning": "A luz primordial divina."
-    },
-    "fr": {
-      "word": "lumière",
-      "ipa": "/ly.mjɛʁ/",
-      "partOfSpeech": "Nom féminin",
-      "meaning": "Illumination première créée par la parole de Dieu."
+      "meaning": "Le monde terrestre et la planète."
     }
   },
   "formless": {
     "id": "formless",
-    "rootNote": "Heb: תֹּהוּ (Tohu) - caos informe primordial. Grk: ἀόρατος (aoratos).",
+    "rootNote": "Heb: תֹּהוּ (Tohu) - caos informe primordial. Grk: ἀóρατος (aoratos).",
     "linguisticNote": "informe = Adjetivo francês derivado do latim informis.",
     "translations": {
       "pt": {
         "word": "sem forma",
         "ipa": "/sẽ ˈfɔʁ.mɐ/",
-        "partOfSpeech": "Adjetivo",
-        "meaning": "Estado caótico amorfo e não estruturado da matéria inicial."
+        "partOfSpeech": "Locução Adjetiva",
+        "meaning": "Estado caótico amorfo da matéria inicial."
       },
       "en": {
         "word": "formless",
@@ -374,8 +317,8 @@ export const CONCEPTS: Record<string, Concept> = {
         "word": "形がなく",
         "pronunciation": "Katachi ga naku",
         "ipa": "katachi ga naku",
-        "partOfSpeech": "Adjetivo",
-        "meaning": "Estado amorfo sem estrutura."
+        "partOfSpeech": "Expressão Adjetiva",
+        "meaning": "Sem forma estruturada."
       },
       "fr": {
         "word": "informe",
@@ -387,8 +330,8 @@ export const CONCEPTS: Record<string, Concept> = {
     "pt": {
       "word": "sem forma",
       "ipa": "/sẽ ˈfɔʁ.mɐ/",
-      "partOfSpeech": "Adjetivo",
-      "meaning": "Estado caótico amorfo e não estruturado da matéria inicial."
+      "partOfSpeech": "Locução Adjetiva",
+      "meaning": "Estado caótico amorfo da matéria inicial."
     },
     "en": {
       "word": "formless",
@@ -400,8 +343,8 @@ export const CONCEPTS: Record<string, Concept> = {
       "word": "形がなく",
       "pronunciation": "Katachi ga naku",
       "ipa": "katachi ga naku",
-      "partOfSpeech": "Adjetivo",
-      "meaning": "Estado amorfo sem estrutura."
+      "partOfSpeech": "Expressão Adjetiva",
+      "meaning": "Sem forma estruturada."
     },
     "fr": {
       "word": "informe",
@@ -412,27 +355,27 @@ export const CONCEPTS: Record<string, Concept> = {
   },
   "empty": {
     "id": "empty",
-    "rootNote": "Heb: בֹּהוּ (Bohu) - vazio/desolação primordial. Grk: αֲκατασκεύαστος.",
-    "linguisticNote": "vide = Adjetivo em francês para o hebraico Bohu.",
+    "rootNote": "Heb: בֹּהוּ (Bohu) - vazio primordial. Grk: ἀκατασκεύαστος (akataskeuastos).",
+    "linguisticNote": "vide = Adjetivo em francês para espaço desprovido de vida.",
     "translations": {
       "pt": {
         "word": "vazia",
         "ipa": "/va.ˈzi.ɐ/",
-        "partOfSpeech": "Adjetivo",
-        "meaning": "Ausência total de vida ou habitantes primordiais."
+        "partOfSpeech": "Adjetivo Feminino",
+        "meaning": "Ausência total de vida ou habitantes primordials."
       },
       "en": {
         "word": "empty",
-        "ipa": "/ˈɛm.pti/",
+        "ipa": "/ˈɛmp.ti/",
         "partOfSpeech": "Adjective",
-        "meaning": "Void of life or inhabitants."
+        "meaning": "Void, unfilled and uninhabited."
       },
       "ja": {
         "word": "何もなかった",
         "pronunciation": "Nani mo nakatta",
         "ipa": "nani mo nakatta",
-        "partOfSpeech": "Adjetivo",
-        "meaning": "Vazio sem habitantes."
+        "partOfSpeech": "Expressão",
+        "meaning": "Vazio de vida e habitantes."
       },
       "fr": {
         "word": "vide",
@@ -444,21 +387,21 @@ export const CONCEPTS: Record<string, Concept> = {
     "pt": {
       "word": "vazia",
       "ipa": "/va.ˈzi.ɐ/",
-      "partOfSpeech": "Adjetivo",
-      "meaning": "Ausência total de vida ou habitantes primordiais."
+      "partOfSpeech": "Adjetivo Feminino",
+      "meaning": "Ausência total de vida ou habitantes primordials."
     },
     "en": {
       "word": "empty",
-      "ipa": "/ˈɛm.pti/",
+      "ipa": "/ˈɛmp.ti/",
       "partOfSpeech": "Adjective",
-      "meaning": "Void of life or inhabitants."
+      "meaning": "Void, unfilled and uninhabited."
     },
     "ja": {
       "word": "何もなかった",
       "pronunciation": "Nani mo nakatta",
       "ipa": "nani mo nakatta",
-      "partOfSpeech": "Adjetivo",
-      "meaning": "Vazio sem habitantes."
+      "partOfSpeech": "Expressão",
+      "meaning": "Vazio de vida e habitantes."
     },
     "fr": {
       "word": "vide",
@@ -469,8 +412,8 @@ export const CONCEPTS: Record<string, Concept> = {
   },
   "darkness": {
     "id": "darkness",
-    "rootNote": "Heb: חֹשֶׁךְ (Choshek) - escuridão/trevas. Grk: σκότος (skotos).",
-    "linguisticNote": "ténèbres = Nome masculino plural em francês.",
+    "rootNote": "Heb: חֹשֶׁךְ (Choshek) - escuridão primordial. Grk: σκότος (skotos).",
+    "linguisticNote": "les ténèbres = Substantivo feminino plural em francês.",
     "translations": {
       "pt": {
         "word": "trevas",
@@ -480,22 +423,22 @@ export const CONCEPTS: Record<string, Concept> = {
       },
       "en": {
         "word": "darkness",
-        "ipa": "/ˈdɑːk.nəs/",
-        "partOfSpeech": "Plural Noun",
-        "meaning": "Deep darkness covering the primordial abyss."
+        "ipa": "/ˈdɑːk.nɪs/",
+        "partOfSpeech": "Noun",
+        "meaning": "Deep darkness covering the primordial deep."
       },
       "ja": {
         "word": "やみが",
         "pronunciation": "Yami ga",
         "ipa": "yami ga",
-        "partOfSpeech": "Substantivo",
-        "meaning": "Escuridão profunda."
+        "partOfSpeech": "Substantivo + Partícula",
+        "meaning": "A escuridão primordial."
       },
       "fr": {
         "word": "ténèbres",
         "ipa": "/te.nɛbʁ/",
-        "partOfSpeech": "Nom masculin pluriel",
-        "meaning": "L'obscurité profonde première sur l'abîme."
+        "partOfSpeech": "Nom féminin pluriel",
+        "meaning": "L'obscurité profonde première."
       }
     },
     "pt": {
@@ -506,250 +449,136 @@ export const CONCEPTS: Record<string, Concept> = {
     },
     "en": {
       "word": "darkness",
-      "ipa": "/ˈdɑːk.nəs/",
-      "partOfSpeech": "Plural Noun",
-      "meaning": "Deep darkness covering the primordial abyss."
+      "ipa": "/ˈdɑːk.nɪs/",
+      "partOfSpeech": "Noun",
+      "meaning": "Deep darkness covering the primordial deep."
     },
     "ja": {
       "word": "やみが",
       "pronunciation": "Yami ga",
       "ipa": "yami ga",
-      "partOfSpeech": "Substantivo",
-      "meaning": "Escuridão profunda."
+      "partOfSpeech": "Substantivo + Partícula",
+      "meaning": "A escuridão primordial."
     },
     "fr": {
       "word": "ténèbres",
       "ipa": "/te.nɛbʁ/",
-      "partOfSpeech": "Nom masculin pluriel",
-      "meaning": "L'obscurité profonde première sur l'abîme."
+      "partOfSpeech": "Nom féminin pluriel",
+      "meaning": "L'obscurité profonde première."
     }
   },
   "deep": {
     "id": "deep",
-    "rootNote": "Heb: תְּהוֹם (Tehom) - oceano profundo/abismo. Grk: ἄβυσσος (abyssos).",
-    "linguisticNote": "l'abîme = Substantivo masculino em francês.",
+    "rootNote": "Heb: תְּהוֹם (Tehom) - águas abissais primordiais. Grk: ἄβυσσος (abyssos).",
+    "linguisticNote": "l'abîme = Nom masculin em francês do grego abyssos.",
     "translations": {
       "pt": {
-        "word": "do abismo",
-        "ipa": "/du a.ˈbiz.mu/",
-        "partOfSpeech": "Substantivo",
-        "meaning": "As águas profundas do abismo primordial."
+        "word": "abismo",
+        "ipa": "/a.ˈbiz.mu/",
+        "partOfSpeech": "Substantivo Masculino",
+        "meaning": "As águas profundas insondáveis da criação."
       },
       "en": {
-        "word": "of the deep",
-        "ipa": "/əv ðə diːp/",
-        "partOfSpeech": "Noun Phrase",
-        "meaning": "The deep primordial fluid waters."
+        "word": "deep",
+        "ipa": "/diːp/",
+        "partOfSpeech": "Noun",
+        "meaning": "The primordial deep water abyss."
       },
       "ja": {
         "word": "大水の",
         "pronunciation": "Ōmizu no",
         "ipa": "ōmizu no",
-        "partOfSpeech": "Substantivo",
-        "meaning": "O grande abismo de águas."
+        "partOfSpeech": "Substantivo + Partícula",
+        "meaning": "Do grande abismo d'água."
       },
       "fr": {
-        "word": "de l'abîme",
-        "ipa": "/də l a.bim/",
+        "word": "abîme",
+        "ipa": "/a.bim/",
         "partOfSpeech": "Nom masculin",
-        "meaning": "L'abîme d'eaux profondes primordiales."
+        "meaning": "L'abîme d'eaux premières insondables."
       }
     },
     "pt": {
-      "word": "do abismo",
-      "ipa": "/du a.ˈbiz.mu/",
-      "partOfSpeech": "Substantivo",
-      "meaning": "As águas profundas do abismo primordial."
+      "word": "abismo",
+      "ipa": "/a.ˈbiz.mu/",
+      "partOfSpeech": "Substantivo Masculino",
+      "meaning": "As águas profundas insondáveis da criação."
     },
     "en": {
-      "word": "of the deep",
-      "ipa": "/əv ðə diːp/",
-      "partOfSpeech": "Noun Phrase",
-      "meaning": "The deep primordial fluid waters."
+      "word": "deep",
+      "ipa": "/diːp/",
+      "partOfSpeech": "Noun",
+      "meaning": "The primordial deep water abyss."
     },
     "ja": {
       "word": "大水の",
       "pronunciation": "Ōmizu no",
       "ipa": "ōmizu no",
-      "partOfSpeech": "Substantivo",
-      "meaning": "O grande abismo de águas."
+      "partOfSpeech": "Substantivo + Partícula",
+      "meaning": "Do grande abismo d'água."
     },
     "fr": {
-      "word": "de l'abîme",
-      "ipa": "/də l a.bim/",
+      "word": "abîme",
+      "ipa": "/a.bim/",
       "partOfSpeech": "Nom masculin",
-      "meaning": "L'abîme d'eaux profondes primordiales."
+      "meaning": "L'abîme d'eaux premières insondables."
     }
   },
   "spirit": {
     "id": "spirit",
-    "rootNote": "Heb: רוּחַ (Rauch) - sopro/vento/Espírito. Grk: πνεῦμα (pneuma).",
-    "linguisticNote": "l'esprit = Substantivo masculino em francês.",
+    "rootNote": "Heb: רוּחַ (Ruach) - vento/sopro/espírito de Deus. Grk: πνεῦμα (pneuma).",
+    "linguisticNote": "l'Esprit = Nom masculin em francês derivado do latim spiritus.",
     "translations": {
       "pt": {
         "word": "Espírito",
         "ipa": "/is.ˈpi.ɾi.tu/",
         "partOfSpeech": "Substantivo Próprio",
-        "meaning": "O Espírito de Deus que paira e opera na criação."
+        "meaning": "O Espírito Divino que paira e gera vida."
       },
       "en": {
         "word": "Spirit",
         "ipa": "/ˈspɪɹ.ɪt/",
         "partOfSpeech": "Proper Noun",
-        "meaning": "The Holy Spirit of God hovering over creation."
+        "meaning": "The Divine Spirit hovering to bring forth creation."
       },
       "ja": {
         "word": "霊",
         "pronunciation": "Rei",
         "ipa": "rei",
-        "partOfSpeech": "Substantivo Próprio",
-        "meaning": "O Espírito de Deus."
+        "partOfSpeech": "Substantivo",
+        "meaning": "O Espírito Santo de Deus."
       },
       "fr": {
-        "word": "esprit",
+        "word": "Esprit",
         "ipa": "/ɛs.pʁi/",
-        "partOfSpeech": "Nom masculin",
-        "meaning": "L'Esprit de Dieu créateur."
+        "partOfSpeech": "Nom propre",
+        "meaning": "L'Esprit Divin créateur de vie."
       }
     },
     "pt": {
       "word": "Espírito",
       "ipa": "/is.ˈpi.ɾi.tu/",
       "partOfSpeech": "Substantivo Próprio",
-      "meaning": "O Espírito de Deus que paira e opera na criação."
+      "meaning": "O Espírito Divino que paira e gera vida."
     },
     "en": {
       "word": "Spirit",
       "ipa": "/ˈspɪɹ.ɪt/",
       "partOfSpeech": "Proper Noun",
-      "meaning": "The Holy Spirit of God hovering over creation."
+      "meaning": "The Divine Spirit hovering to bring forth creation."
     },
     "ja": {
       "word": "霊",
       "pronunciation": "Rei",
       "ipa": "rei",
-      "partOfSpeech": "Substantivo Próprio",
-      "meaning": "O Espírito de Deus."
-    },
-    "fr": {
-      "word": "esprit",
-      "ipa": "/ɛs.pʁi/",
-      "partOfSpeech": "Nom masculin",
-      "meaning": "L'Esprit de Dieu créateur."
-    }
-  },
-  "hovering": {
-    "id": "hovering",
-    "rootNote": "Heb: מְרַחֶפֶת (Merachephet) - pairar/chocar com carinho. Grk: ἐπεφέρετο.",
-    "linguisticNote": "se mouvait = Verbo pronominal no imperfeito em francês.",
-    "translations": {
-      "pt": {
-        "word": "se movia",
-        "ipa": "/si mo.ˈvi.ɐ/",
-        "partOfSpeech": "Verbo (Passado Contínuo)",
-        "meaning": "Movimento atencioso e gerador de vida sobre a criação."
-      },
-      "en": {
-        "word": "was hovering",
-        "ipa": "/wɒz ˈhʌv.ə.ɹɪŋ/",
-        "partOfSpeech": "Verb Phrase",
-        "meaning": "Hovering attentively to bring forth life."
-      },
-      "ja": {
-        "word": "動いていた",
-        "pronunciation": "Ugoite ita",
-        "ipa": "ugoite ita",
-        "partOfSpeech": "Verbo",
-        "meaning": "Pairava em movimento atencioso."
-      },
-      "fr": {
-        "word": "se mouvait",
-        "ipa": "/sə mu.vɛ/",
-        "partOfSpeech": "Verbe (Imparfait)",
-        "meaning": "Planait avec soin sur les eaux premières."
-      }
-    },
-    "pt": {
-      "word": "se movia",
-      "ipa": "/si mo.ˈvi.ɐ/",
-      "partOfSpeech": "Verbo (Passado Contínuo)",
-      "meaning": "Movimento atencioso e gerador de vida sobre a criação."
-    },
-    "en": {
-      "word": "was hovering",
-      "ipa": "/wɒz ˈhʌv.ə.ɹɪŋ/",
-      "partOfSpeech": "Verb Phrase",
-      "meaning": "Hovering attentively to bring forth life."
-    },
-    "ja": {
-      "word": "動いていた",
-      "pronunciation": "Ugoite ita",
-      "ipa": "ugoite ita",
-      "partOfSpeech": "Verbo",
-      "meaning": "Pairava em movimento atencioso."
-    },
-    "fr": {
-      "word": "se mouvait",
-      "ipa": "/sə mu.vɛ/",
-      "partOfSpeech": "Verbe (Imparfait)",
-      "meaning": "Planait avec soin sur les eaux premières."
-    }
-  },
-  "waters": {
-    "id": "waters",
-    "rootNote": "Heb: מַיִם (Mayim) - águas/fluido. Grk: ὕδωρ (hydōr).",
-    "linguisticNote": "les eaux = Plural de eau em francês.",
-    "translations": {
-      "pt": {
-        "word": "águas",
-        "ipa": "/ˈa.ɡwɐʃ/",
-        "partOfSpeech": "Substantivo Plural",
-        "meaning": "A massa fluida primordial sobre a qual Deus opera."
-      },
-      "en": {
-        "word": "waters",
-        "ipa": "/ˈwɑː.tɚz/",
-        "partOfSpeech": "Plural Noun",
-        "meaning": "The primordial fluid waters."
-      },
-      "ja": {
-        "word": "水",
-        "pronunciation": "Mizu",
-        "ipa": "mizu",
-        "partOfSpeech": "Substantivo",
-        "meaning": "As águas primordiais."
-      },
-      "fr": {
-        "word": "eaux",
-        "ipa": "/o/",
-        "partOfSpeech": "Nom féminin pluriel",
-        "meaning": "Les eaux primordiales fluides."
-      }
-    },
-    "pt": {
-      "word": "águas",
-      "ipa": "/ˈa.ɡwɐʃ/",
-      "partOfSpeech": "Substantivo Plural",
-      "meaning": "A massa fluida primordial sobre a qual Deus opera."
-    },
-    "en": {
-      "word": "waters",
-      "ipa": "/ˈwɑː.tɚz/",
-      "partOfSpeech": "Plural Noun",
-      "meaning": "The primordial fluid waters."
-    },
-    "ja": {
-      "word": "水",
-      "pronunciation": "Mizu",
-      "ipa": "mizu",
       "partOfSpeech": "Substantivo",
-      "meaning": "As águas primordiais."
+      "meaning": "O Espírito Santo de Deus."
     },
     "fr": {
-      "word": "eaux",
-      "ipa": "/o/",
-      "partOfSpeech": "Nom féminin pluriel",
-      "meaning": "Les eaux primordiales fluides."
+      "word": "Esprit",
+      "ipa": "/ɛs.pʁi/",
+      "partOfSpeech": "Nom propre",
+      "meaning": "L'Esprit Divin créateur de vie."
     }
   },
   "water": {
@@ -807,6 +636,63 @@ export const CONCEPTS: Record<string, Concept> = {
       "ipa": "/o/",
       "partOfSpeech": "Nom féminin pluriel",
       "meaning": "Les eaux premières de la création."
+    }
+  },
+  "light": {
+    "id": "light",
+    "rootNote": "Heb: אוֹר (Or) - luz física e espiritual. Grk: φῶς (phos).",
+    "linguisticNote": "la lumière = Substantivo feminino em francês.",
+    "translations": {
+      "pt": {
+        "word": "luz",
+        "ipa": "/luʃ/",
+        "partOfSpeech": "Substantivo Feminino",
+        "meaning": "Iluminação primordial criada pela palavra de Deus."
+      },
+      "en": {
+        "word": "light",
+        "ipa": "/laɪt/",
+        "partOfSpeech": "Noun",
+        "meaning": "The first created physical light."
+      },
+      "ja": {
+        "word": "光",
+        "pronunciation": "Hikari",
+        "ipa": "hikari",
+        "partOfSpeech": "Substantivo",
+        "meaning": "A luz primordial da criação."
+      },
+      "fr": {
+        "word": "lumière",
+        "ipa": "/ly.mjɛʁ/",
+        "partOfSpeech": "Nom féminin",
+        "meaning": "La lumière première créée par Dieu."
+      }
+    },
+    "pt": {
+      "word": "luz",
+      "ipa": "/luʃ/",
+      "partOfSpeech": "Substantivo Feminino",
+      "meaning": "Iluminação primordial criada pela palavra de Deus."
+    },
+    "en": {
+      "word": "light",
+      "ipa": "/laɪt/",
+      "partOfSpeech": "Noun",
+      "meaning": "The first created physical light."
+    },
+    "ja": {
+      "word": "光",
+      "pronunciation": "Hikari",
+      "ipa": "hikari",
+      "partOfSpeech": "Substantivo",
+      "meaning": "A luz primordial da criação."
+    },
+    "fr": {
+      "word": "lumière",
+      "ipa": "/ly.mjɛʁ/",
+      "partOfSpeech": "Nom féminin",
+      "meaning": "La lumière première créée par Dieu."
     }
   },
   "good": {
@@ -31645,690 +31531,6 @@ export const CONCEPTS: Record<string, Concept> = {
       "partOfSpeech": "Vocabulaire / Grammaire",
       "meaning": "Emploi de \"sixième\" dans le texte."
     }
-  },
-  "g1_tok_2": {
-    "id": "g1_tok_2",
-    "rootNote": "Exegese Bíblica: Análise do termo '「' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '「'.",
-    "translations": {
-      "pt": {
-        "word": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '「' no texto."
-      },
-      "en": {
-        "word": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '「' in text."
-      },
-      "ja": {
-        "word": "「",
-        "pronunciation": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'「' no texto."
-      },
-      "fr": {
-        "word": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '「' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '「' no texto."
-    },
-    "en": {
-      "word": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '「' in text."
-    },
-    "ja": {
-      "word": "「",
-      "pronunciation": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'「' no texto."
-    },
-    "fr": {
-      "word": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '「' dans le texte."
-    }
-  },
-  "g1_tok_4": {
-    "id": "g1_tok_4",
-    "rootNote": "Exegese Bíblica: Análise do termo '」' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '」'.",
-    "translations": {
-      "pt": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '」' no texto."
-      },
-      "en": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '」' in text."
-      },
-      "ja": {
-        "word": "」",
-        "pronunciation": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'」' no texto."
-      },
-      "fr": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '」' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '」' no texto."
-    },
-    "en": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '」' in text."
-    },
-    "ja": {
-      "word": "」",
-      "pronunciation": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'」' no texto."
-    },
-    "fr": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '」' dans le texte."
-    }
-  },
-  "g1_tok_10": {
-    "id": "g1_tok_10",
-    "rootNote": "Exegese Bíblica: Análise do termo '」' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '」'.",
-    "translations": {
-      "pt": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '」' no texto."
-      },
-      "en": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '」' in text."
-      },
-      "ja": {
-        "word": "」",
-        "pronunciation": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'」' no texto."
-      },
-      "fr": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '」' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '」' no texto."
-    },
-    "en": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '」' in text."
-    },
-    "ja": {
-      "word": "」",
-      "pronunciation": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'」' no texto."
-    },
-    "fr": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '」' dans le texte."
-    }
-  },
-  "g1_tok_14": {
-    "id": "g1_tok_14",
-    "rootNote": "Exegese Bíblica: Análise do termo '」' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '」'.",
-    "translations": {
-      "pt": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '」' no texto."
-      },
-      "en": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '」' in text."
-      },
-      "ja": {
-        "word": "」",
-        "pronunciation": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'」' no texto."
-      },
-      "fr": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '」' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '」' no texto."
-    },
-    "en": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '」' in text."
-    },
-    "ja": {
-      "word": "」",
-      "pronunciation": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'」' no texto."
-    },
-    "fr": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '」' dans le texte."
-    }
-  },
-  "g1_tok_17": {
-    "id": "g1_tok_17",
-    "rootNote": "Exegese Bíblica: Análise do termo '」' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '」'.",
-    "translations": {
-      "pt": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '」' no texto."
-      },
-      "en": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '」' in text."
-      },
-      "ja": {
-        "word": "」",
-        "pronunciation": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'」' no texto."
-      },
-      "fr": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '」' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '」' no texto."
-    },
-    "en": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '」' in text."
-    },
-    "ja": {
-      "word": "」",
-      "pronunciation": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'」' no texto."
-    },
-    "fr": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '」' dans le texte."
-    }
-  },
-  "g1_tok_15": {
-    "id": "g1_tok_15",
-    "rootNote": "Exegese Bíblica: Análise do termo '」' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '」'.",
-    "translations": {
-      "pt": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '」' no texto."
-      },
-      "en": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '」' in text."
-      },
-      "ja": {
-        "word": "」",
-        "pronunciation": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'」' no texto."
-      },
-      "fr": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '」' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '」' no texto."
-    },
-    "en": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '」' in text."
-    },
-    "ja": {
-      "word": "」",
-      "pronunciation": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'」' no texto."
-    },
-    "fr": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '」' dans le texte."
-    }
-  },
-  "g1_tok_0": {
-    "id": "g1_tok_0",
-    "rootNote": "Exegese Bíblica: Análise do termo '「' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '「'.",
-    "translations": {
-      "pt": {
-        "word": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '「' no texto."
-      },
-      "en": {
-        "word": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '「' in text."
-      },
-      "ja": {
-        "word": "「",
-        "pronunciation": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'「' no texto."
-      },
-      "fr": {
-        "word": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '「' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '「' no texto."
-    },
-    "en": {
-      "word": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '「' in text."
-    },
-    "ja": {
-      "word": "「",
-      "pronunciation": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'「' no texto."
-    },
-    "fr": {
-      "word": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '「' dans le texte."
-    }
-  },
-  "g1_tok_13": {
-    "id": "g1_tok_13",
-    "rootNote": "Exegese Bíblica: Análise do termo '」' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '」'.",
-    "translations": {
-      "pt": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '」' no texto."
-      },
-      "en": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '」' in text."
-      },
-      "ja": {
-        "word": "」",
-        "pronunciation": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'」' no texto."
-      },
-      "fr": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '」' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '」' no texto."
-    },
-    "en": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '」' in text."
-    },
-    "ja": {
-      "word": "」",
-      "pronunciation": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'」' no texto."
-    },
-    "fr": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '」' dans le texte."
-    }
-  },
-  "g1_tok_21": {
-    "id": "g1_tok_21",
-    "rootNote": "Exegese Bíblica: Análise do termo '」' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '」'.",
-    "translations": {
-      "pt": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '」' no texto."
-      },
-      "en": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '」' in text."
-      },
-      "ja": {
-        "word": "」",
-        "pronunciation": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'」' no texto."
-      },
-      "fr": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '」' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '」' no texto."
-    },
-    "en": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '」' in text."
-    },
-    "ja": {
-      "word": "」",
-      "pronunciation": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'」' no texto."
-    },
-    "fr": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '」' dans le texte."
-    }
-  },
-  "g1_tok_6": {
-    "id": "g1_tok_6",
-    "rootNote": "Exegese Bíblica: Análise do termo '「' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '「'.",
-    "translations": {
-      "pt": {
-        "word": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '「' no texto."
-      },
-      "en": {
-        "word": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '「' in text."
-      },
-      "ja": {
-        "word": "「",
-        "pronunciation": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'「' no texto."
-      },
-      "fr": {
-        "word": "「",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '「' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '「' no texto."
-    },
-    "en": {
-      "word": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '「' in text."
-    },
-    "ja": {
-      "word": "「",
-      "pronunciation": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'「' no texto."
-    },
-    "fr": {
-      "word": "「",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '「' dans le texte."
-    }
-  },
-  "g1_tok_22": {
-    "id": "g1_tok_22",
-    "rootNote": "Exegese Bíblica: Análise do termo '」' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '」'.",
-    "translations": {
-      "pt": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '」' no texto."
-      },
-      "en": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '」' in text."
-      },
-      "ja": {
-        "word": "」",
-        "pronunciation": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'」' no texto."
-      },
-      "fr": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '」' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '」' no texto."
-    },
-    "en": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '」' in text."
-    },
-    "ja": {
-      "word": "」",
-      "pronunciation": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'」' no texto."
-    },
-    "fr": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '」' dans le texte."
-    }
-  },
-  "g1_tok_23": {
-    "id": "g1_tok_23",
-    "rootNote": "Exegese Bíblica: Análise do termo '」' na passagem.",
-    "linguisticNote": "Construção e função gramatical de '」'.",
-    "translations": {
-      "pt": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "Significado de '」' no texto."
-      },
-      "en": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulary / Grammar",
-        "meaning": "Contextual meaning of '」' in text."
-      },
-      "ja": {
-        "word": "」",
-        "pronunciation": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulário / Gramática",
-        "meaning": "'」' no texto."
-      },
-      "fr": {
-        "word": "」",
-        "ipa": "",
-        "partOfSpeech": "Vocabulaire / Grammaire",
-        "meaning": "Sens de '」' dans le texte."
-      }
-    },
-    "pt": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "Significado de '」' no texto."
-    },
-    "en": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulary / Grammar",
-      "meaning": "Contextual meaning of '」' in text."
-    },
-    "ja": {
-      "word": "」",
-      "pronunciation": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulário / Gramática",
-      "meaning": "'」' no texto."
-    },
-    "fr": {
-      "word": "」",
-      "ipa": "",
-      "partOfSpeech": "Vocabulaire / Grammaire",
-      "meaning": "Sens de '」' dans le texte."
-    }
   }
 };
 
@@ -32342,7 +31544,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "No princípio criou Deus os céus e a terra.",
+        "fullText": "No princ\u00edpio criou Deus os c\u00e9us e a terra.",
         "tokens": [
           {
             "index": 0,
@@ -32351,7 +31553,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 1,
-            "rawWord": "princípio",
+            "rawWord": "princ\u00edpio",
             "conceptId": "beginning"
           },
           {
@@ -32371,7 +31573,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 5,
-            "rawWord": "céus",
+            "rawWord": "c\u00e9us",
             "conceptId": "heavens"
           },
           {
@@ -32450,32 +31652,32 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "初めに神は天と地を創造した。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u521d\u3081\u306b\u795e\u306f\u5929\u3068\u5730\u3092\u5275\u9020\u3057\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "初めに",
+            "rawWord": "\u521d\u3081\u306b",
             "conceptId": "beginning"
           },
           {
             "index": 1,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 2,
-            "rawWord": "天と",
-            "conceptId": "g1_天と"
+            "rawWord": "\u5929\u3068",
+            "conceptId": "g1_\u5929\u3068"
           },
           {
             "index": 3,
-            "rawWord": "地を",
+            "rawWord": "\u5730\u3092",
             "conceptId": "earth"
           },
           {
             "index": 4,
-            "rawWord": "創造した",
+            "rawWord": "\u5275\u9020\u3057\u305f",
             "conceptId": "created"
           }
         ]
@@ -32483,7 +31685,7 @@ export const VERSES: Verse[] = [
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Au commencement, Dieu créa les cieux et la terre.",
+        "fullText": "Au commencement, Dieu cr\u00e9a les cieux et la terre.",
         "tokens": [
           {
             "index": 0,
@@ -32502,7 +31704,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "créa",
+            "rawWord": "cr\u00e9a",
             "conceptId": "created"
           },
           {
@@ -32543,7 +31745,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E a terra era sem forma e vazia; e havia trevas sobre a face do abismo; e o Espírito de Deus se movia sobre a face das águas.",
+        "fullText": "E a terra era sem forma e vazia; e havia trevas sobre a face do abismo; e o Esp\u00edrito de Deus se movia sobre a face das \u00e1guas.",
         "tokens": [
           {
             "index": 0,
@@ -32637,7 +31839,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 18,
-            "rawWord": "Espírito",
+            "rawWord": "Esp\u00edrito",
             "conceptId": "spirit"
           },
           {
@@ -32682,7 +31884,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 27,
-            "rawWord": "águas.",
+            "rawWord": "\u00e1guas.",
             "conceptId": "water"
           }
         ]
@@ -32821,75 +32023,75 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "地は形がなく、何もなかった。やみが大水の上にあり、神の霊が水の上を動いていた。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u5730\u306f\u5f62\u304c\u306a\u304f\u3001\u4f55\u3082\u306a\u304b\u3063\u305f\u3002\u3084\u307f\u304c\u5927\u6c34\u306e\u4e0a\u306b\u3042\u308a\u3001\u795e\u306e\u970a\u304c\u6c34\u306e\u4e0a\u3092\u52d5\u3044\u3066\u3044\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "地は",
+            "rawWord": "\u5730\u306f",
             "conceptId": "earth"
           },
           {
             "index": 1,
-            "rawWord": "形がなく",
+            "rawWord": "\u5f62\u304c\u306a\u304f",
             "conceptId": "formless"
           },
           {
             "index": 2,
-            "rawWord": "何もなかった",
+            "rawWord": "\u4f55\u3082\u306a\u304b\u3063\u305f",
             "conceptId": "empty"
           },
           {
             "index": 3,
-            "rawWord": "やみが",
+            "rawWord": "\u3084\u307f\u304c",
             "conceptId": "darkness"
           },
           {
             "index": 4,
-            "rawWord": "大水の",
+            "rawWord": "\u5927\u6c34\u306e",
             "conceptId": "deep"
           },
           {
             "index": 5,
-            "rawWord": "上に",
-            "conceptId": "g1_上に"
+            "rawWord": "\u4e0a\u306b",
+            "conceptId": "g1_\u4e0a\u306b"
           },
           {
             "index": 6,
-            "rawWord": "あり",
-            "conceptId": "g1_あり"
+            "rawWord": "\u3042\u308a",
+            "conceptId": "g1_\u3042\u308a"
           },
           {
             "index": 7,
-            "rawWord": "神の",
+            "rawWord": "\u795e\u306e",
             "conceptId": "god"
           },
           {
             "index": 8,
-            "rawWord": "霊が",
+            "rawWord": "\u970a\u304c",
             "conceptId": "spirit"
           },
           {
             "index": 9,
-            "rawWord": "水の",
+            "rawWord": "\u6c34\u306e",
             "conceptId": "water"
           },
           {
             "index": 10,
-            "rawWord": "上を",
-            "conceptId": "g1_上を"
+            "rawWord": "\u4e0a\u3092",
+            "conceptId": "g1_\u4e0a\u3092"
           },
           {
             "index": 11,
-            "rawWord": "動いていた",
-            "conceptId": "g1_動いていた"
+            "rawWord": "\u52d5\u3044\u3066\u3044\u305f",
+            "conceptId": "g1_\u52d5\u3044\u3066\u3044\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "La terre était informe et vide; il y avait des ténèbres à la surface de l'abîme, et l'esprit de Dieu se mouvait au-dessus des eaux.",
+        "fullText": "La terre \u00e9tait informe et vide; il y avait des t\u00e9n\u00e8bres \u00e0 la surface de l'ab\u00eeme, et l'esprit de Dieu se mouvait au-dessus des eaux.",
         "tokens": [
           {
             "index": 0,
@@ -32903,8 +32105,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 2,
-            "rawWord": "était",
-            "conceptId": "g1_était"
+            "rawWord": "\u00e9tait",
+            "conceptId": "g1_\u00e9tait"
           },
           {
             "index": 3,
@@ -32943,13 +32145,13 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 10,
-            "rawWord": "ténèbres",
+            "rawWord": "t\u00e9n\u00e8bres",
             "conceptId": "darkness"
           },
           {
             "index": 11,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 12,
@@ -32968,7 +32170,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 15,
-            "rawWord": "l'abîme,",
+            "rawWord": "l'ab\u00eeme,",
             "conceptId": "deep"
           },
           {
@@ -33137,50 +32339,48 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は仰せられた。「光があれ。」すると光があった。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u5149\u304c\u3042\u308c\u3002\u300d\u3059\u308b\u3068\u5149\u304c\u3042\u3063\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 2,
-            "rawWord": "「",
-            "conceptId": "g1_tok_2"
+            "rawWord": "\u300c",
           },
           {
             "index": 3,
-            "rawWord": "光があれ",
-            "conceptId": "g1_光があれ"
+            "rawWord": "\u5149\u304c\u3042\u308c",
+            "conceptId": "g1_\u5149\u304c\u3042\u308c"
           },
           {
             "index": 4,
-            "rawWord": "」",
-            "conceptId": "g1_tok_4"
+            "rawWord": "\u300d",
           },
           {
             "index": 5,
-            "rawWord": "すると",
-            "conceptId": "g1_すると"
+            "rawWord": "\u3059\u308b\u3068",
+            "conceptId": "g1_\u3059\u308b\u3068"
           },
           {
             "index": 6,
-            "rawWord": "光があった",
-            "conceptId": "g1_光があった"
+            "rawWord": "\u5149\u304c\u3042\u3063\u305f",
+            "conceptId": "g1_\u5149\u304c\u3042\u3063\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu dit: Que la lumière soit! Et la lumière fut.",
+        "fullText": "Dieu dit: Que la lumi\u00e8re soit! Et la lumi\u00e8re fut.",
         "tokens": [
           {
             "index": 0,
@@ -33204,7 +32404,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 4,
-            "rawWord": "lumière",
+            "rawWord": "lumi\u00e8re",
             "conceptId": "light"
           },
           {
@@ -33224,7 +32424,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 8,
-            "rawWord": "lumière",
+            "rawWord": "lumi\u00e8re",
             "conceptId": "light"
           },
           {
@@ -33245,7 +32445,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E viu Deus que era boa a luz; e fez Deus separação entre a luz e as trevas.",
+        "fullText": "E viu Deus que era boa a luz; e fez Deus separa\u00e7\u00e3o entre a luz e as trevas.",
         "tokens": [
           {
             "index": 0,
@@ -33304,8 +32504,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "separação",
-            "conceptId": "g1_separação"
+            "rawWord": "separa\u00e7\u00e3o",
+            "conceptId": "g1_separa\u00e7\u00e3o"
           },
           {
             "index": 12,
@@ -33423,60 +32623,60 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は光を良しと見られた。神は光とやみを分けられた。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u5149\u3092\u826f\u3057\u3068\u898b\u3089\u308c\u305f\u3002\u795e\u306f\u5149\u3068\u3084\u307f\u3092\u5206\u3051\u3089\u308c\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "光を",
+            "rawWord": "\u5149\u3092",
             "conceptId": "light"
           },
           {
             "index": 2,
-            "rawWord": "良しと",
+            "rawWord": "\u826f\u3057\u3068",
             "conceptId": "good"
           },
           {
             "index": 3,
-            "rawWord": "見られた",
-            "conceptId": "g1_見られた"
+            "rawWord": "\u898b\u3089\u308c\u305f",
+            "conceptId": "g1_\u898b\u3089\u308c\u305f"
           },
           {
             "index": 4,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 5,
-            "rawWord": "光と",
-            "conceptId": "g1_光と"
+            "rawWord": "\u5149\u3068",
+            "conceptId": "g1_\u5149\u3068"
           },
           {
             "index": 6,
-            "rawWord": "やみ",
+            "rawWord": "\u3084\u307f",
             "conceptId": "darkness"
           },
           {
             "index": 7,
-            "rawWord": "を",
-            "conceptId": "g1_を"
+            "rawWord": "\u3092",
+            "conceptId": "g1_\u3092"
           },
           {
             "index": 8,
-            "rawWord": "分けられた",
-            "conceptId": "g1_分けられた"
+            "rawWord": "\u5206\u3051\u3089\u308c\u305f",
+            "conceptId": "g1_\u5206\u3051\u3089\u308c\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu vit que la lumière était bonne; et Dieu sépara la lumière d'avec les ténèbres.",
+        "fullText": "Dieu vit que la lumi\u00e8re \u00e9tait bonne; et Dieu s\u00e9para la lumi\u00e8re d'avec les t\u00e9n\u00e8bres.",
         "tokens": [
           {
             "index": 0,
@@ -33500,13 +32700,13 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 4,
-            "rawWord": "lumière",
+            "rawWord": "lumi\u00e8re",
             "conceptId": "light"
           },
           {
             "index": 5,
-            "rawWord": "était",
-            "conceptId": "g1_était"
+            "rawWord": "\u00e9tait",
+            "conceptId": "g1_\u00e9tait"
           },
           {
             "index": 6,
@@ -33525,8 +32725,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 9,
-            "rawWord": "sépara",
-            "conceptId": "g1_sépara"
+            "rawWord": "s\u00e9para",
+            "conceptId": "g1_s\u00e9para"
           },
           {
             "index": 10,
@@ -33535,7 +32735,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "lumière",
+            "rawWord": "lumi\u00e8re",
             "conceptId": "light"
           },
           {
@@ -33550,7 +32750,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 14,
-            "rawWord": "ténèbres.",
+            "rawWord": "t\u00e9n\u00e8bres.",
             "conceptId": "darkness"
           }
         ]
@@ -33566,7 +32766,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E Deus chamou à luz Dia; e às trevas chamou Noite. E foi a tarde e a manhã, o dia primeiro.",
+        "fullText": "E Deus chamou \u00e0 luz Dia; e \u00e0s trevas chamou Noite. E foi a tarde e a manh\u00e3, o dia primeiro.",
         "tokens": [
           {
             "index": 0,
@@ -33585,8 +32785,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 4,
@@ -33605,8 +32805,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 7,
-            "rawWord": "às",
-            "conceptId": "g1_às"
+            "rawWord": "\u00e0s",
+            "conceptId": "g1_\u00e0s"
           },
           {
             "index": 8,
@@ -33655,7 +32855,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 17,
-            "rawWord": "manhã,",
+            "rawWord": "manh\u00e3,",
             "conceptId": "morning"
           },
           {
@@ -33678,7 +32878,7 @@ export const VERSES: Verse[] = [
       "en": {
         "language": "en",
         "versionName": "NIV",
-        "fullText": "God called the light \"day,\" and the darkness he called \"night.\" And there was evening, and there was morning—the first day.",
+        "fullText": "God called the light \"day,\" and the darkness he called \"night.\" And there was evening, and there was morning\u2014the first day.",
         "tokens": [
           {
             "index": 0,
@@ -33772,7 +32972,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 18,
-            "rawWord": "morning—the",
+            "rawWord": "morning\u2014the",
             "conceptId": "g1_morningthe"
           },
           {
@@ -33789,62 +32989,62 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は光を昼と名づけ、やみを夜と名づけられた。夕があり、朝があった。第一日。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u5149\u3092\u663c\u3068\u540d\u3065\u3051\u3001\u3084\u307f\u3092\u591c\u3068\u540d\u3065\u3051\u3089\u308c\u305f\u3002\u5915\u304c\u3042\u308a\u3001\u671d\u304c\u3042\u3063\u305f\u3002\u7b2c\u4e00\u65e5\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "光を",
+            "rawWord": "\u5149\u3092",
             "conceptId": "light"
           },
           {
             "index": 2,
-            "rawWord": "昼と",
+            "rawWord": "\u663c\u3068",
             "conceptId": "day"
           },
           {
             "index": 3,
-            "rawWord": "名づけ",
-            "conceptId": "g1_名づけ"
+            "rawWord": "\u540d\u3065\u3051",
+            "conceptId": "g1_\u540d\u3065\u3051"
           },
           {
             "index": 4,
-            "rawWord": "やみ",
+            "rawWord": "\u3084\u307f",
             "conceptId": "darkness"
           },
           {
             "index": 5,
-            "rawWord": "を",
-            "conceptId": "g1_を"
+            "rawWord": "\u3092",
+            "conceptId": "g1_\u3092"
           },
           {
             "index": 6,
-            "rawWord": "夜と",
+            "rawWord": "\u591c\u3068",
             "conceptId": "night"
           },
           {
             "index": 7,
-            "rawWord": "名づけられた",
-            "conceptId": "g1_名づけられた"
+            "rawWord": "\u540d\u3065\u3051\u3089\u308c\u305f",
+            "conceptId": "g1_\u540d\u3065\u3051\u3089\u308c\u305f"
           },
           {
             "index": 8,
-            "rawWord": "夕があり",
+            "rawWord": "\u5915\u304c\u3042\u308a",
             "conceptId": "evening"
           },
           {
             "index": 9,
-            "rawWord": "朝があった",
+            "rawWord": "\u671d\u304c\u3042\u3063\u305f",
             "conceptId": "morning"
           },
           {
             "index": 10,
-            "rawWord": "第一日",
+            "rawWord": "\u7b2c\u4e00\u65e5",
             "conceptId": "day"
           }
         ]
@@ -33852,7 +33052,7 @@ export const VERSES: Verse[] = [
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu appela la lumière jour, et il appela les ténèbres nuit. Ainsi, il y eut un soir, et il y eut un matin: ce fut le premier jour.",
+        "fullText": "Dieu appela la lumi\u00e8re jour, et il appela les t\u00e9n\u00e8bres nuit. Ainsi, il y eut un soir, et il y eut un matin: ce fut le premier jour.",
         "tokens": [
           {
             "index": 0,
@@ -33871,7 +33071,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "lumière",
+            "rawWord": "lumi\u00e8re",
             "conceptId": "light"
           },
           {
@@ -33901,7 +33101,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 9,
-            "rawWord": "ténèbres",
+            "rawWord": "t\u00e9n\u00e8bres",
             "conceptId": "darkness"
           },
           {
@@ -34007,7 +33207,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E disse Deus: Haja uma expansão no meio das águas, e haja separação entre águas e águas.",
+        "fullText": "E disse Deus: Haja uma expans\u00e3o no meio das \u00e1guas, e haja separa\u00e7\u00e3o entre \u00e1guas e \u00e1guas.",
         "tokens": [
           {
             "index": 0,
@@ -34036,7 +33236,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 5,
-            "rawWord": "expansão",
+            "rawWord": "expans\u00e3o",
             "conceptId": "firmament"
           },
           {
@@ -34056,7 +33256,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 9,
-            "rawWord": "águas,",
+            "rawWord": "\u00e1guas,",
             "conceptId": "water"
           },
           {
@@ -34071,8 +33271,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 12,
-            "rawWord": "separação",
-            "conceptId": "g1_separação"
+            "rawWord": "separa\u00e7\u00e3o",
+            "conceptId": "g1_separa\u00e7\u00e3o"
           },
           {
             "index": 13,
@@ -34081,7 +33281,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 14,
-            "rawWord": "águas",
+            "rawWord": "\u00e1guas",
             "conceptId": "water"
           },
           {
@@ -34091,7 +33291,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 16,
-            "rawWord": "águas.",
+            "rawWord": "\u00e1guas.",
             "conceptId": "water"
           }
         ]
@@ -34185,70 +33385,68 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は仰せられた。「大空が水の間をつくり、水と水とを分けよ。」",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u5927\u7a7a\u304c\u6c34\u306e\u9593\u3092\u3064\u304f\u308a\u3001\u6c34\u3068\u6c34\u3068\u3092\u5206\u3051\u3088\u3002\u300d",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 2,
-            "rawWord": "「",
-            "conceptId": "g1_tok_2"
+            "rawWord": "\u300c",
           },
           {
             "index": 3,
-            "rawWord": "大空が",
-            "conceptId": "g1_大空が"
+            "rawWord": "\u5927\u7a7a\u304c",
+            "conceptId": "g1_\u5927\u7a7a\u304c"
           },
           {
             "index": 4,
-            "rawWord": "水の",
+            "rawWord": "\u6c34\u306e",
             "conceptId": "water"
           },
           {
             "index": 5,
-            "rawWord": "間をつくり",
-            "conceptId": "g1_間をつくり"
+            "rawWord": "\u9593\u3092\u3064\u304f\u308a",
+            "conceptId": "g1_\u9593\u3092\u3064\u304f\u308a"
           },
           {
             "index": 6,
-            "rawWord": "水と",
-            "conceptId": "g1_水と"
+            "rawWord": "\u6c34\u3068",
+            "conceptId": "g1_\u6c34\u3068"
           },
           {
             "index": 7,
-            "rawWord": "水と",
-            "conceptId": "g1_水と"
+            "rawWord": "\u6c34\u3068",
+            "conceptId": "g1_\u6c34\u3068"
           },
           {
             "index": 8,
-            "rawWord": "を",
-            "conceptId": "g1_を"
+            "rawWord": "\u3092",
+            "conceptId": "g1_\u3092"
           },
           {
             "index": 9,
-            "rawWord": "分けよ",
-            "conceptId": "g1_分けよ"
+            "rawWord": "\u5206\u3051\u3088",
+            "conceptId": "g1_\u5206\u3051\u3088"
           },
           {
             "index": 10,
-            "rawWord": "」",
-            "conceptId": "g1_tok_10"
+            "rawWord": "\u300d",
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu dit: Qu'il y ait une étendue entre les eaux, et qu'elle sépare les eaux d'avec les eaux.",
+        "fullText": "Dieu dit: Qu'il y ait une \u00e9tendue entre les eaux, et qu'elle s\u00e9pare les eaux d'avec les eaux.",
         "tokens": [
           {
             "index": 0,
@@ -34282,7 +33480,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 6,
-            "rawWord": "étendue",
+            "rawWord": "\u00e9tendue",
             "conceptId": "firmament"
           },
           {
@@ -34312,8 +33510,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 12,
-            "rawWord": "sépare",
-            "conceptId": "g1_sépare"
+            "rawWord": "s\u00e9pare",
+            "conceptId": "g1_s\u00e9pare"
           },
           {
             "index": 13,
@@ -34353,7 +33551,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E fez Deus a expansão, e fez separação entre as águas que estavam debaixo da expansão e as águas que estavam sobre a expansão; e assim foi.",
+        "fullText": "E fez Deus a expans\u00e3o, e fez separa\u00e7\u00e3o entre as \u00e1guas que estavam debaixo da expans\u00e3o e as \u00e1guas que estavam sobre a expans\u00e3o; e assim foi.",
         "tokens": [
           {
             "index": 0,
@@ -34377,7 +33575,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 4,
-            "rawWord": "expansão,",
+            "rawWord": "expans\u00e3o,",
             "conceptId": "firmament"
           },
           {
@@ -34392,8 +33590,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 7,
-            "rawWord": "separação",
-            "conceptId": "g1_separação"
+            "rawWord": "separa\u00e7\u00e3o",
+            "conceptId": "g1_separa\u00e7\u00e3o"
           },
           {
             "index": 8,
@@ -34407,7 +33605,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 10,
-            "rawWord": "águas",
+            "rawWord": "\u00e1guas",
             "conceptId": "water"
           },
           {
@@ -34432,7 +33630,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 15,
-            "rawWord": "expansão",
+            "rawWord": "expans\u00e3o",
             "conceptId": "firmament"
           },
           {
@@ -34447,7 +33645,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 18,
-            "rawWord": "águas",
+            "rawWord": "\u00e1guas",
             "conceptId": "water"
           },
           {
@@ -34472,7 +33670,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 23,
-            "rawWord": "expansão;",
+            "rawWord": "expans\u00e3o;",
             "conceptId": "firmament"
           },
           {
@@ -34606,85 +33804,85 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は大空をつくり、大空の下の水と、大空の上と水を分けられた。そのようになった。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u5927\u7a7a\u3092\u3064\u304f\u308a\u3001\u5927\u7a7a\u306e\u4e0b\u306e\u6c34\u3068\u3001\u5927\u7a7a\u306e\u4e0a\u3068\u6c34\u3092\u5206\u3051\u3089\u308c\u305f\u3002\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "大空を",
+            "rawWord": "\u5927\u7a7a\u3092",
             "conceptId": "firmament"
           },
           {
             "index": 2,
-            "rawWord": "つくり",
-            "conceptId": "g1_つくり"
+            "rawWord": "\u3064\u304f\u308a",
+            "conceptId": "g1_\u3064\u304f\u308a"
           },
           {
             "index": 3,
-            "rawWord": "大空の",
+            "rawWord": "\u5927\u7a7a\u306e",
             "conceptId": "firmament"
           },
           {
             "index": 4,
-            "rawWord": "下",
-            "conceptId": "g1_下"
+            "rawWord": "\u4e0b",
+            "conceptId": "g1_\u4e0b"
           },
           {
             "index": 5,
-            "rawWord": "の",
-            "conceptId": "g1_の"
+            "rawWord": "\u306e",
+            "conceptId": "g1_\u306e"
           },
           {
             "index": 6,
-            "rawWord": "水と",
-            "conceptId": "g1_水と"
+            "rawWord": "\u6c34\u3068",
+            "conceptId": "g1_\u6c34\u3068"
           },
           {
             "index": 7,
-            "rawWord": "大空の",
+            "rawWord": "\u5927\u7a7a\u306e",
             "conceptId": "firmament"
           },
           {
             "index": 8,
-            "rawWord": "上",
-            "conceptId": "g1_上"
+            "rawWord": "\u4e0a",
+            "conceptId": "g1_\u4e0a"
           },
           {
             "index": 9,
-            "rawWord": "と",
-            "conceptId": "g1_と"
+            "rawWord": "\u3068",
+            "conceptId": "g1_\u3068"
           },
           {
             "index": 10,
-            "rawWord": "水",
+            "rawWord": "\u6c34",
             "conceptId": "water"
           },
           {
             "index": 11,
-            "rawWord": "を",
-            "conceptId": "g1_を"
+            "rawWord": "\u3092",
+            "conceptId": "g1_\u3092"
           },
           {
             "index": 12,
-            "rawWord": "分けられた",
-            "conceptId": "g1_分けられた"
+            "rawWord": "\u5206\u3051\u3089\u308c\u305f",
+            "conceptId": "g1_\u5206\u3051\u3089\u308c\u305f"
           },
           {
             "index": 13,
-            "rawWord": "そのようになった",
-            "conceptId": "g1_そのようになった"
+            "rawWord": "\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f",
+            "conceptId": "g1_\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Et Dieu fit l'étendue, et il sépara les eaux qui sont au-dessous de l'étendue d'avec les eaux qui sont au-dessus de l'étendue. Et cela fut ainsi.",
+        "fullText": "Et Dieu fit l'\u00e9tendue, et il s\u00e9para les eaux qui sont au-dessous de l'\u00e9tendue d'avec les eaux qui sont au-dessus de l'\u00e9tendue. Et cela fut ainsi.",
         "tokens": [
           {
             "index": 0,
@@ -34703,7 +33901,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "l'étendue,",
+            "rawWord": "l'\u00e9tendue,",
             "conceptId": "firmament"
           },
           {
@@ -34718,8 +33916,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 6,
-            "rawWord": "sépara",
-            "conceptId": "g1_sépara"
+            "rawWord": "s\u00e9para",
+            "conceptId": "g1_s\u00e9para"
           },
           {
             "index": 7,
@@ -34753,7 +33951,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 13,
-            "rawWord": "l'étendue",
+            "rawWord": "l'\u00e9tendue",
             "conceptId": "firmament"
           },
           {
@@ -34793,7 +33991,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 21,
-            "rawWord": "l'étendue.",
+            "rawWord": "l'\u00e9tendue.",
             "conceptId": "firmament"
           },
           {
@@ -34829,7 +34027,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E chamou Deus à expansão Céus, e foi a tarde e a manhã, o dia segundo.",
+        "fullText": "E chamou Deus \u00e0 expans\u00e3o C\u00e9us, e foi a tarde e a manh\u00e3, o dia segundo.",
         "tokens": [
           {
             "index": 0,
@@ -34848,17 +34046,17 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 4,
-            "rawWord": "expansão",
+            "rawWord": "expans\u00e3o",
             "conceptId": "firmament"
           },
           {
             "index": 5,
-            "rawWord": "Céus,",
+            "rawWord": "C\u00e9us,",
             "conceptId": "heavens"
           },
           {
@@ -34893,7 +34091,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 12,
-            "rawWord": "manhã,",
+            "rawWord": "manh\u00e3,",
             "conceptId": "morning"
           },
           {
@@ -34916,7 +34114,7 @@ export const VERSES: Verse[] = [
       "en": {
         "language": "en",
         "versionName": "NIV",
-        "fullText": "God called the vault \"sky.\" And there was evening, and there was morning—the second day.",
+        "fullText": "God called the vault \"sky.\" And there was evening, and there was morning\u2014the second day.",
         "tokens": [
           {
             "index": 0,
@@ -34980,7 +34178,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 12,
-            "rawWord": "morning—the",
+            "rawWord": "morning\u2014the",
             "conceptId": "g1_morningthe"
           },
           {
@@ -34997,42 +34195,42 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は大空を天と名づけられた。夕があり、朝があった。第二日。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u5927\u7a7a\u3092\u5929\u3068\u540d\u3065\u3051\u3089\u308c\u305f\u3002\u5915\u304c\u3042\u308a\u3001\u671d\u304c\u3042\u3063\u305f\u3002\u7b2c\u4e8c\u65e5\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "大空を",
+            "rawWord": "\u5927\u7a7a\u3092",
             "conceptId": "firmament"
           },
           {
             "index": 2,
-            "rawWord": "天と",
-            "conceptId": "g1_天と"
+            "rawWord": "\u5929\u3068",
+            "conceptId": "g1_\u5929\u3068"
           },
           {
             "index": 3,
-            "rawWord": "名づけられた",
-            "conceptId": "g1_名づけられた"
+            "rawWord": "\u540d\u3065\u3051\u3089\u308c\u305f",
+            "conceptId": "g1_\u540d\u3065\u3051\u3089\u308c\u305f"
           },
           {
             "index": 4,
-            "rawWord": "夕があり",
+            "rawWord": "\u5915\u304c\u3042\u308a",
             "conceptId": "evening"
           },
           {
             "index": 5,
-            "rawWord": "朝があった",
+            "rawWord": "\u671d\u304c\u3042\u3063\u305f",
             "conceptId": "morning"
           },
           {
             "index": 6,
-            "rawWord": "第二日",
+            "rawWord": "\u7b2c\u4e8c\u65e5",
             "conceptId": "day"
           }
         ]
@@ -35040,7 +34238,7 @@ export const VERSES: Verse[] = [
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu appela l'étendue ciel. Ainsi, il y eut un soir, et il y eut un matin: ce fut le second jour.",
+        "fullText": "Dieu appela l'\u00e9tendue ciel. Ainsi, il y eut un soir, et il y eut un matin: ce fut le second jour.",
         "tokens": [
           {
             "index": 0,
@@ -35054,7 +34252,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 2,
-            "rawWord": "l'étendue",
+            "rawWord": "l'\u00e9tendue",
             "conceptId": "firmament"
           },
           {
@@ -35160,7 +34358,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E disse Deus: Ajuntem-se as águas debaixo dos céus num lugar; e apareça a porção seca; e assim foi.",
+        "fullText": "E disse Deus: Ajuntem-se as \u00e1guas debaixo dos c\u00e9us num lugar; e apare\u00e7a a por\u00e7\u00e3o seca; e assim foi.",
         "tokens": [
           {
             "index": 0,
@@ -35189,7 +34387,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 5,
-            "rawWord": "águas",
+            "rawWord": "\u00e1guas",
             "conceptId": "water"
           },
           {
@@ -35204,7 +34402,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 8,
-            "rawWord": "céus",
+            "rawWord": "c\u00e9us",
             "conceptId": "heavens"
           },
           {
@@ -35224,8 +34422,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 12,
-            "rawWord": "apareça",
-            "conceptId": "g1_apareça"
+            "rawWord": "apare\u00e7a",
+            "conceptId": "g1_apare\u00e7a"
           },
           {
             "index": 13,
@@ -35234,8 +34432,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 14,
-            "rawWord": "porção",
-            "conceptId": "g1_porção"
+            "rawWord": "por\u00e7\u00e3o",
+            "conceptId": "g1_por\u00e7\u00e3o"
           },
           {
             "index": 15,
@@ -35383,88 +34581,86 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は仰せられた。「天の下の水が一所に集まり、かわいた地が現れよ。」そのようになった。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u5929\u306e\u4e0b\u306e\u6c34\u304c\u4e00\u6240\u306b\u96c6\u307e\u308a\u3001\u304b\u308f\u3044\u305f\u5730\u304c\u73fe\u308c\u3088\u3002\u300d\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 2,
-            "rawWord": "「",
-            "conceptId": "g1_tok_2"
+            "rawWord": "\u300c",
           },
           {
             "index": 3,
-            "rawWord": "天の",
+            "rawWord": "\u5929\u306e",
             "conceptId": "heavens"
           },
           {
             "index": 4,
-            "rawWord": "下",
-            "conceptId": "g1_下"
+            "rawWord": "\u4e0b",
+            "conceptId": "g1_\u4e0b"
           },
           {
             "index": 5,
-            "rawWord": "の",
-            "conceptId": "g1_の"
+            "rawWord": "\u306e",
+            "conceptId": "g1_\u306e"
           },
           {
             "index": 6,
-            "rawWord": "水",
+            "rawWord": "\u6c34",
             "conceptId": "water"
           },
           {
             "index": 7,
-            "rawWord": "が",
-            "conceptId": "g1_が"
+            "rawWord": "\u304c",
+            "conceptId": "g1_\u304c"
           },
           {
             "index": 8,
-            "rawWord": "一所に",
-            "conceptId": "g1_一所に"
+            "rawWord": "\u4e00\u6240\u306b",
+            "conceptId": "g1_\u4e00\u6240\u306b"
           },
           {
             "index": 9,
-            "rawWord": "集まり",
-            "conceptId": "g1_集まり"
+            "rawWord": "\u96c6\u307e\u308a",
+            "conceptId": "g1_\u96c6\u307e\u308a"
           },
           {
             "index": 10,
-            "rawWord": "かわいた",
-            "conceptId": "g1_かわいた"
+            "rawWord": "\u304b\u308f\u3044\u305f",
+            "conceptId": "g1_\u304b\u308f\u3044\u305f"
           },
           {
             "index": 11,
-            "rawWord": "地",
+            "rawWord": "\u5730",
             "conceptId": "earth"
           },
           {
             "index": 12,
-            "rawWord": "が",
-            "conceptId": "g1_が"
+            "rawWord": "\u304c",
+            "conceptId": "g1_\u304c"
           },
           {
             "index": 13,
-            "rawWord": "現れよ",
-            "conceptId": "g1_現れよ"
+            "rawWord": "\u73fe\u308c\u3088",
+            "conceptId": "g1_\u73fe\u308c\u3088"
           },
           {
             "index": 14,
-            "rawWord": "」",
-            "conceptId": "g1_tok_14"
+            "rawWord": "\u300d",
           },
           {
             "index": 15,
-            "rawWord": "そのようになった",
-            "conceptId": "g1_そのようになった"
+            "rawWord": "\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f",
+            "conceptId": "g1_\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f"
           }
         ]
       },
@@ -35611,7 +34807,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E chamou Deus à porção seca Terra; e ao ajuntamento das águas chamou Mares; e viu Deus que era bom.",
+        "fullText": "E chamou Deus \u00e0 por\u00e7\u00e3o seca Terra; e ao ajuntamento das \u00e1guas chamou Mares; e viu Deus que era bom.",
         "tokens": [
           {
             "index": 0,
@@ -35630,13 +34826,13 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 4,
-            "rawWord": "porção",
-            "conceptId": "g1_porção"
+            "rawWord": "por\u00e7\u00e3o",
+            "conceptId": "g1_por\u00e7\u00e3o"
           },
           {
             "index": 5,
@@ -35670,7 +34866,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "águas",
+            "rawWord": "\u00e1guas",
             "conceptId": "water"
           },
           {
@@ -35824,85 +35020,85 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神はかわいた地を陸と名づけ、水の集まった所を海と名づけられた。神はそれを良しと見られた。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u304b\u308f\u3044\u305f\u5730\u3092\u9678\u3068\u540d\u3065\u3051\u3001\u6c34\u306e\u96c6\u307e\u3063\u305f\u6240\u3092\u6d77\u3068\u540d\u3065\u3051\u3089\u308c\u305f\u3002\u795e\u306f\u305d\u308c\u3092\u826f\u3057\u3068\u898b\u3089\u308c\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "かわいた",
-            "conceptId": "g1_かわいた"
+            "rawWord": "\u304b\u308f\u3044\u305f",
+            "conceptId": "g1_\u304b\u308f\u3044\u305f"
           },
           {
             "index": 2,
-            "rawWord": "地を",
+            "rawWord": "\u5730\u3092",
             "conceptId": "earth"
           },
           {
             "index": 3,
-            "rawWord": "陸と",
-            "conceptId": "g1_陸と"
+            "rawWord": "\u9678\u3068",
+            "conceptId": "g1_\u9678\u3068"
           },
           {
             "index": 4,
-            "rawWord": "名づけ",
-            "conceptId": "g1_名づけ"
+            "rawWord": "\u540d\u3065\u3051",
+            "conceptId": "g1_\u540d\u3065\u3051"
           },
           {
             "index": 5,
-            "rawWord": "水の",
+            "rawWord": "\u6c34\u306e",
             "conceptId": "water"
           },
           {
             "index": 6,
-            "rawWord": "集まった",
-            "conceptId": "g1_集まった"
+            "rawWord": "\u96c6\u307e\u3063\u305f",
+            "conceptId": "g1_\u96c6\u307e\u3063\u305f"
           },
           {
             "index": 7,
-            "rawWord": "所を",
-            "conceptId": "g1_所を"
+            "rawWord": "\u6240\u3092",
+            "conceptId": "g1_\u6240\u3092"
           },
           {
             "index": 8,
-            "rawWord": "海と",
-            "conceptId": "g1_海と"
+            "rawWord": "\u6d77\u3068",
+            "conceptId": "g1_\u6d77\u3068"
           },
           {
             "index": 9,
-            "rawWord": "名づけられた",
-            "conceptId": "g1_名づけられた"
+            "rawWord": "\u540d\u3065\u3051\u3089\u308c\u305f",
+            "conceptId": "g1_\u540d\u3065\u3051\u3089\u308c\u305f"
           },
           {
             "index": 10,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 11,
-            "rawWord": "それを",
-            "conceptId": "g1_それを"
+            "rawWord": "\u305d\u308c\u3092",
+            "conceptId": "g1_\u305d\u308c\u3092"
           },
           {
             "index": 12,
-            "rawWord": "良しと",
+            "rawWord": "\u826f\u3057\u3068",
             "conceptId": "good"
           },
           {
             "index": 13,
-            "rawWord": "見られた",
-            "conceptId": "g1_見られた"
+            "rawWord": "\u898b\u3089\u308c\u305f",
+            "conceptId": "g1_\u898b\u3089\u308c\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu appela le sec terre, et il appela l'amas des eaux mers. Dieu vit que cela était bon.",
+        "fullText": "Dieu appela le sec terre, et il appela l'amas des eaux mers. Dieu vit que cela \u00e9tait bon.",
         "tokens": [
           {
             "index": 0,
@@ -35986,8 +35182,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 16,
-            "rawWord": "était",
-            "conceptId": "g1_était"
+            "rawWord": "\u00e9tait",
+            "conceptId": "g1_\u00e9tait"
           },
           {
             "index": 17,
@@ -36007,7 +35203,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E disse Deus: Produza a terra erva verde, erva que dê semente, árvore frutífera que dê fruto segundo a sua espécie, cuja semente esteja nela sobre a terra; e assim foi.",
+        "fullText": "E disse Deus: Produza a terra erva verde, erva que d\u00ea semente, \u00e1rvore frut\u00edfera que d\u00ea fruto segundo a sua esp\u00e9cie, cuja semente esteja nela sobre a terra; e assim foi.",
         "tokens": [
           {
             "index": 0,
@@ -36061,8 +35257,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 10,
-            "rawWord": "dê",
-            "conceptId": "g1_dê"
+            "rawWord": "d\u00ea",
+            "conceptId": "g1_d\u00ea"
           },
           {
             "index": 11,
@@ -36071,13 +35267,13 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 12,
-            "rawWord": "árvore",
+            "rawWord": "\u00e1rvore",
             "conceptId": "tree"
           },
           {
             "index": 13,
-            "rawWord": "frutífera",
-            "conceptId": "g1_frutífera"
+            "rawWord": "frut\u00edfera",
+            "conceptId": "g1_frut\u00edfera"
           },
           {
             "index": 14,
@@ -36086,8 +35282,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 15,
-            "rawWord": "dê",
-            "conceptId": "g1_dê"
+            "rawWord": "d\u00ea",
+            "conceptId": "g1_d\u00ea"
           },
           {
             "index": 16,
@@ -36111,8 +35307,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 20,
-            "rawWord": "espécie,",
-            "conceptId": "g1_espécie"
+            "rawWord": "esp\u00e9cie,",
+            "conceptId": "g1_esp\u00e9cie"
           },
           {
             "index": 21,
@@ -36330,110 +35526,108 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は仰せられた。「地は植物を、種を生じる草、種のある実を結ぶ果樹を、それぞれの種類にしたがって地の上に生ぜよ。」そのようになった。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u5730\u306f\u690d\u7269\u3092\u3001\u7a2e\u3092\u751f\u3058\u308b\u8349\u3001\u7a2e\u306e\u3042\u308b\u5b9f\u3092\u7d50\u3076\u679c\u6a39\u3092\u3001\u305d\u308c\u305e\u308c\u306e\u7a2e\u985e\u306b\u3057\u305f\u304c\u3063\u3066\u5730\u306e\u4e0a\u306b\u751f\u305c\u3088\u3002\u300d\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 2,
-            "rawWord": "「",
-            "conceptId": "g1_tok_2"
+            "rawWord": "\u300c",
           },
           {
             "index": 3,
-            "rawWord": "地は",
+            "rawWord": "\u5730\u306f",
             "conceptId": "earth"
           },
           {
             "index": 4,
-            "rawWord": "植物を",
+            "rawWord": "\u690d\u7269\u3092",
             "conceptId": "vegetation"
           },
           {
             "index": 5,
-            "rawWord": "種を",
-            "conceptId": "g1_種を"
+            "rawWord": "\u7a2e\u3092",
+            "conceptId": "g1_\u7a2e\u3092"
           },
           {
             "index": 6,
-            "rawWord": "生じる",
-            "conceptId": "g1_生じる"
+            "rawWord": "\u751f\u3058\u308b",
+            "conceptId": "g1_\u751f\u3058\u308b"
           },
           {
             "index": 7,
-            "rawWord": "草",
+            "rawWord": "\u8349",
             "conceptId": "vegetation"
           },
           {
             "index": 8,
-            "rawWord": "種のある",
-            "conceptId": "g1_種のある"
+            "rawWord": "\u7a2e\u306e\u3042\u308b",
+            "conceptId": "g1_\u7a2e\u306e\u3042\u308b"
           },
           {
             "index": 9,
-            "rawWord": "実を結ぶ",
-            "conceptId": "g1_実を結ぶ"
+            "rawWord": "\u5b9f\u3092\u7d50\u3076",
+            "conceptId": "g1_\u5b9f\u3092\u7d50\u3076"
           },
           {
             "index": 10,
-            "rawWord": "果樹を",
+            "rawWord": "\u679c\u6a39\u3092",
             "conceptId": "tree"
           },
           {
             "index": 11,
-            "rawWord": "それぞれの",
-            "conceptId": "g1_それぞれの"
+            "rawWord": "\u305d\u308c\u305e\u308c\u306e",
+            "conceptId": "g1_\u305d\u308c\u305e\u308c\u306e"
           },
           {
             "index": 12,
-            "rawWord": "種",
-            "conceptId": "g1_種"
+            "rawWord": "\u7a2e",
+            "conceptId": "g1_\u7a2e"
           },
           {
             "index": 13,
-            "rawWord": "類にしたがって",
-            "conceptId": "g1_類にしたがって"
+            "rawWord": "\u985e\u306b\u3057\u305f\u304c\u3063\u3066",
+            "conceptId": "g1_\u985e\u306b\u3057\u305f\u304c\u3063\u3066"
           },
           {
             "index": 14,
-            "rawWord": "地の",
+            "rawWord": "\u5730\u306e",
             "conceptId": "earth"
           },
           {
             "index": 15,
-            "rawWord": "上に",
-            "conceptId": "g1_上に"
+            "rawWord": "\u4e0a\u306b",
+            "conceptId": "g1_\u4e0a\u306b"
           },
           {
             "index": 16,
-            "rawWord": "生ぜよ",
-            "conceptId": "g1_生ぜよ"
+            "rawWord": "\u751f\u305c\u3088",
+            "conceptId": "g1_\u751f\u305c\u3088"
           },
           {
             "index": 17,
-            "rawWord": "」",
-            "conceptId": "g1_tok_17"
+            "rawWord": "\u300d",
           },
           {
             "index": 18,
-            "rawWord": "そのようになった",
-            "conceptId": "g1_そのようになった"
+            "rawWord": "\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f",
+            "conceptId": "g1_\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Puis Dieu dit: Que la terre produise de la verdure, de l'herbe portant de la semence, des arbres fruitiers donnant du fruit selon leur espèce et ayant en eux leur semence sur la terre. Et cela fut ainsi.",
+        "fullText": "Puis Dieu dit: Que la terre produise de la verdure, de l'herbe portant de la semence, des arbres fruitiers donnant du fruit selon leur esp\u00e8ce et ayant en eux leur semence sur la terre. Et cela fut ainsi.",
         "tokens": [
           {
             "index": 0,
@@ -36557,8 +35751,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 24,
-            "rawWord": "espèce",
-            "conceptId": "g1_espèce"
+            "rawWord": "esp\u00e8ce",
+            "conceptId": "g1_esp\u00e8ce"
           },
           {
             "index": 25,
@@ -36638,7 +35832,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E a terra produziu erva, erva dando semente conforme a sua espécie, e a árvore frutífera, cuja semente estava nela conforme a sua espécie; e viu Deus que era bom.",
+        "fullText": "E a terra produziu erva, erva dando semente conforme a sua esp\u00e9cie, e a \u00e1rvore frut\u00edfera, cuja semente estava nela conforme a sua esp\u00e9cie; e viu Deus que era bom.",
         "tokens": [
           {
             "index": 0,
@@ -36697,8 +35891,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "espécie,",
-            "conceptId": "g1_espécie"
+            "rawWord": "esp\u00e9cie,",
+            "conceptId": "g1_esp\u00e9cie"
           },
           {
             "index": 12,
@@ -36712,13 +35906,13 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 14,
-            "rawWord": "árvore",
+            "rawWord": "\u00e1rvore",
             "conceptId": "tree"
           },
           {
             "index": 15,
-            "rawWord": "frutífera,",
-            "conceptId": "g1_frutífera"
+            "rawWord": "frut\u00edfera,",
+            "conceptId": "g1_frut\u00edfera"
           },
           {
             "index": 16,
@@ -36757,8 +35951,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 23,
-            "rawWord": "espécie;",
-            "conceptId": "g1_espécie"
+            "rawWord": "esp\u00e9cie;",
+            "conceptId": "g1_esp\u00e9cie"
           },
           {
             "index": 24,
@@ -36951,125 +36145,125 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "地は植物を、すなわち種を生じる草を、それぞれの種類にしたがって、また種のある実を結ぶ木を、それぞれの種類にしたがって生じさせた。神はそれを良しと見られた。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u5730\u306f\u690d\u7269\u3092\u3001\u3059\u306a\u308f\u3061\u7a2e\u3092\u751f\u3058\u308b\u8349\u3092\u3001\u305d\u308c\u305e\u308c\u306e\u7a2e\u985e\u306b\u3057\u305f\u304c\u3063\u3066\u3001\u307e\u305f\u7a2e\u306e\u3042\u308b\u5b9f\u3092\u7d50\u3076\u6728\u3092\u3001\u305d\u308c\u305e\u308c\u306e\u7a2e\u985e\u306b\u3057\u305f\u304c\u3063\u3066\u751f\u3058\u3055\u305b\u305f\u3002\u795e\u306f\u305d\u308c\u3092\u826f\u3057\u3068\u898b\u3089\u308c\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "地は",
+            "rawWord": "\u5730\u306f",
             "conceptId": "earth"
           },
           {
             "index": 1,
-            "rawWord": "植物を",
+            "rawWord": "\u690d\u7269\u3092",
             "conceptId": "vegetation"
           },
           {
             "index": 2,
-            "rawWord": "すなわち",
-            "conceptId": "g1_すなわち"
+            "rawWord": "\u3059\u306a\u308f\u3061",
+            "conceptId": "g1_\u3059\u306a\u308f\u3061"
           },
           {
             "index": 3,
-            "rawWord": "種を",
-            "conceptId": "g1_種を"
+            "rawWord": "\u7a2e\u3092",
+            "conceptId": "g1_\u7a2e\u3092"
           },
           {
             "index": 4,
-            "rawWord": "生じる",
-            "conceptId": "g1_生じる"
+            "rawWord": "\u751f\u3058\u308b",
+            "conceptId": "g1_\u751f\u3058\u308b"
           },
           {
             "index": 5,
-            "rawWord": "草",
+            "rawWord": "\u8349",
             "conceptId": "vegetation"
           },
           {
             "index": 6,
-            "rawWord": "を",
-            "conceptId": "g1_を"
+            "rawWord": "\u3092",
+            "conceptId": "g1_\u3092"
           },
           {
             "index": 7,
-            "rawWord": "それぞれの",
-            "conceptId": "g1_それぞれの"
+            "rawWord": "\u305d\u308c\u305e\u308c\u306e",
+            "conceptId": "g1_\u305d\u308c\u305e\u308c\u306e"
           },
           {
             "index": 8,
-            "rawWord": "種",
-            "conceptId": "g1_種"
+            "rawWord": "\u7a2e",
+            "conceptId": "g1_\u7a2e"
           },
           {
             "index": 9,
-            "rawWord": "類にしたがって",
-            "conceptId": "g1_類にしたがって"
+            "rawWord": "\u985e\u306b\u3057\u305f\u304c\u3063\u3066",
+            "conceptId": "g1_\u985e\u306b\u3057\u305f\u304c\u3063\u3066"
           },
           {
             "index": 10,
-            "rawWord": "また",
-            "conceptId": "g1_また"
+            "rawWord": "\u307e\u305f",
+            "conceptId": "g1_\u307e\u305f"
           },
           {
             "index": 11,
-            "rawWord": "種のある",
-            "conceptId": "g1_種のある"
+            "rawWord": "\u7a2e\u306e\u3042\u308b",
+            "conceptId": "g1_\u7a2e\u306e\u3042\u308b"
           },
           {
             "index": 12,
-            "rawWord": "実を結ぶ",
-            "conceptId": "g1_実を結ぶ"
+            "rawWord": "\u5b9f\u3092\u7d50\u3076",
+            "conceptId": "g1_\u5b9f\u3092\u7d50\u3076"
           },
           {
             "index": 13,
-            "rawWord": "木を",
+            "rawWord": "\u6728\u3092",
             "conceptId": "tree"
           },
           {
             "index": 14,
-            "rawWord": "それぞれの",
-            "conceptId": "g1_それぞれの"
+            "rawWord": "\u305d\u308c\u305e\u308c\u306e",
+            "conceptId": "g1_\u305d\u308c\u305e\u308c\u306e"
           },
           {
             "index": 15,
-            "rawWord": "種",
-            "conceptId": "g1_種"
+            "rawWord": "\u7a2e",
+            "conceptId": "g1_\u7a2e"
           },
           {
             "index": 16,
-            "rawWord": "類にしたがって",
-            "conceptId": "g1_類にしたがって"
+            "rawWord": "\u985e\u306b\u3057\u305f\u304c\u3063\u3066",
+            "conceptId": "g1_\u985e\u306b\u3057\u305f\u304c\u3063\u3066"
           },
           {
             "index": 17,
-            "rawWord": "生じさせた",
-            "conceptId": "g1_生じさせた"
+            "rawWord": "\u751f\u3058\u3055\u305b\u305f",
+            "conceptId": "g1_\u751f\u3058\u3055\u305b\u305f"
           },
           {
             "index": 18,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 19,
-            "rawWord": "それを",
-            "conceptId": "g1_それを"
+            "rawWord": "\u305d\u308c\u3092",
+            "conceptId": "g1_\u305d\u308c\u3092"
           },
           {
             "index": 20,
-            "rawWord": "良しと",
+            "rawWord": "\u826f\u3057\u3068",
             "conceptId": "good"
           },
           {
             "index": 21,
-            "rawWord": "見られた",
-            "conceptId": "g1_見られた"
+            "rawWord": "\u898b\u3089\u308c\u305f",
+            "conceptId": "g1_\u898b\u3089\u308c\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "La terre produisit de la verdure, de l'herbe portant de la semence selon son espèce, et des arbres donnant du fruit et ayant en eux leur semence selon leur espèce. Dieu vit que cela était bon.",
+        "fullText": "La terre produisit de la verdure, de l'herbe portant de la semence selon son esp\u00e8ce, et des arbres donnant du fruit et ayant en eux leur semence selon leur esp\u00e8ce. Dieu vit que cela \u00e9tait bon.",
         "tokens": [
           {
             "index": 0,
@@ -37143,8 +36337,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 14,
-            "rawWord": "espèce,",
-            "conceptId": "g1_espèce"
+            "rawWord": "esp\u00e8ce,",
+            "conceptId": "g1_esp\u00e8ce"
           },
           {
             "index": 15,
@@ -37218,8 +36412,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 29,
-            "rawWord": "espèce.",
-            "conceptId": "g1_espèce"
+            "rawWord": "esp\u00e8ce.",
+            "conceptId": "g1_esp\u00e8ce"
           },
           {
             "index": 30,
@@ -37243,8 +36437,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 34,
-            "rawWord": "était",
-            "conceptId": "g1_était"
+            "rawWord": "\u00e9tait",
+            "conceptId": "g1_\u00e9tait"
           },
           {
             "index": 35,
@@ -37264,7 +36458,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E foi a tarde e a manhã, o dia terceiro.",
+        "fullText": "E foi a tarde e a manh\u00e3, o dia terceiro.",
         "tokens": [
           {
             "index": 0,
@@ -37298,7 +36492,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 6,
-            "rawWord": "manhã,",
+            "rawWord": "manh\u00e3,",
             "conceptId": "morning"
           },
           {
@@ -37321,7 +36515,7 @@ export const VERSES: Verse[] = [
       "en": {
         "language": "en",
         "versionName": "NIV",
-        "fullText": "And there was evening, and there was morning—the third day.",
+        "fullText": "And there was evening, and there was morning\u2014the third day.",
         "tokens": [
           {
             "index": 0,
@@ -37360,7 +36554,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 7,
-            "rawWord": "morning—the",
+            "rawWord": "morning\u2014the",
             "conceptId": "g1_morningthe"
           },
           {
@@ -37377,22 +36571,22 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "夕があり、朝があった。第三日。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u5915\u304c\u3042\u308a\u3001\u671d\u304c\u3042\u3063\u305f\u3002\u7b2c\u4e09\u65e5\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "夕があり",
+            "rawWord": "\u5915\u304c\u3042\u308a",
             "conceptId": "evening"
           },
           {
             "index": 1,
-            "rawWord": "朝があった",
+            "rawWord": "\u671d\u304c\u3042\u3063\u305f",
             "conceptId": "morning"
           },
           {
             "index": 2,
-            "rawWord": "第三日",
+            "rawWord": "\u7b2c\u4e09\u65e5",
             "conceptId": "day"
           }
         ]
@@ -37400,7 +36594,7 @@ export const VERSES: Verse[] = [
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Ainsi, il y eut un soir, et il y eut un matin: ce fut le troisième jour.",
+        "fullText": "Ainsi, il y eut un soir, et il y eut un matin: ce fut le troisi\u00e8me jour.",
         "tokens": [
           {
             "index": 0,
@@ -37479,8 +36673,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 15,
-            "rawWord": "troisième",
-            "conceptId": "g1_troisième"
+            "rawWord": "troisi\u00e8me",
+            "conceptId": "g1_troisi\u00e8me"
           },
           {
             "index": 16,
@@ -37500,7 +36694,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E disse Deus: Haja luminares na expansão dos céus, para haver separação entre o dia e a noite; e sejam eles para sinais e para tempos determinados e para dias e anos.",
+        "fullText": "E disse Deus: Haja luminares na expans\u00e3o dos c\u00e9us, para haver separa\u00e7\u00e3o entre o dia e a noite; e sejam eles para sinais e para tempos determinados e para dias e anos.",
         "tokens": [
           {
             "index": 0,
@@ -37534,7 +36728,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 6,
-            "rawWord": "expansão",
+            "rawWord": "expans\u00e3o",
             "conceptId": "firmament"
           },
           {
@@ -37544,7 +36738,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 8,
-            "rawWord": "céus,",
+            "rawWord": "c\u00e9us,",
             "conceptId": "heavens"
           },
           {
@@ -37559,8 +36753,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "separação",
-            "conceptId": "g1_separação"
+            "rawWord": "separa\u00e7\u00e3o",
+            "conceptId": "g1_separa\u00e7\u00e3o"
           },
           {
             "index": 12,
@@ -37843,95 +37037,93 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は仰せられた。「天の大空に光る物があって、昼と夜とを分けよ。季節、日、年のためのしるしとなれ。」",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u5929\u306e\u5927\u7a7a\u306b\u5149\u308b\u7269\u304c\u3042\u3063\u3066\u3001\u663c\u3068\u591c\u3068\u3092\u5206\u3051\u3088\u3002\u5b63\u7bc0\u3001\u65e5\u3001\u5e74\u306e\u305f\u3081\u306e\u3057\u308b\u3057\u3068\u306a\u308c\u3002\u300d",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 2,
-            "rawWord": "「",
-            "conceptId": "g1_tok_2"
+            "rawWord": "\u300c",
           },
           {
             "index": 3,
-            "rawWord": "天の",
+            "rawWord": "\u5929\u306e",
             "conceptId": "heavens"
           },
           {
             "index": 4,
-            "rawWord": "大空に",
-            "conceptId": "g1_大空に"
+            "rawWord": "\u5927\u7a7a\u306b",
+            "conceptId": "g1_\u5927\u7a7a\u306b"
           },
           {
             "index": 5,
-            "rawWord": "光る",
-            "conceptId": "g1_光る"
+            "rawWord": "\u5149\u308b",
+            "conceptId": "g1_\u5149\u308b"
           },
           {
             "index": 6,
-            "rawWord": "物があって",
-            "conceptId": "g1_物があって"
+            "rawWord": "\u7269\u304c\u3042\u3063\u3066",
+            "conceptId": "g1_\u7269\u304c\u3042\u3063\u3066"
           },
           {
             "index": 7,
-            "rawWord": "昼と",
+            "rawWord": "\u663c\u3068",
             "conceptId": "day"
           },
           {
             "index": 8,
-            "rawWord": "夜と",
+            "rawWord": "\u591c\u3068",
             "conceptId": "night"
           },
           {
             "index": 9,
-            "rawWord": "を",
-            "conceptId": "g1_を"
+            "rawWord": "\u3092",
+            "conceptId": "g1_\u3092"
           },
           {
             "index": 10,
-            "rawWord": "分けよ",
-            "conceptId": "g1_分けよ"
+            "rawWord": "\u5206\u3051\u3088",
+            "conceptId": "g1_\u5206\u3051\u3088"
           },
           {
             "index": 11,
-            "rawWord": "季節",
-            "conceptId": "g1_季節"
+            "rawWord": "\u5b63\u7bc0",
+            "conceptId": "g1_\u5b63\u7bc0"
           },
           {
             "index": 12,
-            "rawWord": "日",
+            "rawWord": "\u65e5",
             "conceptId": "day"
           },
           {
             "index": 13,
-            "rawWord": "年の",
-            "conceptId": "g1_年の"
+            "rawWord": "\u5e74\u306e",
+            "conceptId": "g1_\u5e74\u306e"
           },
           {
             "index": 14,
-            "rawWord": "ためのしるしとなれ",
-            "conceptId": "g1_ためのしるしとなれ"
+            "rawWord": "\u305f\u3081\u306e\u3057\u308b\u3057\u3068\u306a\u308c",
+            "conceptId": "g1_\u305f\u3081\u306e\u3057\u308b\u3057\u3068\u306a\u308c"
           },
           {
             "index": 15,
-            "rawWord": "」",
-            "conceptId": "g1_tok_15"
+            "rawWord": "\u300d",
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu dit: Qu'il y ait des luminaires dans l'étendue du ciel, pour séparer le jour d'avec la nuit; que ce soient des signes pour marquer les époques, les jours et les années;",
+        "fullText": "Dieu dit: Qu'il y ait des luminaires dans l'\u00e9tendue du ciel, pour s\u00e9parer le jour d'avec la nuit; que ce soient des signes pour marquer les \u00e9poques, les jours et les ann\u00e9es;",
         "tokens": [
           {
             "index": 0,
@@ -37975,7 +37167,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 8,
-            "rawWord": "l'étendue",
+            "rawWord": "l'\u00e9tendue",
             "conceptId": "firmament"
           },
           {
@@ -37995,8 +37187,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 12,
-            "rawWord": "séparer",
-            "conceptId": "g1_séparer"
+            "rawWord": "s\u00e9parer",
+            "conceptId": "g1_s\u00e9parer"
           },
           {
             "index": 13,
@@ -38065,8 +37257,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 26,
-            "rawWord": "époques,",
-            "conceptId": "g1_époques"
+            "rawWord": "\u00e9poques,",
+            "conceptId": "g1_\u00e9poques"
           },
           {
             "index": 27,
@@ -38090,8 +37282,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 31,
-            "rawWord": "années;",
-            "conceptId": "g1_années"
+            "rawWord": "ann\u00e9es;",
+            "conceptId": "g1_ann\u00e9es"
           }
         ]
       }
@@ -38106,7 +37298,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E sejam para luminares na expansão dos céus, para iluminar a terra; e assim foi.",
+        "fullText": "E sejam para luminares na expans\u00e3o dos c\u00e9us, para iluminar a terra; e assim foi.",
         "tokens": [
           {
             "index": 0,
@@ -38135,7 +37327,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 5,
-            "rawWord": "expansão",
+            "rawWord": "expans\u00e3o",
             "conceptId": "firmament"
           },
           {
@@ -38145,7 +37337,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 7,
-            "rawWord": "céus,",
+            "rawWord": "c\u00e9us,",
             "conceptId": "heavens"
           },
           {
@@ -38299,75 +37491,73 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "「それらは天の大空で光る物となり、地の上を照らせ。」そのようになった。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u300c\u305d\u308c\u3089\u306f\u5929\u306e\u5927\u7a7a\u3067\u5149\u308b\u7269\u3068\u306a\u308a\u3001\u5730\u306e\u4e0a\u3092\u7167\u3089\u305b\u3002\u300d\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "「",
-            "conceptId": "g1_tok_0"
+            "rawWord": "\u300c",
           },
           {
             "index": 1,
-            "rawWord": "それらは",
-            "conceptId": "g1_それらは"
+            "rawWord": "\u305d\u308c\u3089\u306f",
+            "conceptId": "g1_\u305d\u308c\u3089\u306f"
           },
           {
             "index": 2,
-            "rawWord": "天の",
+            "rawWord": "\u5929\u306e",
             "conceptId": "heavens"
           },
           {
             "index": 3,
-            "rawWord": "大空",
+            "rawWord": "\u5927\u7a7a",
             "conceptId": "firmament"
           },
           {
             "index": 4,
-            "rawWord": "で",
-            "conceptId": "g1_で"
+            "rawWord": "\u3067",
+            "conceptId": "g1_\u3067"
           },
           {
             "index": 5,
-            "rawWord": "光る",
-            "conceptId": "g1_光る"
+            "rawWord": "\u5149\u308b",
+            "conceptId": "g1_\u5149\u308b"
           },
           {
             "index": 6,
-            "rawWord": "物となり",
-            "conceptId": "g1_物となり"
+            "rawWord": "\u7269\u3068\u306a\u308a",
+            "conceptId": "g1_\u7269\u3068\u306a\u308a"
           },
           {
             "index": 7,
-            "rawWord": "地の",
+            "rawWord": "\u5730\u306e",
             "conceptId": "earth"
           },
           {
             "index": 8,
-            "rawWord": "上を",
-            "conceptId": "g1_上を"
+            "rawWord": "\u4e0a\u3092",
+            "conceptId": "g1_\u4e0a\u3092"
           },
           {
             "index": 9,
-            "rawWord": "照らせ",
-            "conceptId": "g1_照らせ"
+            "rawWord": "\u7167\u3089\u305b",
+            "conceptId": "g1_\u7167\u3089\u305b"
           },
           {
             "index": 10,
-            "rawWord": "」",
-            "conceptId": "g1_tok_10"
+            "rawWord": "\u300d",
           },
           {
             "index": 11,
-            "rawWord": "そのようになった",
-            "conceptId": "g1_そのようになった"
+            "rawWord": "\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f",
+            "conceptId": "g1_\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "et qu'ils servent de luminaires dans l'étendue du ciel, pour éclairer la terre. Et cela fut ainsi.",
+        "fullText": "et qu'ils servent de luminaires dans l'\u00e9tendue du ciel, pour \u00e9clairer la terre. Et cela fut ainsi.",
         "tokens": [
           {
             "index": 0,
@@ -38401,7 +37591,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 6,
-            "rawWord": "l'étendue",
+            "rawWord": "l'\u00e9tendue",
             "conceptId": "firmament"
           },
           {
@@ -38421,8 +37611,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 10,
-            "rawWord": "éclairer",
-            "conceptId": "g1_éclairer"
+            "rawWord": "\u00e9clairer",
+            "conceptId": "g1_\u00e9clairer"
           },
           {
             "index": 11,
@@ -38604,7 +37794,7 @@ export const VERSES: Verse[] = [
       "en": {
         "language": "en",
         "versionName": "NIV",
-        "fullText": "God made two great lights—the greater light to govern the day and the lesser light to govern the night. He also made the stars.",
+        "fullText": "God made two great lights\u2014the greater light to govern the day and the lesser light to govern the night. He also made the stars.",
         "tokens": [
           {
             "index": 0,
@@ -38628,7 +37818,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 4,
-            "rawWord": "lights—the",
+            "rawWord": "lights\u2014the",
             "conceptId": "g1_lightsthe"
           },
           {
@@ -38730,120 +37920,120 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は二つの大きな光る物を造られた。大きいほうの光る物には昼を司らせ、小さいほうの光る物には夜を司らせられた。また星を造られた。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4e8c\u3064\u306e\u5927\u304d\u306a\u5149\u308b\u7269\u3092\u9020\u3089\u308c\u305f\u3002\u5927\u304d\u3044\u307b\u3046\u306e\u5149\u308b\u7269\u306b\u306f\u663c\u3092\u53f8\u3089\u305b\u3001\u5c0f\u3055\u3044\u307b\u3046\u306e\u5149\u308b\u7269\u306b\u306f\u591c\u3092\u53f8\u3089\u305b\u3089\u308c\u305f\u3002\u307e\u305f\u661f\u3092\u9020\u3089\u308c\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "二つの",
-            "conceptId": "g1_二つの"
+            "rawWord": "\u4e8c\u3064\u306e",
+            "conceptId": "g1_\u4e8c\u3064\u306e"
           },
           {
             "index": 2,
-            "rawWord": "大きな",
-            "conceptId": "g1_大きな"
+            "rawWord": "\u5927\u304d\u306a",
+            "conceptId": "g1_\u5927\u304d\u306a"
           },
           {
             "index": 3,
-            "rawWord": "光る",
-            "conceptId": "g1_光る"
+            "rawWord": "\u5149\u308b",
+            "conceptId": "g1_\u5149\u308b"
           },
           {
             "index": 4,
-            "rawWord": "物を",
-            "conceptId": "g1_物を"
+            "rawWord": "\u7269\u3092",
+            "conceptId": "g1_\u7269\u3092"
           },
           {
             "index": 5,
-            "rawWord": "造られた",
-            "conceptId": "g1_造られた"
+            "rawWord": "\u9020\u3089\u308c\u305f",
+            "conceptId": "g1_\u9020\u3089\u308c\u305f"
           },
           {
             "index": 6,
-            "rawWord": "大きいほうの",
-            "conceptId": "g1_大きいほうの"
+            "rawWord": "\u5927\u304d\u3044\u307b\u3046\u306e",
+            "conceptId": "g1_\u5927\u304d\u3044\u307b\u3046\u306e"
           },
           {
             "index": 7,
-            "rawWord": "光る",
-            "conceptId": "g1_光る"
+            "rawWord": "\u5149\u308b",
+            "conceptId": "g1_\u5149\u308b"
           },
           {
             "index": 8,
-            "rawWord": "物には",
-            "conceptId": "g1_物には"
+            "rawWord": "\u7269\u306b\u306f",
+            "conceptId": "g1_\u7269\u306b\u306f"
           },
           {
             "index": 9,
-            "rawWord": "昼を",
-            "conceptId": "g1_昼を"
+            "rawWord": "\u663c\u3092",
+            "conceptId": "g1_\u663c\u3092"
           },
           {
             "index": 10,
-            "rawWord": "司らせ",
-            "conceptId": "g1_司らせ"
+            "rawWord": "\u53f8\u3089\u305b",
+            "conceptId": "g1_\u53f8\u3089\u305b"
           },
           {
             "index": 11,
-            "rawWord": "小さい",
-            "conceptId": "g1_小さい"
+            "rawWord": "\u5c0f\u3055\u3044",
+            "conceptId": "g1_\u5c0f\u3055\u3044"
           },
           {
             "index": 12,
-            "rawWord": "ほうの",
-            "conceptId": "g1_ほうの"
+            "rawWord": "\u307b\u3046\u306e",
+            "conceptId": "g1_\u307b\u3046\u306e"
           },
           {
             "index": 13,
-            "rawWord": "光る",
-            "conceptId": "g1_光る"
+            "rawWord": "\u5149\u308b",
+            "conceptId": "g1_\u5149\u308b"
           },
           {
             "index": 14,
-            "rawWord": "物には",
-            "conceptId": "g1_物には"
+            "rawWord": "\u7269\u306b\u306f",
+            "conceptId": "g1_\u7269\u306b\u306f"
           },
           {
             "index": 15,
-            "rawWord": "夜を",
-            "conceptId": "g1_夜を"
+            "rawWord": "\u591c\u3092",
+            "conceptId": "g1_\u591c\u3092"
           },
           {
             "index": 16,
-            "rawWord": "司らせ",
-            "conceptId": "g1_司らせ"
+            "rawWord": "\u53f8\u3089\u305b",
+            "conceptId": "g1_\u53f8\u3089\u305b"
           },
           {
             "index": 17,
-            "rawWord": "られた",
-            "conceptId": "g1_られた"
+            "rawWord": "\u3089\u308c\u305f",
+            "conceptId": "g1_\u3089\u308c\u305f"
           },
           {
             "index": 18,
-            "rawWord": "また",
-            "conceptId": "g1_また"
+            "rawWord": "\u307e\u305f",
+            "conceptId": "g1_\u307e\u305f"
           },
           {
             "index": 19,
-            "rawWord": "星を",
-            "conceptId": "g1_星を"
+            "rawWord": "\u661f\u3092",
+            "conceptId": "g1_\u661f\u3092"
           },
           {
             "index": 20,
-            "rawWord": "造られた",
-            "conceptId": "g1_造られた"
+            "rawWord": "\u9020\u3089\u308c\u305f",
+            "conceptId": "g1_\u9020\u3089\u308c\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu fit les deux grands luminaires, le plus grand luminaire pour présider au jour, et le plus petit luminaire pour présider à la nuit; il fit aussi les étoiles.",
+        "fullText": "Dieu fit les deux grands luminaires, le plus grand luminaire pour pr\u00e9sider au jour, et le plus petit luminaire pour pr\u00e9sider \u00e0 la nuit; il fit aussi les \u00e9toiles.",
         "tokens": [
           {
             "index": 0,
@@ -38902,8 +38092,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "présider",
-            "conceptId": "g1_présider"
+            "rawWord": "pr\u00e9sider",
+            "conceptId": "g1_pr\u00e9sider"
           },
           {
             "index": 12,
@@ -38947,13 +38137,13 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 20,
-            "rawWord": "présider",
-            "conceptId": "g1_présider"
+            "rawWord": "pr\u00e9sider",
+            "conceptId": "g1_pr\u00e9sider"
           },
           {
             "index": 21,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 22,
@@ -38987,8 +38177,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 28,
-            "rawWord": "étoiles.",
-            "conceptId": "g1_étoiles"
+            "rawWord": "\u00e9toiles.",
+            "conceptId": "g1_\u00e9toiles"
           }
         ]
       }
@@ -39003,7 +38193,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E Deus os pôs na expansão dos céus para iluminar a terra,",
+        "fullText": "E Deus os p\u00f4s na expans\u00e3o dos c\u00e9us para iluminar a terra,",
         "tokens": [
           {
             "index": 0,
@@ -39022,8 +38212,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "pôs",
-            "conceptId": "g1_pôs"
+            "rawWord": "p\u00f4s",
+            "conceptId": "g1_p\u00f4s"
           },
           {
             "index": 4,
@@ -39032,7 +38222,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 5,
-            "rawWord": "expansão",
+            "rawWord": "expans\u00e3o",
             "conceptId": "firmament"
           },
           {
@@ -39042,7 +38232,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 7,
-            "rawWord": "céus",
+            "rawWord": "c\u00e9us",
             "conceptId": "heavens"
           },
           {
@@ -39151,55 +38341,55 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神はそれらを天の大空に置き、地の上を照らさせ、",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u305d\u308c\u3089\u3092\u5929\u306e\u5927\u7a7a\u306b\u7f6e\u304d\u3001\u5730\u306e\u4e0a\u3092\u7167\u3089\u3055\u305b\u3001",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "それらを",
-            "conceptId": "g1_それらを"
+            "rawWord": "\u305d\u308c\u3089\u3092",
+            "conceptId": "g1_\u305d\u308c\u3089\u3092"
           },
           {
             "index": 2,
-            "rawWord": "天の",
+            "rawWord": "\u5929\u306e",
             "conceptId": "heavens"
           },
           {
             "index": 3,
-            "rawWord": "大空に",
-            "conceptId": "g1_大空に"
+            "rawWord": "\u5927\u7a7a\u306b",
+            "conceptId": "g1_\u5927\u7a7a\u306b"
           },
           {
             "index": 4,
-            "rawWord": "置き",
-            "conceptId": "g1_置き"
+            "rawWord": "\u7f6e\u304d",
+            "conceptId": "g1_\u7f6e\u304d"
           },
           {
             "index": 5,
-            "rawWord": "地の",
+            "rawWord": "\u5730\u306e",
             "conceptId": "earth"
           },
           {
             "index": 6,
-            "rawWord": "上を",
-            "conceptId": "g1_上を"
+            "rawWord": "\u4e0a\u3092",
+            "conceptId": "g1_\u4e0a\u3092"
           },
           {
             "index": 7,
-            "rawWord": "照らさせ",
-            "conceptId": "g1_照らさせ"
+            "rawWord": "\u7167\u3089\u3055\u305b",
+            "conceptId": "g1_\u7167\u3089\u3055\u305b"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu les plaça dans l'étendue du ciel, pour éclairer la terre,",
+        "fullText": "Dieu les pla\u00e7a dans l'\u00e9tendue du ciel, pour \u00e9clairer la terre,",
         "tokens": [
           {
             "index": 0,
@@ -39213,8 +38403,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 2,
-            "rawWord": "plaça",
-            "conceptId": "g1_plaça"
+            "rawWord": "pla\u00e7a",
+            "conceptId": "g1_pla\u00e7a"
           },
           {
             "index": 3,
@@ -39223,7 +38413,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 4,
-            "rawWord": "l'étendue",
+            "rawWord": "l'\u00e9tendue",
             "conceptId": "firmament"
           },
           {
@@ -39243,8 +38433,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 8,
-            "rawWord": "éclairer",
-            "conceptId": "g1_éclairer"
+            "rawWord": "\u00e9clairer",
+            "conceptId": "g1_\u00e9clairer"
           },
           {
             "index": 9,
@@ -39269,7 +38459,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E para governar o dia e a noite, e para fazer separação entre a luz e as trevas; e viu Deus que era bom.",
+        "fullText": "E para governar o dia e a noite, e para fazer separa\u00e7\u00e3o entre a luz e as trevas; e viu Deus que era bom.",
         "tokens": [
           {
             "index": 0,
@@ -39328,8 +38518,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "separação",
-            "conceptId": "g1_separação"
+            "rawWord": "separa\u00e7\u00e3o",
+            "conceptId": "g1_separa\u00e7\u00e3o"
           },
           {
             "index": 12,
@@ -39502,75 +38692,75 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "昼と夜とを司らせ、光とやみとを分けさせられた。神はそれを良しと見られた。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u663c\u3068\u591c\u3068\u3092\u53f8\u3089\u305b\u3001\u5149\u3068\u3084\u307f\u3068\u3092\u5206\u3051\u3055\u305b\u3089\u308c\u305f\u3002\u795e\u306f\u305d\u308c\u3092\u826f\u3057\u3068\u898b\u3089\u308c\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "昼と",
+            "rawWord": "\u663c\u3068",
             "conceptId": "day"
           },
           {
             "index": 1,
-            "rawWord": "夜と",
+            "rawWord": "\u591c\u3068",
             "conceptId": "night"
           },
           {
             "index": 2,
-            "rawWord": "を",
-            "conceptId": "g1_を"
+            "rawWord": "\u3092",
+            "conceptId": "g1_\u3092"
           },
           {
             "index": 3,
-            "rawWord": "司らせ",
-            "conceptId": "g1_司らせ"
+            "rawWord": "\u53f8\u3089\u305b",
+            "conceptId": "g1_\u53f8\u3089\u305b"
           },
           {
             "index": 4,
-            "rawWord": "光と",
-            "conceptId": "g1_光と"
+            "rawWord": "\u5149\u3068",
+            "conceptId": "g1_\u5149\u3068"
           },
           {
             "index": 5,
-            "rawWord": "やみ",
+            "rawWord": "\u3084\u307f",
             "conceptId": "darkness"
           },
           {
             "index": 6,
-            "rawWord": "とを",
-            "conceptId": "g1_とを"
+            "rawWord": "\u3068\u3092",
+            "conceptId": "g1_\u3068\u3092"
           },
           {
             "index": 7,
-            "rawWord": "分けさせられた",
-            "conceptId": "g1_分けさせられた"
+            "rawWord": "\u5206\u3051\u3055\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u5206\u3051\u3055\u305b\u3089\u308c\u305f"
           },
           {
             "index": 8,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 9,
-            "rawWord": "それを",
-            "conceptId": "g1_それを"
+            "rawWord": "\u305d\u308c\u3092",
+            "conceptId": "g1_\u305d\u308c\u3092"
           },
           {
             "index": 10,
-            "rawWord": "良しと",
+            "rawWord": "\u826f\u3057\u3068",
             "conceptId": "good"
           },
           {
             "index": 11,
-            "rawWord": "見られた",
-            "conceptId": "g1_見られた"
+            "rawWord": "\u898b\u3089\u308c\u305f",
+            "conceptId": "g1_\u898b\u3089\u308c\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "pour présider au jour et à la nuit, et pour séparer la lumière d'avec les ténèbres. Dieu vit que cela était bon.",
+        "fullText": "pour pr\u00e9sider au jour et \u00e0 la nuit, et pour s\u00e9parer la lumi\u00e8re d'avec les t\u00e9n\u00e8bres. Dieu vit que cela \u00e9tait bon.",
         "tokens": [
           {
             "index": 0,
@@ -39579,8 +38769,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 1,
-            "rawWord": "présider",
-            "conceptId": "g1_présider"
+            "rawWord": "pr\u00e9sider",
+            "conceptId": "g1_pr\u00e9sider"
           },
           {
             "index": 2,
@@ -39599,8 +38789,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 5,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 6,
@@ -39624,8 +38814,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 10,
-            "rawWord": "séparer",
-            "conceptId": "g1_séparer"
+            "rawWord": "s\u00e9parer",
+            "conceptId": "g1_s\u00e9parer"
           },
           {
             "index": 11,
@@ -39634,7 +38824,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 12,
-            "rawWord": "lumière",
+            "rawWord": "lumi\u00e8re",
             "conceptId": "light"
           },
           {
@@ -39649,7 +38839,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 15,
-            "rawWord": "ténèbres.",
+            "rawWord": "t\u00e9n\u00e8bres.",
             "conceptId": "darkness"
           },
           {
@@ -39674,8 +38864,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 20,
-            "rawWord": "était",
-            "conceptId": "g1_était"
+            "rawWord": "\u00e9tait",
+            "conceptId": "g1_\u00e9tait"
           },
           {
             "index": 21,
@@ -39695,7 +38885,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E foi a tarde e a manhã, o dia quarto.",
+        "fullText": "E foi a tarde e a manh\u00e3, o dia quarto.",
         "tokens": [
           {
             "index": 0,
@@ -39729,7 +38919,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 6,
-            "rawWord": "manhã,",
+            "rawWord": "manh\u00e3,",
             "conceptId": "morning"
           },
           {
@@ -39752,7 +38942,7 @@ export const VERSES: Verse[] = [
       "en": {
         "language": "en",
         "versionName": "NIV",
-        "fullText": "And there was evening, and there was morning—the fourth day.",
+        "fullText": "And there was evening, and there was morning\u2014the fourth day.",
         "tokens": [
           {
             "index": 0,
@@ -39791,7 +38981,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 7,
-            "rawWord": "morning—the",
+            "rawWord": "morning\u2014the",
             "conceptId": "g1_morningthe"
           },
           {
@@ -39808,22 +38998,22 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "夕があり、朝があった。第四日。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u5915\u304c\u3042\u308a\u3001\u671d\u304c\u3042\u3063\u305f\u3002\u7b2c\u56db\u65e5\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "夕があり",
+            "rawWord": "\u5915\u304c\u3042\u308a",
             "conceptId": "evening"
           },
           {
             "index": 1,
-            "rawWord": "朝があった",
+            "rawWord": "\u671d\u304c\u3042\u3063\u305f",
             "conceptId": "morning"
           },
           {
             "index": 2,
-            "rawWord": "第四日",
+            "rawWord": "\u7b2c\u56db\u65e5",
             "conceptId": "day"
           }
         ]
@@ -39831,7 +39021,7 @@ export const VERSES: Verse[] = [
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Ainsi, il y eut un soir, et il y eut un matin: ce fut le quatrième jour.",
+        "fullText": "Ainsi, il y eut un soir, et il y eut un matin: ce fut le quatri\u00e8me jour.",
         "tokens": [
           {
             "index": 0,
@@ -39910,8 +39100,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 15,
-            "rawWord": "quatrième",
-            "conceptId": "g1_quatrième"
+            "rawWord": "quatri\u00e8me",
+            "conceptId": "g1_quatri\u00e8me"
           },
           {
             "index": 16,
@@ -39931,7 +39121,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E disse Deus: Produzam as águas abundantemente seres viventes; e voem as aves sobre a terra, expostas na expansão dos céus.",
+        "fullText": "E disse Deus: Produzam as \u00e1guas abundantemente seres viventes; e voem as aves sobre a terra, expostas na expans\u00e3o dos c\u00e9us.",
         "tokens": [
           {
             "index": 0,
@@ -39960,7 +39150,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 5,
-            "rawWord": "águas",
+            "rawWord": "\u00e1guas",
             "conceptId": "water"
           },
           {
@@ -40025,7 +39215,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 18,
-            "rawWord": "expansão",
+            "rawWord": "expans\u00e3o",
             "conceptId": "firmament"
           },
           {
@@ -40035,7 +39225,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 20,
-            "rawWord": "céus.",
+            "rawWord": "c\u00e9us.",
             "conceptId": "heavens"
           }
         ]
@@ -40164,90 +39354,88 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は仰せられた。「水は生き物の群れを群がり生じさせよ。鳥は地の上、天の大空を飛べ。」",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u6c34\u306f\u751f\u304d\u7269\u306e\u7fa4\u308c\u3092\u7fa4\u304c\u308a\u751f\u3058\u3055\u305b\u3088\u3002\u9ce5\u306f\u5730\u306e\u4e0a\u3001\u5929\u306e\u5927\u7a7a\u3092\u98db\u3079\u3002\u300d",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 2,
-            "rawWord": "「",
-            "conceptId": "g1_tok_2"
+            "rawWord": "\u300c",
           },
           {
             "index": 3,
-            "rawWord": "水は",
+            "rawWord": "\u6c34\u306f",
             "conceptId": "water"
           },
           {
             "index": 4,
-            "rawWord": "生き物の",
+            "rawWord": "\u751f\u304d\u7269\u306e",
             "conceptId": "animals"
           },
           {
             "index": 5,
-            "rawWord": "群れを",
-            "conceptId": "g1_群れを"
+            "rawWord": "\u7fa4\u308c\u3092",
+            "conceptId": "g1_\u7fa4\u308c\u3092"
           },
           {
             "index": 6,
-            "rawWord": "群がり",
-            "conceptId": "g1_群がり"
+            "rawWord": "\u7fa4\u304c\u308a",
+            "conceptId": "g1_\u7fa4\u304c\u308a"
           },
           {
             "index": 7,
-            "rawWord": "生じさせよ",
-            "conceptId": "g1_生じさせよ"
+            "rawWord": "\u751f\u3058\u3055\u305b\u3088",
+            "conceptId": "g1_\u751f\u3058\u3055\u305b\u3088"
           },
           {
             "index": 8,
-            "rawWord": "鳥は",
+            "rawWord": "\u9ce5\u306f",
             "conceptId": "birds"
           },
           {
             "index": 9,
-            "rawWord": "地の",
+            "rawWord": "\u5730\u306e",
             "conceptId": "earth"
           },
           {
             "index": 10,
-            "rawWord": "上",
-            "conceptId": "g1_上"
+            "rawWord": "\u4e0a",
+            "conceptId": "g1_\u4e0a"
           },
           {
             "index": 11,
-            "rawWord": "天の",
+            "rawWord": "\u5929\u306e",
             "conceptId": "heavens"
           },
           {
             "index": 12,
-            "rawWord": "大空を",
+            "rawWord": "\u5927\u7a7a\u3092",
             "conceptId": "firmament"
           },
           {
             "index": 13,
-            "rawWord": "飛べ",
-            "conceptId": "g1_飛べ"
+            "rawWord": "\u98db\u3079",
+            "conceptId": "g1_\u98db\u3079"
           },
           {
             "index": 14,
-            "rawWord": "」",
-            "conceptId": "g1_tok_14"
+            "rawWord": "\u300d",
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu dit: Que les eaux produisent en abondance des animaux vivants, et que des oiseaux volent sur la terre vers l'étendue du ciel.",
+        "fullText": "Dieu dit: Que les eaux produisent en abondance des animaux vivants, et que des oiseaux volent sur la terre vers l'\u00e9tendue du ciel.",
         "tokens": [
           {
             "index": 0,
@@ -40351,7 +39539,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 20,
-            "rawWord": "l'étendue",
+            "rawWord": "l'\u00e9tendue",
             "conceptId": "firmament"
           },
           {
@@ -40377,7 +39565,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E Deus criou as grandes baleias, e todo o ser vivo que se move, que as águas produziram abundantemente segundo as suas espécies; e toda a ave de asas segundo a sua espécie; e viu Deus que era bom.",
+        "fullText": "E Deus criou as grandes baleias, e todo o ser vivo que se move, que as \u00e1guas produziram abundantemente segundo as suas esp\u00e9cies; e toda a ave de asas segundo a sua esp\u00e9cie; e viu Deus que era bom.",
         "tokens": [
           {
             "index": 0,
@@ -40461,7 +39649,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 16,
-            "rawWord": "águas",
+            "rawWord": "\u00e1guas",
             "conceptId": "water"
           },
           {
@@ -40491,8 +39679,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 22,
-            "rawWord": "espécies;",
-            "conceptId": "g1_espécies"
+            "rawWord": "esp\u00e9cies;",
+            "conceptId": "g1_esp\u00e9cies"
           },
           {
             "index": 23,
@@ -40541,8 +39729,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 32,
-            "rawWord": "espécie;",
-            "conceptId": "g1_espécie"
+            "rawWord": "esp\u00e9cie;",
+            "conceptId": "g1_esp\u00e9cie"
           },
           {
             "index": 33,
@@ -40800,160 +39988,160 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は大きな海の獣と、水に群がるすべての動く生き物とを、それぞれの種類にしたがって創造し、また翼のあるすべての鳥を、それぞれの種類にしたがって創造された。神はそれを良しと見られた。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u5927\u304d\u306a\u6d77\u306e\u7363\u3068\u3001\u6c34\u306b\u7fa4\u304c\u308b\u3059\u3079\u3066\u306e\u52d5\u304f\u751f\u304d\u7269\u3068\u3092\u3001\u305d\u308c\u305e\u308c\u306e\u7a2e\u985e\u306b\u3057\u305f\u304c\u3063\u3066\u5275\u9020\u3057\u3001\u307e\u305f\u7ffc\u306e\u3042\u308b\u3059\u3079\u3066\u306e\u9ce5\u3092\u3001\u305d\u308c\u305e\u308c\u306e\u7a2e\u985e\u306b\u3057\u305f\u304c\u3063\u3066\u5275\u9020\u3055\u308c\u305f\u3002\u795e\u306f\u305d\u308c\u3092\u826f\u3057\u3068\u898b\u3089\u308c\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "大きな",
-            "conceptId": "g1_大きな"
+            "rawWord": "\u5927\u304d\u306a",
+            "conceptId": "g1_\u5927\u304d\u306a"
           },
           {
             "index": 2,
-            "rawWord": "海の",
+            "rawWord": "\u6d77\u306e",
             "conceptId": "fish"
           },
           {
             "index": 3,
-            "rawWord": "獣と",
-            "conceptId": "g1_獣と"
+            "rawWord": "\u7363\u3068",
+            "conceptId": "g1_\u7363\u3068"
           },
           {
             "index": 4,
-            "rawWord": "水に",
-            "conceptId": "g1_水に"
+            "rawWord": "\u6c34\u306b",
+            "conceptId": "g1_\u6c34\u306b"
           },
           {
             "index": 5,
-            "rawWord": "群がる",
-            "conceptId": "g1_群がる"
+            "rawWord": "\u7fa4\u304c\u308b",
+            "conceptId": "g1_\u7fa4\u304c\u308b"
           },
           {
             "index": 6,
-            "rawWord": "すべて",
-            "conceptId": "g1_すべて"
+            "rawWord": "\u3059\u3079\u3066",
+            "conceptId": "g1_\u3059\u3079\u3066"
           },
           {
             "index": 7,
-            "rawWord": "の",
-            "conceptId": "g1_の"
+            "rawWord": "\u306e",
+            "conceptId": "g1_\u306e"
           },
           {
             "index": 8,
-            "rawWord": "動く",
-            "conceptId": "g1_動く"
+            "rawWord": "\u52d5\u304f",
+            "conceptId": "g1_\u52d5\u304f"
           },
           {
             "index": 9,
-            "rawWord": "生き物",
+            "rawWord": "\u751f\u304d\u7269",
             "conceptId": "animals"
           },
           {
             "index": 10,
-            "rawWord": "とを",
-            "conceptId": "g1_とを"
+            "rawWord": "\u3068\u3092",
+            "conceptId": "g1_\u3068\u3092"
           },
           {
             "index": 11,
-            "rawWord": "それぞれの",
-            "conceptId": "g1_それぞれの"
+            "rawWord": "\u305d\u308c\u305e\u308c\u306e",
+            "conceptId": "g1_\u305d\u308c\u305e\u308c\u306e"
           },
           {
             "index": 12,
-            "rawWord": "種",
-            "conceptId": "g1_種"
+            "rawWord": "\u7a2e",
+            "conceptId": "g1_\u7a2e"
           },
           {
             "index": 13,
-            "rawWord": "類にしたがって",
-            "conceptId": "g1_類にしたがって"
+            "rawWord": "\u985e\u306b\u3057\u305f\u304c\u3063\u3066",
+            "conceptId": "g1_\u985e\u306b\u3057\u305f\u304c\u3063\u3066"
           },
           {
             "index": 14,
-            "rawWord": "創造し",
-            "conceptId": "g1_創造し"
+            "rawWord": "\u5275\u9020\u3057",
+            "conceptId": "g1_\u5275\u9020\u3057"
           },
           {
             "index": 15,
-            "rawWord": "また",
-            "conceptId": "g1_また"
+            "rawWord": "\u307e\u305f",
+            "conceptId": "g1_\u307e\u305f"
           },
           {
             "index": 16,
-            "rawWord": "翼のある",
-            "conceptId": "g1_翼のある"
+            "rawWord": "\u7ffc\u306e\u3042\u308b",
+            "conceptId": "g1_\u7ffc\u306e\u3042\u308b"
           },
           {
             "index": 17,
-            "rawWord": "すべて",
-            "conceptId": "g1_すべて"
+            "rawWord": "\u3059\u3079\u3066",
+            "conceptId": "g1_\u3059\u3079\u3066"
           },
           {
             "index": 18,
-            "rawWord": "の",
-            "conceptId": "g1_の"
+            "rawWord": "\u306e",
+            "conceptId": "g1_\u306e"
           },
           {
             "index": 19,
-            "rawWord": "鳥",
+            "rawWord": "\u9ce5",
             "conceptId": "birds"
           },
           {
             "index": 20,
-            "rawWord": "を",
-            "conceptId": "g1_を"
+            "rawWord": "\u3092",
+            "conceptId": "g1_\u3092"
           },
           {
             "index": 21,
-            "rawWord": "それぞれの",
-            "conceptId": "g1_それぞれの"
+            "rawWord": "\u305d\u308c\u305e\u308c\u306e",
+            "conceptId": "g1_\u305d\u308c\u305e\u308c\u306e"
           },
           {
             "index": 22,
-            "rawWord": "種",
-            "conceptId": "g1_種"
+            "rawWord": "\u7a2e",
+            "conceptId": "g1_\u7a2e"
           },
           {
             "index": 23,
-            "rawWord": "類にしたがって",
-            "conceptId": "g1_類にしたがって"
+            "rawWord": "\u985e\u306b\u3057\u305f\u304c\u3063\u3066",
+            "conceptId": "g1_\u985e\u306b\u3057\u305f\u304c\u3063\u3066"
           },
           {
             "index": 24,
-            "rawWord": "創造された",
-            "conceptId": "g1_創造された"
+            "rawWord": "\u5275\u9020\u3055\u308c\u305f",
+            "conceptId": "g1_\u5275\u9020\u3055\u308c\u305f"
           },
           {
             "index": 25,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 26,
-            "rawWord": "それを",
-            "conceptId": "g1_それを"
+            "rawWord": "\u305d\u308c\u3092",
+            "conceptId": "g1_\u305d\u308c\u3092"
           },
           {
             "index": 27,
-            "rawWord": "良しと",
+            "rawWord": "\u826f\u3057\u3068",
             "conceptId": "good"
           },
           {
             "index": 28,
-            "rawWord": "見られた",
-            "conceptId": "g1_見られた"
+            "rawWord": "\u898b\u3089\u308c\u305f",
+            "conceptId": "g1_\u898b\u3089\u308c\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu créa les grands poissons et tous les animaux vivants qui se meuvent et que les eaux produisirent en abondance selon leurs espèces; il créa aussi tout oiseau ailé selon son espèce. Dieu vit que cela était bon.",
+        "fullText": "Dieu cr\u00e9a les grands poissons et tous les animaux vivants qui se meuvent et que les eaux produisirent en abondance selon leurs esp\u00e8ces; il cr\u00e9a aussi tout oiseau ail\u00e9 selon son esp\u00e8ce. Dieu vit que cela \u00e9tait bon.",
         "tokens": [
           {
             "index": 0,
@@ -40962,7 +40150,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 1,
-            "rawWord": "créa",
+            "rawWord": "cr\u00e9a",
             "conceptId": "created"
           },
           {
@@ -41067,8 +40255,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 22,
-            "rawWord": "espèces;",
-            "conceptId": "g1_espèces"
+            "rawWord": "esp\u00e8ces;",
+            "conceptId": "g1_esp\u00e8ces"
           },
           {
             "index": 23,
@@ -41077,7 +40265,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 24,
-            "rawWord": "créa",
+            "rawWord": "cr\u00e9a",
             "conceptId": "created"
           },
           {
@@ -41097,8 +40285,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 28,
-            "rawWord": "ailé",
-            "conceptId": "g1_ailé"
+            "rawWord": "ail\u00e9",
+            "conceptId": "g1_ail\u00e9"
           },
           {
             "index": 29,
@@ -41112,8 +40300,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 31,
-            "rawWord": "espèce.",
-            "conceptId": "g1_espèce"
+            "rawWord": "esp\u00e8ce.",
+            "conceptId": "g1_esp\u00e8ce"
           },
           {
             "index": 32,
@@ -41137,8 +40325,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 36,
-            "rawWord": "était",
-            "conceptId": "g1_était"
+            "rawWord": "\u00e9tait",
+            "conceptId": "g1_\u00e9tait"
           },
           {
             "index": 37,
@@ -41158,7 +40346,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E Deus os abençoou, dizendo: Frutificai e multiplicai-vos, e enchei as águas nos mares; e as aves se multipliquem na terra.",
+        "fullText": "E Deus os aben\u00e7oou, dizendo: Frutificai e multiplicai-vos, e enchei as \u00e1guas nos mares; e as aves se multipliquem na terra.",
         "tokens": [
           {
             "index": 0,
@@ -41177,7 +40365,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "abençoou,",
+            "rawWord": "aben\u00e7oou,",
             "conceptId": "blessed"
           },
           {
@@ -41217,7 +40405,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "águas",
+            "rawWord": "\u00e1guas",
             "conceptId": "water"
           },
           {
@@ -41406,85 +40594,83 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神はそれらを祝福して仰せられた。「生めよ、増えよ、海の水に満ちよ。鳥は地に増えよ。」",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u305d\u308c\u3089\u3092\u795d\u798f\u3057\u3066\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u751f\u3081\u3088\u3001\u5897\u3048\u3088\u3001\u6d77\u306e\u6c34\u306b\u6e80\u3061\u3088\u3002\u9ce5\u306f\u5730\u306b\u5897\u3048\u3088\u3002\u300d",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "それらを",
-            "conceptId": "g1_それらを"
+            "rawWord": "\u305d\u308c\u3089\u3092",
+            "conceptId": "g1_\u305d\u308c\u3089\u3092"
           },
           {
             "index": 2,
-            "rawWord": "祝福して",
+            "rawWord": "\u795d\u798f\u3057\u3066",
             "conceptId": "blessed"
           },
           {
             "index": 3,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 4,
-            "rawWord": "「",
-            "conceptId": "g1_tok_4"
+            "rawWord": "\u300c",
           },
           {
             "index": 5,
-            "rawWord": "生めよ",
-            "conceptId": "g1_生めよ"
+            "rawWord": "\u751f\u3081\u3088",
+            "conceptId": "g1_\u751f\u3081\u3088"
           },
           {
             "index": 6,
-            "rawWord": "増えよ",
-            "conceptId": "g1_増えよ"
+            "rawWord": "\u5897\u3048\u3088",
+            "conceptId": "g1_\u5897\u3048\u3088"
           },
           {
             "index": 7,
-            "rawWord": "海の",
+            "rawWord": "\u6d77\u306e",
             "conceptId": "fish"
           },
           {
             "index": 8,
-            "rawWord": "水に",
-            "conceptId": "g1_水に"
+            "rawWord": "\u6c34\u306b",
+            "conceptId": "g1_\u6c34\u306b"
           },
           {
             "index": 9,
-            "rawWord": "満ちよ",
-            "conceptId": "g1_満ちよ"
+            "rawWord": "\u6e80\u3061\u3088",
+            "conceptId": "g1_\u6e80\u3061\u3088"
           },
           {
             "index": 10,
-            "rawWord": "鳥は",
+            "rawWord": "\u9ce5\u306f",
             "conceptId": "birds"
           },
           {
             "index": 11,
-            "rawWord": "地に",
+            "rawWord": "\u5730\u306b",
             "conceptId": "earth"
           },
           {
             "index": 12,
-            "rawWord": "増えよ",
-            "conceptId": "g1_増えよ"
+            "rawWord": "\u5897\u3048\u3088",
+            "conceptId": "g1_\u5897\u3048\u3088"
           },
           {
             "index": 13,
-            "rawWord": "」",
-            "conceptId": "g1_tok_13"
+            "rawWord": "\u300d",
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu les bénit, en disant: Soyez féconds, multipliez, et remplissez les eaux des mers; et que les oiseaux multiplient sur la terre.",
+        "fullText": "Dieu les b\u00e9nit, en disant: Soyez f\u00e9conds, multipliez, et remplissez les eaux des mers; et que les oiseaux multiplient sur la terre.",
         "tokens": [
           {
             "index": 0,
@@ -41498,7 +40684,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 2,
-            "rawWord": "bénit,",
+            "rawWord": "b\u00e9nit,",
             "conceptId": "blessed"
           },
           {
@@ -41518,8 +40704,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 6,
-            "rawWord": "féconds,",
-            "conceptId": "g1_féconds"
+            "rawWord": "f\u00e9conds,",
+            "conceptId": "g1_f\u00e9conds"
           },
           {
             "index": 7,
@@ -41609,7 +40795,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E foi a tarde e a manhã, o dia quinto.",
+        "fullText": "E foi a tarde e a manh\u00e3, o dia quinto.",
         "tokens": [
           {
             "index": 0,
@@ -41643,7 +40829,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 6,
-            "rawWord": "manhã,",
+            "rawWord": "manh\u00e3,",
             "conceptId": "morning"
           },
           {
@@ -41666,7 +40852,7 @@ export const VERSES: Verse[] = [
       "en": {
         "language": "en",
         "versionName": "NIV",
-        "fullText": "And there was evening, and there was morning—the fifth day.",
+        "fullText": "And there was evening, and there was morning\u2014the fifth day.",
         "tokens": [
           {
             "index": 0,
@@ -41705,7 +40891,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 7,
-            "rawWord": "morning—the",
+            "rawWord": "morning\u2014the",
             "conceptId": "g1_morningthe"
           },
           {
@@ -41722,22 +40908,22 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "夕があり、朝があった。第五日。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u5915\u304c\u3042\u308a\u3001\u671d\u304c\u3042\u3063\u305f\u3002\u7b2c\u4e94\u65e5\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "夕があり",
+            "rawWord": "\u5915\u304c\u3042\u308a",
             "conceptId": "evening"
           },
           {
             "index": 1,
-            "rawWord": "朝があった",
+            "rawWord": "\u671d\u304c\u3042\u3063\u305f",
             "conceptId": "morning"
           },
           {
             "index": 2,
-            "rawWord": "第五日",
+            "rawWord": "\u7b2c\u4e94\u65e5",
             "conceptId": "day"
           }
         ]
@@ -41745,7 +40931,7 @@ export const VERSES: Verse[] = [
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Ainsi, il y eut un soir, et il y eut un matin: ce fut le cinquième jour.",
+        "fullText": "Ainsi, il y eut un soir, et il y eut un matin: ce fut le cinqui\u00e8me jour.",
         "tokens": [
           {
             "index": 0,
@@ -41824,8 +41010,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 15,
-            "rawWord": "cinquième",
-            "conceptId": "g1_cinquième"
+            "rawWord": "cinqui\u00e8me",
+            "conceptId": "g1_cinqui\u00e8me"
           },
           {
             "index": 16,
@@ -41845,7 +41031,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E disse Deus: Produza a terra seres viventes segundo a sua espécie; gado, e répteis e feras da terra segundo a sua espécie; e assim foi.",
+        "fullText": "E disse Deus: Produza a terra seres viventes segundo a sua esp\u00e9cie; gado, e r\u00e9pteis e feras da terra segundo a sua esp\u00e9cie; e assim foi.",
         "tokens": [
           {
             "index": 0,
@@ -41904,8 +41090,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "espécie;",
-            "conceptId": "g1_espécie"
+            "rawWord": "esp\u00e9cie;",
+            "conceptId": "g1_esp\u00e9cie"
           },
           {
             "index": 12,
@@ -41919,8 +41105,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 14,
-            "rawWord": "répteis",
-            "conceptId": "g1_répteis"
+            "rawWord": "r\u00e9pteis",
+            "conceptId": "g1_r\u00e9pteis"
           },
           {
             "index": 15,
@@ -41959,8 +41145,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 22,
-            "rawWord": "espécie;",
-            "conceptId": "g1_espécie"
+            "rawWord": "esp\u00e9cie;",
+            "conceptId": "g1_esp\u00e9cie"
           },
           {
             "index": 23,
@@ -42163,90 +41349,88 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は仰せられた。「地は生き物を、家畜や、はうもの、地の獣を、それぞれの種類にしたがって生ぜよ。」そのようになった。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u5730\u306f\u751f\u304d\u7269\u3092\u3001\u5bb6\u755c\u3084\u3001\u306f\u3046\u3082\u306e\u3001\u5730\u306e\u7363\u3092\u3001\u305d\u308c\u305e\u308c\u306e\u7a2e\u985e\u306b\u3057\u305f\u304c\u3063\u3066\u751f\u305c\u3088\u3002\u300d\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 2,
-            "rawWord": "「",
-            "conceptId": "g1_tok_2"
+            "rawWord": "\u300c",
           },
           {
             "index": 3,
-            "rawWord": "地は",
+            "rawWord": "\u5730\u306f",
             "conceptId": "earth"
           },
           {
             "index": 4,
-            "rawWord": "生き物を",
-            "conceptId": "g1_生き物を"
+            "rawWord": "\u751f\u304d\u7269\u3092",
+            "conceptId": "g1_\u751f\u304d\u7269\u3092"
           },
           {
             "index": 5,
-            "rawWord": "家畜や",
-            "conceptId": "g1_家畜や"
+            "rawWord": "\u5bb6\u755c\u3084",
+            "conceptId": "g1_\u5bb6\u755c\u3084"
           },
           {
             "index": 6,
-            "rawWord": "はうもの",
-            "conceptId": "g1_はうもの"
+            "rawWord": "\u306f\u3046\u3082\u306e",
+            "conceptId": "g1_\u306f\u3046\u3082\u306e"
           },
           {
             "index": 7,
-            "rawWord": "地の",
+            "rawWord": "\u5730\u306e",
             "conceptId": "earth"
           },
           {
             "index": 8,
-            "rawWord": "獣を",
-            "conceptId": "g1_獣を"
+            "rawWord": "\u7363\u3092",
+            "conceptId": "g1_\u7363\u3092"
           },
           {
             "index": 9,
-            "rawWord": "それぞれの",
-            "conceptId": "g1_それぞれの"
+            "rawWord": "\u305d\u308c\u305e\u308c\u306e",
+            "conceptId": "g1_\u305d\u308c\u305e\u308c\u306e"
           },
           {
             "index": 10,
-            "rawWord": "種",
-            "conceptId": "g1_種"
+            "rawWord": "\u7a2e",
+            "conceptId": "g1_\u7a2e"
           },
           {
             "index": 11,
-            "rawWord": "類にしたがって",
-            "conceptId": "g1_類にしたがって"
+            "rawWord": "\u985e\u306b\u3057\u305f\u304c\u3063\u3066",
+            "conceptId": "g1_\u985e\u306b\u3057\u305f\u304c\u3063\u3066"
           },
           {
             "index": 12,
-            "rawWord": "生ぜよ",
-            "conceptId": "g1_生ぜよ"
+            "rawWord": "\u751f\u305c\u3088",
+            "conceptId": "g1_\u751f\u305c\u3088"
           },
           {
             "index": 13,
-            "rawWord": "」",
-            "conceptId": "g1_tok_13"
+            "rawWord": "\u300d",
           },
           {
             "index": 14,
-            "rawWord": "そのようになった",
-            "conceptId": "g1_そのようになった"
+            "rawWord": "\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f",
+            "conceptId": "g1_\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu dit: Que la terre produise des animaux vivants selon leur espèce, du bétail, des reptiles et des animaux terrestres selon leur espèce. Et cela fut ainsi.",
+        "fullText": "Dieu dit: Que la terre produise des animaux vivants selon leur esp\u00e8ce, du b\u00e9tail, des reptiles et des animaux terrestres selon leur esp\u00e8ce. Et cela fut ainsi.",
         "tokens": [
           {
             "index": 0,
@@ -42305,8 +41489,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "espèce,",
-            "conceptId": "g1_espèce"
+            "rawWord": "esp\u00e8ce,",
+            "conceptId": "g1_esp\u00e8ce"
           },
           {
             "index": 12,
@@ -42315,7 +41499,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 13,
-            "rawWord": "bétail,",
+            "rawWord": "b\u00e9tail,",
             "conceptId": "animals"
           },
           {
@@ -42360,8 +41544,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 22,
-            "rawWord": "espèce.",
-            "conceptId": "g1_espèce"
+            "rawWord": "esp\u00e8ce.",
+            "conceptId": "g1_esp\u00e8ce"
           },
           {
             "index": 23,
@@ -42396,7 +41580,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E fez Deus as feras da terra segundo a sua espécie, e o gado segundo a sua espécie, e todo o réptil da terra segundo a sua espécie; e viu Deus que era bom.",
+        "fullText": "E fez Deus as feras da terra segundo a sua esp\u00e9cie, e o gado segundo a sua esp\u00e9cie, e todo o r\u00e9ptil da terra segundo a sua esp\u00e9cie; e viu Deus que era bom.",
         "tokens": [
           {
             "index": 0,
@@ -42450,8 +41634,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 10,
-            "rawWord": "espécie,",
-            "conceptId": "g1_espécie"
+            "rawWord": "esp\u00e9cie,",
+            "conceptId": "g1_esp\u00e9cie"
           },
           {
             "index": 11,
@@ -42485,8 +41669,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 17,
-            "rawWord": "espécie,",
-            "conceptId": "g1_espécie"
+            "rawWord": "esp\u00e9cie,",
+            "conceptId": "g1_esp\u00e9cie"
           },
           {
             "index": 18,
@@ -42505,8 +41689,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 21,
-            "rawWord": "réptil",
-            "conceptId": "g1_réptil"
+            "rawWord": "r\u00e9ptil",
+            "conceptId": "g1_r\u00e9ptil"
           },
           {
             "index": 22,
@@ -42535,8 +41719,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 27,
-            "rawWord": "espécie;",
-            "conceptId": "g1_espécie"
+            "rawWord": "esp\u00e9cie;",
+            "conceptId": "g1_esp\u00e9cie"
           },
           {
             "index": 28,
@@ -42754,115 +41938,115 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は地の獣をそれぞれの種類にしたがって、家畜をそれぞれの種類にしたがって、また地をはうすべてのものをそれぞれの種類にしたがって造られた。神はそれを良しと見られた。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u5730\u306e\u7363\u3092\u305d\u308c\u305e\u308c\u306e\u7a2e\u985e\u306b\u3057\u305f\u304c\u3063\u3066\u3001\u5bb6\u755c\u3092\u305d\u308c\u305e\u308c\u306e\u7a2e\u985e\u306b\u3057\u305f\u304c\u3063\u3066\u3001\u307e\u305f\u5730\u3092\u306f\u3046\u3059\u3079\u3066\u306e\u3082\u306e\u3092\u305d\u308c\u305e\u308c\u306e\u7a2e\u985e\u306b\u3057\u305f\u304c\u3063\u3066\u9020\u3089\u308c\u305f\u3002\u795e\u306f\u305d\u308c\u3092\u826f\u3057\u3068\u898b\u3089\u308c\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "地の",
+            "rawWord": "\u5730\u306e",
             "conceptId": "earth"
           },
           {
             "index": 2,
-            "rawWord": "獣を",
-            "conceptId": "g1_獣を"
+            "rawWord": "\u7363\u3092",
+            "conceptId": "g1_\u7363\u3092"
           },
           {
             "index": 3,
-            "rawWord": "それぞれの",
-            "conceptId": "g1_それぞれの"
+            "rawWord": "\u305d\u308c\u305e\u308c\u306e",
+            "conceptId": "g1_\u305d\u308c\u305e\u308c\u306e"
           },
           {
             "index": 4,
-            "rawWord": "種",
-            "conceptId": "g1_種"
+            "rawWord": "\u7a2e",
+            "conceptId": "g1_\u7a2e"
           },
           {
             "index": 5,
-            "rawWord": "類にしたがって",
-            "conceptId": "g1_類にしたがって"
+            "rawWord": "\u985e\u306b\u3057\u305f\u304c\u3063\u3066",
+            "conceptId": "g1_\u985e\u306b\u3057\u305f\u304c\u3063\u3066"
           },
           {
             "index": 6,
-            "rawWord": "家畜を",
-            "conceptId": "g1_家畜を"
+            "rawWord": "\u5bb6\u755c\u3092",
+            "conceptId": "g1_\u5bb6\u755c\u3092"
           },
           {
             "index": 7,
-            "rawWord": "それぞれの",
-            "conceptId": "g1_それぞれの"
+            "rawWord": "\u305d\u308c\u305e\u308c\u306e",
+            "conceptId": "g1_\u305d\u308c\u305e\u308c\u306e"
           },
           {
             "index": 8,
-            "rawWord": "種",
-            "conceptId": "g1_種"
+            "rawWord": "\u7a2e",
+            "conceptId": "g1_\u7a2e"
           },
           {
             "index": 9,
-            "rawWord": "類にしたがって",
-            "conceptId": "g1_類にしたがって"
+            "rawWord": "\u985e\u306b\u3057\u305f\u304c\u3063\u3066",
+            "conceptId": "g1_\u985e\u306b\u3057\u305f\u304c\u3063\u3066"
           },
           {
             "index": 10,
-            "rawWord": "また",
-            "conceptId": "g1_また"
+            "rawWord": "\u307e\u305f",
+            "conceptId": "g1_\u307e\u305f"
           },
           {
             "index": 11,
-            "rawWord": "地を",
+            "rawWord": "\u5730\u3092",
             "conceptId": "earth"
           },
           {
             "index": 12,
-            "rawWord": "はうすべてのものをそれぞれの",
-            "conceptId": "g1_はうすべてのものをそれぞれの"
+            "rawWord": "\u306f\u3046\u3059\u3079\u3066\u306e\u3082\u306e\u3092\u305d\u308c\u305e\u308c\u306e",
+            "conceptId": "g1_\u306f\u3046\u3059\u3079\u3066\u306e\u3082\u306e\u3092\u305d\u308c\u305e\u308c\u306e"
           },
           {
             "index": 13,
-            "rawWord": "種",
-            "conceptId": "g1_種"
+            "rawWord": "\u7a2e",
+            "conceptId": "g1_\u7a2e"
           },
           {
             "index": 14,
-            "rawWord": "類にしたがって",
-            "conceptId": "g1_類にしたがって"
+            "rawWord": "\u985e\u306b\u3057\u305f\u304c\u3063\u3066",
+            "conceptId": "g1_\u985e\u306b\u3057\u305f\u304c\u3063\u3066"
           },
           {
             "index": 15,
-            "rawWord": "造られた",
-            "conceptId": "g1_造られた"
+            "rawWord": "\u9020\u3089\u308c\u305f",
+            "conceptId": "g1_\u9020\u3089\u308c\u305f"
           },
           {
             "index": 16,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 17,
-            "rawWord": "それを",
-            "conceptId": "g1_それを"
+            "rawWord": "\u305d\u308c\u3092",
+            "conceptId": "g1_\u305d\u308c\u3092"
           },
           {
             "index": 18,
-            "rawWord": "良しと",
+            "rawWord": "\u826f\u3057\u3068",
             "conceptId": "good"
           },
           {
             "index": 19,
-            "rawWord": "見られた",
-            "conceptId": "g1_見られた"
+            "rawWord": "\u898b\u3089\u308c\u305f",
+            "conceptId": "g1_\u898b\u3089\u308c\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu fit les animaux de la terre selon leur espèce, le bétail selon son espèce, et tous les reptiles de la terre selon leur espèce. Dieu vit que cela était bon.",
+        "fullText": "Dieu fit les animaux de la terre selon leur esp\u00e8ce, le b\u00e9tail selon son esp\u00e8ce, et tous les reptiles de la terre selon leur esp\u00e8ce. Dieu vit que cela \u00e9tait bon.",
         "tokens": [
           {
             "index": 0,
@@ -42911,8 +42095,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 9,
-            "rawWord": "espèce,",
-            "conceptId": "g1_espèce"
+            "rawWord": "esp\u00e8ce,",
+            "conceptId": "g1_esp\u00e8ce"
           },
           {
             "index": 10,
@@ -42921,7 +42105,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 11,
-            "rawWord": "bétail",
+            "rawWord": "b\u00e9tail",
             "conceptId": "animals"
           },
           {
@@ -42936,8 +42120,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 14,
-            "rawWord": "espèce,",
-            "conceptId": "g1_espèce"
+            "rawWord": "esp\u00e8ce,",
+            "conceptId": "g1_esp\u00e8ce"
           },
           {
             "index": 15,
@@ -42986,8 +42170,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 24,
-            "rawWord": "espèce.",
-            "conceptId": "g1_espèce"
+            "rawWord": "esp\u00e8ce.",
+            "conceptId": "g1_esp\u00e8ce"
           },
           {
             "index": 25,
@@ -43011,8 +42195,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 29,
-            "rawWord": "était",
-            "conceptId": "g1_était"
+            "rawWord": "\u00e9tait",
+            "conceptId": "g1_\u00e9tait"
           },
           {
             "index": 30,
@@ -43032,7 +42216,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E disse Deus: Façamos o homem à nossa imagem, conforme a nossa semelhança; e domine sobre os peixes do mar, e sobre as aves dos céus, e sobre o gado, e sobre toda a terra, e sobre todo o réptil que se move sobre a terra.",
+        "fullText": "E disse Deus: Fa\u00e7amos o homem \u00e0 nossa imagem, conforme a nossa semelhan\u00e7a; e domine sobre os peixes do mar, e sobre as aves dos c\u00e9us, e sobre o gado, e sobre toda a terra, e sobre todo o r\u00e9ptil que se move sobre a terra.",
         "tokens": [
           {
             "index": 0,
@@ -43051,8 +42235,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "Façamos",
-            "conceptId": "g1_façamos"
+            "rawWord": "Fa\u00e7amos",
+            "conceptId": "g1_fa\u00e7amos"
           },
           {
             "index": 4,
@@ -43066,8 +42250,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 6,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 7,
@@ -43096,8 +42280,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 12,
-            "rawWord": "semelhança;",
-            "conceptId": "g1_semelhança"
+            "rawWord": "semelhan\u00e7a;",
+            "conceptId": "g1_semelhan\u00e7a"
           },
           {
             "index": 13,
@@ -43161,7 +42345,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 25,
-            "rawWord": "céus,",
+            "rawWord": "c\u00e9us,",
             "conceptId": "heavens"
           },
           {
@@ -43231,8 +42415,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 39,
-            "rawWord": "réptil",
-            "conceptId": "g1_réptil"
+            "rawWord": "r\u00e9ptil",
+            "conceptId": "g1_r\u00e9ptil"
           },
           {
             "index": 40,
@@ -43515,125 +42699,123 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は仰せられた。「さあ、人をわれわれののかたちとして、われわれのの likeness に造ろう。彼らに、海の魚、天の鳥、家畜、地全体、地の上をはうすべてのものを治めさせよう。」",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u3055\u3042\u3001\u4eba\u3092\u308f\u308c\u308f\u308c\u306e\u306e\u304b\u305f\u3061\u3068\u3057\u3066\u3001\u308f\u308c\u308f\u308c\u306e\u306e likeness \u306b\u9020\u308d\u3046\u3002\u5f7c\u3089\u306b\u3001\u6d77\u306e\u9b5a\u3001\u5929\u306e\u9ce5\u3001\u5bb6\u755c\u3001\u5730\u5168\u4f53\u3001\u5730\u306e\u4e0a\u3092\u306f\u3046\u3059\u3079\u3066\u306e\u3082\u306e\u3092\u6cbb\u3081\u3055\u305b\u3088\u3046\u3002\u300d",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 2,
-            "rawWord": "「",
-            "conceptId": "g1_tok_2"
+            "rawWord": "\u300c",
           },
           {
             "index": 3,
-            "rawWord": "さあ",
-            "conceptId": "g1_さあ"
+            "rawWord": "\u3055\u3042",
+            "conceptId": "g1_\u3055\u3042"
           },
           {
             "index": 4,
-            "rawWord": "人",
+            "rawWord": "\u4eba",
             "conceptId": "man"
           },
           {
             "index": 5,
-            "rawWord": "をわれわれののかたちとして",
-            "conceptId": "g1_をわれわれののかたちとして"
+            "rawWord": "\u3092\u308f\u308c\u308f\u308c\u306e\u306e\u304b\u305f\u3061\u3068\u3057\u3066",
+            "conceptId": "g1_\u3092\u308f\u308c\u308f\u308c\u306e\u306e\u304b\u305f\u3061\u3068\u3057\u3066"
           },
           {
             "index": 6,
-            "rawWord": "われわれのの",
-            "conceptId": "g1_われわれのの"
+            "rawWord": "\u308f\u308c\u308f\u308c\u306e\u306e",
+            "conceptId": "g1_\u308f\u308c\u308f\u308c\u306e\u306e"
           },
           {
             "index": 7,
-            "rawWord": "に",
-            "conceptId": "g1_に"
+            "rawWord": "\u306b",
+            "conceptId": "g1_\u306b"
           },
           {
             "index": 8,
-            "rawWord": "造ろう",
-            "conceptId": "g1_造ろう"
+            "rawWord": "\u9020\u308d\u3046",
+            "conceptId": "g1_\u9020\u308d\u3046"
           },
           {
             "index": 9,
-            "rawWord": "彼らに",
-            "conceptId": "g1_彼らに"
+            "rawWord": "\u5f7c\u3089\u306b",
+            "conceptId": "g1_\u5f7c\u3089\u306b"
           },
           {
             "index": 10,
-            "rawWord": "海の",
+            "rawWord": "\u6d77\u306e",
             "conceptId": "fish"
           },
           {
             "index": 11,
-            "rawWord": "魚",
+            "rawWord": "\u9b5a",
             "conceptId": "fish"
           },
           {
             "index": 12,
-            "rawWord": "天の",
+            "rawWord": "\u5929\u306e",
             "conceptId": "heavens"
           },
           {
             "index": 13,
-            "rawWord": "鳥",
+            "rawWord": "\u9ce5",
             "conceptId": "birds"
           },
           {
             "index": 14,
-            "rawWord": "家畜",
+            "rawWord": "\u5bb6\u755c",
             "conceptId": "animals"
           },
           {
             "index": 15,
-            "rawWord": "地",
+            "rawWord": "\u5730",
             "conceptId": "earth"
           },
           {
             "index": 16,
-            "rawWord": "全体",
-            "conceptId": "g1_全体"
+            "rawWord": "\u5168\u4f53",
+            "conceptId": "g1_\u5168\u4f53"
           },
           {
             "index": 17,
-            "rawWord": "地の",
+            "rawWord": "\u5730\u306e",
             "conceptId": "earth"
           },
           {
             "index": 18,
-            "rawWord": "上を",
-            "conceptId": "g1_上を"
+            "rawWord": "\u4e0a\u3092",
+            "conceptId": "g1_\u4e0a\u3092"
           },
           {
             "index": 19,
-            "rawWord": "はうすべてのものを",
-            "conceptId": "g1_はうすべてのものを"
+            "rawWord": "\u306f\u3046\u3059\u3079\u3066\u306e\u3082\u306e\u3092",
+            "conceptId": "g1_\u306f\u3046\u3059\u3079\u3066\u306e\u3082\u306e\u3092"
           },
           {
             "index": 20,
-            "rawWord": "治めさせよう",
-            "conceptId": "g1_治めさせよう"
+            "rawWord": "\u6cbb\u3081\u3055\u305b\u3088\u3046",
+            "conceptId": "g1_\u6cbb\u3081\u3055\u305b\u3088\u3046"
           },
           {
             "index": 21,
-            "rawWord": "」",
-            "conceptId": "g1_tok_21"
+            "rawWord": "\u300d",
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Puis Dieu dit: Faisons l'homme à notre image, selon notre ressemblance, et qu'il domine sur les poissons de la mer, sur les oiseaux du ciel, sur le bétail, sur toute la terre, et sur tous les reptiles qui rampent sur la terre.",
+        "fullText": "Puis Dieu dit: Faisons l'homme \u00e0 notre image, selon notre ressemblance, et qu'il domine sur les poissons de la mer, sur les oiseaux du ciel, sur le b\u00e9tail, sur toute la terre, et sur tous les reptiles qui rampent sur la terre.",
         "tokens": [
           {
             "index": 0,
@@ -43662,8 +42844,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 5,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 6,
@@ -43772,7 +42954,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 27,
-            "rawWord": "bétail,",
+            "rawWord": "b\u00e9tail,",
             "conceptId": "animals"
           },
           {
@@ -43858,7 +43040,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E criou Deus o homem à sua imagem; à imagem de Deus o criou; homem e mulher os criou.",
+        "fullText": "E criou Deus o homem \u00e0 sua imagem; \u00e0 imagem de Deus o criou; homem e mulher os criou.",
         "tokens": [
           {
             "index": 0,
@@ -43887,8 +43069,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 5,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 6,
@@ -43902,8 +43084,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 8,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 9,
@@ -44076,85 +43258,85 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は人をご自身のかたちとして創造された。神のかたちとして人を創造し、男と女に彼らを創造された。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4eba\u3092\u3054\u81ea\u8eab\u306e\u304b\u305f\u3061\u3068\u3057\u3066\u5275\u9020\u3055\u308c\u305f\u3002\u795e\u306e\u304b\u305f\u3061\u3068\u3057\u3066\u4eba\u3092\u5275\u9020\u3057\u3001\u7537\u3068\u5973\u306b\u5f7c\u3089\u3092\u5275\u9020\u3055\u308c\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "人",
+            "rawWord": "\u4eba",
             "conceptId": "man"
           },
           {
             "index": 2,
-            "rawWord": "をご",
-            "conceptId": "g1_をご"
+            "rawWord": "\u3092\u3054",
+            "conceptId": "g1_\u3092\u3054"
           },
           {
             "index": 3,
-            "rawWord": "自身のかたちとして",
-            "conceptId": "g1_自身のかたちとして"
+            "rawWord": "\u81ea\u8eab\u306e\u304b\u305f\u3061\u3068\u3057\u3066",
+            "conceptId": "g1_\u81ea\u8eab\u306e\u304b\u305f\u3061\u3068\u3057\u3066"
           },
           {
             "index": 4,
-            "rawWord": "創造された",
-            "conceptId": "g1_創造された"
+            "rawWord": "\u5275\u9020\u3055\u308c\u305f",
+            "conceptId": "g1_\u5275\u9020\u3055\u308c\u305f"
           },
           {
             "index": 5,
-            "rawWord": "神の",
+            "rawWord": "\u795e\u306e",
             "conceptId": "god"
           },
           {
             "index": 6,
-            "rawWord": "かたちとして",
-            "conceptId": "g1_かたちとして"
+            "rawWord": "\u304b\u305f\u3061\u3068\u3057\u3066",
+            "conceptId": "g1_\u304b\u305f\u3061\u3068\u3057\u3066"
           },
           {
             "index": 7,
-            "rawWord": "人",
+            "rawWord": "\u4eba",
             "conceptId": "man"
           },
           {
             "index": 8,
-            "rawWord": "を",
-            "conceptId": "g1_を"
+            "rawWord": "\u3092",
+            "conceptId": "g1_\u3092"
           },
           {
             "index": 9,
-            "rawWord": "創造し",
-            "conceptId": "g1_創造し"
+            "rawWord": "\u5275\u9020\u3057",
+            "conceptId": "g1_\u5275\u9020\u3057"
           },
           {
             "index": 10,
-            "rawWord": "男と女",
-            "conceptId": "g1_男と女"
+            "rawWord": "\u7537\u3068\u5973",
+            "conceptId": "g1_\u7537\u3068\u5973"
           },
           {
             "index": 11,
-            "rawWord": "に",
-            "conceptId": "g1_に"
+            "rawWord": "\u306b",
+            "conceptId": "g1_\u306b"
           },
           {
             "index": 12,
-            "rawWord": "彼らを",
-            "conceptId": "g1_彼らを"
+            "rawWord": "\u5f7c\u3089\u3092",
+            "conceptId": "g1_\u5f7c\u3089\u3092"
           },
           {
             "index": 13,
-            "rawWord": "創造された",
-            "conceptId": "g1_創造された"
+            "rawWord": "\u5275\u9020\u3055\u308c\u305f",
+            "conceptId": "g1_\u5275\u9020\u3055\u308c\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu créa l'homme à son image, il le créa à l'image de Dieu, il créa l'homme et la femme.",
+        "fullText": "Dieu cr\u00e9a l'homme \u00e0 son image, il le cr\u00e9a \u00e0 l'image de Dieu, il cr\u00e9a l'homme et la femme.",
         "tokens": [
           {
             "index": 0,
@@ -44163,7 +43345,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 1,
-            "rawWord": "créa",
+            "rawWord": "cr\u00e9a",
             "conceptId": "created"
           },
           {
@@ -44173,8 +43355,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 4,
@@ -44198,13 +43380,13 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 8,
-            "rawWord": "créa",
+            "rawWord": "cr\u00e9a",
             "conceptId": "created"
           },
           {
             "index": 9,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 10,
@@ -44228,7 +43410,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 14,
-            "rawWord": "créa",
+            "rawWord": "cr\u00e9a",
             "conceptId": "created"
           },
           {
@@ -44264,7 +43446,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E Deus os abençoou, e Deus lhes disse: Frutificai e multiplicai-vos, e enchei a terra, e sujeitai-a; e dominai sobre os peixes do mar e sobre as aves dos céus, e sobre todo o animal que se move sobre a terra.",
+        "fullText": "E Deus os aben\u00e7oou, e Deus lhes disse: Frutificai e multiplicai-vos, e enchei a terra, e sujeitai-a; e dominai sobre os peixes do mar e sobre as aves dos c\u00e9us, e sobre todo o animal que se move sobre a terra.",
         "tokens": [
           {
             "index": 0,
@@ -44283,7 +43465,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 3,
-            "rawWord": "abençoou,",
+            "rawWord": "aben\u00e7oou,",
             "conceptId": "blessed"
           },
           {
@@ -44413,7 +43595,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 29,
-            "rawWord": "céus,",
+            "rawWord": "c\u00e9us,",
             "conceptId": "heavens"
           },
           {
@@ -44692,130 +43874,128 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は彼らを祝福された。神は彼らに仰せられた。「生めよ、増えよ、地に満ちよ。地を従えよ。海の魚、天の鳥、地の上をはうすべての生き物を治めよ。」",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u5f7c\u3089\u3092\u795d\u798f\u3055\u308c\u305f\u3002\u795e\u306f\u5f7c\u3089\u306b\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u751f\u3081\u3088\u3001\u5897\u3048\u3088\u3001\u5730\u306b\u6e80\u3061\u3088\u3002\u5730\u3092\u5f93\u3048\u3088\u3002\u6d77\u306e\u9b5a\u3001\u5929\u306e\u9ce5\u3001\u5730\u306e\u4e0a\u3092\u306f\u3046\u3059\u3079\u3066\u306e\u751f\u304d\u7269\u3092\u6cbb\u3081\u3088\u3002\u300d",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "彼らを",
-            "conceptId": "g1_彼らを"
+            "rawWord": "\u5f7c\u3089\u3092",
+            "conceptId": "g1_\u5f7c\u3089\u3092"
           },
           {
             "index": 2,
-            "rawWord": "祝福された",
+            "rawWord": "\u795d\u798f\u3055\u308c\u305f",
             "conceptId": "blessed"
           },
           {
             "index": 3,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 4,
-            "rawWord": "彼らに",
-            "conceptId": "g1_彼らに"
+            "rawWord": "\u5f7c\u3089\u306b",
+            "conceptId": "g1_\u5f7c\u3089\u306b"
           },
           {
             "index": 5,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 6,
-            "rawWord": "「",
-            "conceptId": "g1_tok_6"
+            "rawWord": "\u300c",
           },
           {
             "index": 7,
-            "rawWord": "生めよ",
-            "conceptId": "g1_生めよ"
+            "rawWord": "\u751f\u3081\u3088",
+            "conceptId": "g1_\u751f\u3081\u3088"
           },
           {
             "index": 8,
-            "rawWord": "増えよ",
-            "conceptId": "g1_増えよ"
+            "rawWord": "\u5897\u3048\u3088",
+            "conceptId": "g1_\u5897\u3048\u3088"
           },
           {
             "index": 9,
-            "rawWord": "地に",
+            "rawWord": "\u5730\u306b",
             "conceptId": "earth"
           },
           {
             "index": 10,
-            "rawWord": "満ちよ",
-            "conceptId": "g1_満ちよ"
+            "rawWord": "\u6e80\u3061\u3088",
+            "conceptId": "g1_\u6e80\u3061\u3088"
           },
           {
             "index": 11,
-            "rawWord": "地を",
+            "rawWord": "\u5730\u3092",
             "conceptId": "earth"
           },
           {
             "index": 12,
-            "rawWord": "従えよ",
-            "conceptId": "g1_従えよ"
+            "rawWord": "\u5f93\u3048\u3088",
+            "conceptId": "g1_\u5f93\u3048\u3088"
           },
           {
             "index": 13,
-            "rawWord": "海の",
+            "rawWord": "\u6d77\u306e",
             "conceptId": "fish"
           },
           {
             "index": 14,
-            "rawWord": "魚",
+            "rawWord": "\u9b5a",
             "conceptId": "fish"
           },
           {
             "index": 15,
-            "rawWord": "天の",
+            "rawWord": "\u5929\u306e",
             "conceptId": "heavens"
           },
           {
             "index": 16,
-            "rawWord": "鳥",
+            "rawWord": "\u9ce5",
             "conceptId": "birds"
           },
           {
             "index": 17,
-            "rawWord": "地の",
+            "rawWord": "\u5730\u306e",
             "conceptId": "earth"
           },
           {
             "index": 18,
-            "rawWord": "上を",
-            "conceptId": "g1_上を"
+            "rawWord": "\u4e0a\u3092",
+            "conceptId": "g1_\u4e0a\u3092"
           },
           {
             "index": 19,
-            "rawWord": "はうすべての",
-            "conceptId": "g1_はうすべての"
+            "rawWord": "\u306f\u3046\u3059\u3079\u3066\u306e",
+            "conceptId": "g1_\u306f\u3046\u3059\u3079\u3066\u306e"
           },
           {
             "index": 20,
-            "rawWord": "生き物を",
-            "conceptId": "g1_生き物を"
+            "rawWord": "\u751f\u304d\u7269\u3092",
+            "conceptId": "g1_\u751f\u304d\u7269\u3092"
           },
           {
             "index": 21,
-            "rawWord": "治めよ",
-            "conceptId": "g1_治めよ"
+            "rawWord": "\u6cbb\u3081\u3088",
+            "conceptId": "g1_\u6cbb\u3081\u3088"
           },
           {
             "index": 22,
-            "rawWord": "」",
-            "conceptId": "g1_tok_22"
+            "rawWord": "\u300d",
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu les bénit, et Dieu leur dit: Soyez féconds, multipliez, remplissez la terre, et l'assujettissez; et dominez sur les poissons de la mer, sur les oiseaux du ciel, et sur tout animal qui se meut sur la terre.",
+        "fullText": "Dieu les b\u00e9nit, et Dieu leur dit: Soyez f\u00e9conds, multipliez, remplissez la terre, et l'assujettissez; et dominez sur les poissons de la mer, sur les oiseaux du ciel, et sur tout animal qui se meut sur la terre.",
         "tokens": [
           {
             "index": 0,
@@ -44829,7 +44009,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 2,
-            "rawWord": "bénit,",
+            "rawWord": "b\u00e9nit,",
             "conceptId": "blessed"
           },
           {
@@ -44859,8 +44039,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 8,
-            "rawWord": "féconds,",
-            "conceptId": "g1_féconds"
+            "rawWord": "f\u00e9conds,",
+            "conceptId": "g1_f\u00e9conds"
           },
           {
             "index": 9,
@@ -45020,7 +44200,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E disse Deus: Eis que vos tenho dado toda a erva que dê semente, que está sobre a face de toda a terra; e toda a árvore, em que há fruto que dê semente, ser-vos-á para mantimento.",
+        "fullText": "E disse Deus: Eis que vos tenho dado toda a erva que d\u00ea semente, que est\u00e1 sobre a face de toda a terra; e toda a \u00e1rvore, em que h\u00e1 fruto que d\u00ea semente, ser-vos-\u00e1 para mantimento.",
         "tokens": [
           {
             "index": 0,
@@ -45084,8 +44264,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 12,
-            "rawWord": "dê",
-            "conceptId": "g1_dê"
+            "rawWord": "d\u00ea",
+            "conceptId": "g1_d\u00ea"
           },
           {
             "index": 13,
@@ -45099,8 +44279,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 15,
-            "rawWord": "está",
-            "conceptId": "g1_está"
+            "rawWord": "est\u00e1",
+            "conceptId": "g1_est\u00e1"
           },
           {
             "index": 16,
@@ -45154,7 +44334,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 26,
-            "rawWord": "árvore,",
+            "rawWord": "\u00e1rvore,",
             "conceptId": "tree"
           },
           {
@@ -45169,8 +44349,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 29,
-            "rawWord": "há",
-            "conceptId": "g1_há"
+            "rawWord": "h\u00e1",
+            "conceptId": "g1_h\u00e1"
           },
           {
             "index": 30,
@@ -45184,8 +44364,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 32,
-            "rawWord": "dê",
-            "conceptId": "g1_dê"
+            "rawWord": "d\u00ea",
+            "conceptId": "g1_d\u00ea"
           },
           {
             "index": 33,
@@ -45194,8 +44374,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 34,
-            "rawWord": "ser-vos-á",
-            "conceptId": "g1_ser-vos-á"
+            "rawWord": "ser-vos-\u00e1",
+            "conceptId": "g1_ser-vos-\u00e1"
           },
           {
             "index": 35,
@@ -45378,145 +44558,144 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は仰せられた。「見よ、全地の上にある種を生じるすべての草と、種のある実を結ぶすべての木を、あなた方に与える。それがあなた方の食物となる。」",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u4ef0\u305b\u3089\u308c\u305f\u3002\u300c\u898b\u3088\u3001\u5168\u5730\u306e\u4e0a\u306b\u3042\u308b\u7a2e\u3092\u751f\u3058\u308b\u3059\u3079\u3066\u306e\u8349\u3068\u3001\u7a2e\u306e\u3042\u308b\u5b9f\u3092\u7d50\u3076\u3059\u3079\u3066\u306e\u6728\u3092\u3001\u3042\u306a\u305f\u65b9\u306b\u4e0e\u3048\u308b\u3002\u305d\u308c\u304c\u3042\u306a\u305f\u65b9\u306e\u98df\u7269\u3068\u306a\u308b\u3002\u300d",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "仰せられた",
-            "conceptId": "g1_仰せられた"
+            "rawWord": "\u4ef0\u305b\u3089\u308c\u305f",
+            "conceptId": "g1_\u4ef0\u305b\u3089\u308c\u305f"
           },
           {
             "index": 2,
-            "rawWord": "「",
-            "conceptId": "g1_tok_2"
+            "rawWord": "\u300c",
           },
           {
             "index": 3,
-            "rawWord": "見よ",
-            "conceptId": "g1_見よ"
+            "rawWord": "\u898b\u3088",
+            "conceptId": "g1_\u898b\u3088"
           },
           {
             "index": 4,
-            "rawWord": "全地の",
-            "conceptId": "g1_全地の"
+            "rawWord": "\u5168\u5730\u306e",
+            "conceptId": "g1_\u5168\u5730\u306e"
           },
           {
             "index": 5,
-            "rawWord": "上に",
-            "conceptId": "g1_上に"
+            "rawWord": "\u4e0a\u306b",
+            "conceptId": "g1_\u4e0a\u306b"
           },
           {
             "index": 6,
-            "rawWord": "ある",
-            "conceptId": "g1_ある"
+            "rawWord": "\u3042\u308b",
+            "conceptId": "g1_\u3042\u308b"
           },
           {
             "index": 7,
-            "rawWord": "種を",
-            "conceptId": "g1_種を"
+            "rawWord": "\u7a2e\u3092",
+            "conceptId": "g1_\u7a2e\u3092"
           },
           {
             "index": 8,
-            "rawWord": "生じる",
-            "conceptId": "g1_生じる"
+            "rawWord": "\u751f\u3058\u308b",
+            "conceptId": "g1_\u751f\u3058\u308b"
           },
           {
             "index": 9,
-            "rawWord": "すべて",
-            "conceptId": "g1_すべて"
+            "rawWord": "\u3059\u3079\u3066",
+            "conceptId": "g1_\u3059\u3079\u3066"
           },
           {
             "index": 10,
-            "rawWord": "の",
-            "conceptId": "g1_の"
+            "rawWord": "\u306e",
+            "conceptId": "g1_\u306e"
           },
           {
             "index": 11,
-            "rawWord": "草",
+            "rawWord": "\u8349",
             "conceptId": "vegetation"
           },
           {
             "index": 12,
-            "rawWord": "と",
-            "conceptId": "g1_と"
+            "rawWord": "\u3068",
+            "conceptId": "g1_\u3068"
           },
           {
             "index": 13,
-            "rawWord": "種のある",
-            "conceptId": "g1_種のある"
+            "rawWord": "\u7a2e\u306e\u3042\u308b",
+            "conceptId": "g1_\u7a2e\u306e\u3042\u308b"
           },
           {
             "index": 14,
-            "rawWord": "実を結ぶ",
-            "conceptId": "g1_実を結ぶ"
+            "rawWord": "\u5b9f\u3092\u7d50\u3076",
+            "conceptId": "g1_\u5b9f\u3092\u7d50\u3076"
           },
           {
             "index": 15,
-            "rawWord": "すべて",
-            "conceptId": "g1_すべて"
+            "rawWord": "\u3059\u3079\u3066",
+            "conceptId": "g1_\u3059\u3079\u3066"
           },
           {
             "index": 16,
-            "rawWord": "の",
-            "conceptId": "g1_の"
+            "rawWord": "\u306e",
+            "conceptId": "g1_\u306e"
           },
           {
             "index": 17,
-            "rawWord": "木を",
+            "rawWord": "\u6728\u3092",
             "conceptId": "tree"
           },
           {
             "index": 18,
-            "rawWord": "あなた",
-            "conceptId": "g1_あなた"
+            "rawWord": "\u3042\u306a\u305f",
+            "conceptId": "g1_\u3042\u306a\u305f"
           },
           {
             "index": 19,
-            "rawWord": "方に",
-            "conceptId": "g1_方に"
+            "rawWord": "\u65b9\u306b",
+            "conceptId": "g1_\u65b9\u306b"
           },
           {
             "index": 20,
-            "rawWord": "与える",
-            "conceptId": "g1_与える"
+            "rawWord": "\u4e0e\u3048\u308b",
+            "conceptId": "g1_\u4e0e\u3048\u308b"
           },
           {
             "index": 21,
-            "rawWord": "それがあなた",
-            "conceptId": "g1_それがあなた"
+            "rawWord": "\u305d\u308c\u304c\u3042\u306a\u305f",
+            "conceptId": "g1_\u305d\u308c\u304c\u3042\u306a\u305f"
           },
           {
             "index": 22,
-            "rawWord": "方",
-            "conceptId": "g1_方"
+            "rawWord": "\u65b9",
+            "conceptId": "g1_\u65b9"
           },
           {
             "index": 23,
-            "rawWord": "の",
-            "conceptId": "g1_の"
+            "rawWord": "\u306e",
+            "conceptId": "g1_\u306e"
           },
           {
             "index": 24,
-            "rawWord": "食物",
+            "rawWord": "\u98df\u7269",
             "conceptId": "food"
           },
           {
             "index": 25,
-            "rawWord": "となる。",
-            "conceptId": "g1_となる"
+            "rawWord": "\u3068\u306a\u308b\u3002",
+            "conceptId": "g1_\u3068\u306a\u308b"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Et Dieu dit: Voici, je vous donne toute herbe portant de la semence et qui est à la surface de toute la terre, et tout arbre ayant en lui du fruit d'arbre et portant de la semence: ce sera votre nourriture.",
+        "fullText": "Et Dieu dit: Voici, je vous donne toute herbe portant de la semence et qui est \u00e0 la surface de toute la terre, et tout arbre ayant en lui du fruit d'arbre et portant de la semence: ce sera votre nourriture.",
         "tokens": [
           {
             "index": 0,
@@ -45600,8 +44779,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 16,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 17,
@@ -45736,7 +44915,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E a todo o animal da terra, e a toda a ave dos céus, e a todo o réptil sobre a terra, em que há alma vivente, toda a erva verde será para mantimento; e assim foi.",
+        "fullText": "E a todo o animal da terra, e a toda a ave dos c\u00e9us, e a todo o r\u00e9ptil sobre a terra, em que h\u00e1 alma vivente, toda a erva verde ser\u00e1 para mantimento; e assim foi.",
         "tokens": [
           {
             "index": 0,
@@ -45805,7 +44984,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 13,
-            "rawWord": "céus,",
+            "rawWord": "c\u00e9us,",
             "conceptId": "heavens"
           },
           {
@@ -45830,8 +45009,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 18,
-            "rawWord": "réptil",
-            "conceptId": "g1_réptil"
+            "rawWord": "r\u00e9ptil",
+            "conceptId": "g1_r\u00e9ptil"
           },
           {
             "index": 19,
@@ -45860,8 +45039,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 24,
-            "rawWord": "há",
-            "conceptId": "g1_há"
+            "rawWord": "h\u00e1",
+            "conceptId": "g1_h\u00e1"
           },
           {
             "index": 25,
@@ -45895,8 +45074,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 31,
-            "rawWord": "será",
-            "conceptId": "g1_será"
+            "rawWord": "ser\u00e1",
+            "conceptId": "g1_ser\u00e1"
           },
           {
             "index": 32,
@@ -45928,7 +45107,7 @@ export const VERSES: Verse[] = [
       "en": {
         "language": "en",
         "versionName": "NIV",
-        "fullText": "\"And to all the beasts of the earth and all the birds in the sky and all the creatures that move along the ground—everything that has the breath of life in it—I give every green plant for food.\" And it was so.",
+        "fullText": "\"And to all the beasts of the earth and all the birds in the sky and all the creatures that move along the ground\u2014everything that has the breath of life in it\u2014I give every green plant for food.\" And it was so.",
         "tokens": [
           {
             "index": 0,
@@ -46047,7 +45226,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 23,
-            "rawWord": "ground—everything",
+            "rawWord": "ground\u2014everything",
             "conceptId": "g1_groundeverything"
           },
           {
@@ -46087,7 +45266,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 31,
-            "rawWord": "it—I",
+            "rawWord": "it\u2014I",
             "conceptId": "g1_iti"
           },
           {
@@ -46144,140 +45323,138 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "「また、地のすべての獣、天のすべての鳥、地の上をはうすべての生き物、すなわちいのちのあるすべてのものに、すべての緑の草を食物として与える。」そのようになった。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u300c\u307e\u305f\u3001\u5730\u306e\u3059\u3079\u3066\u306e\u7363\u3001\u5929\u306e\u3059\u3079\u3066\u306e\u9ce5\u3001\u5730\u306e\u4e0a\u3092\u306f\u3046\u3059\u3079\u3066\u306e\u751f\u304d\u7269\u3001\u3059\u306a\u308f\u3061\u3044\u306e\u3061\u306e\u3042\u308b\u3059\u3079\u3066\u306e\u3082\u306e\u306b\u3001\u3059\u3079\u3066\u306e\u7dd1\u306e\u8349\u3092\u98df\u7269\u3068\u3057\u3066\u4e0e\u3048\u308b\u3002\u300d\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "「",
-            "conceptId": "g1_tok_0"
+            "rawWord": "\u300c",
           },
           {
             "index": 1,
-            "rawWord": "また",
-            "conceptId": "g1_また"
+            "rawWord": "\u307e\u305f",
+            "conceptId": "g1_\u307e\u305f"
           },
           {
             "index": 2,
-            "rawWord": "地の",
+            "rawWord": "\u5730\u306e",
             "conceptId": "earth"
           },
           {
             "index": 3,
-            "rawWord": "すべて",
-            "conceptId": "g1_すべて"
+            "rawWord": "\u3059\u3079\u3066",
+            "conceptId": "g1_\u3059\u3079\u3066"
           },
           {
             "index": 4,
-            "rawWord": "の",
-            "conceptId": "g1_の"
+            "rawWord": "\u306e",
+            "conceptId": "g1_\u306e"
           },
           {
             "index": 5,
-            "rawWord": "獣",
+            "rawWord": "\u7363",
             "conceptId": "animals"
           },
           {
             "index": 6,
-            "rawWord": "天の",
+            "rawWord": "\u5929\u306e",
             "conceptId": "heavens"
           },
           {
             "index": 7,
-            "rawWord": "すべて",
-            "conceptId": "g1_すべて"
+            "rawWord": "\u3059\u3079\u3066",
+            "conceptId": "g1_\u3059\u3079\u3066"
           },
           {
             "index": 8,
-            "rawWord": "の",
-            "conceptId": "g1_の"
+            "rawWord": "\u306e",
+            "conceptId": "g1_\u306e"
           },
           {
             "index": 9,
-            "rawWord": "鳥",
+            "rawWord": "\u9ce5",
             "conceptId": "birds"
           },
           {
             "index": 10,
-            "rawWord": "地の",
+            "rawWord": "\u5730\u306e",
             "conceptId": "earth"
           },
           {
             "index": 11,
-            "rawWord": "上を",
-            "conceptId": "g1_上を"
+            "rawWord": "\u4e0a\u3092",
+            "conceptId": "g1_\u4e0a\u3092"
           },
           {
             "index": 12,
-            "rawWord": "はうすべての",
-            "conceptId": "g1_はうすべての"
+            "rawWord": "\u306f\u3046\u3059\u3079\u3066\u306e",
+            "conceptId": "g1_\u306f\u3046\u3059\u3079\u3066\u306e"
           },
           {
             "index": 13,
-            "rawWord": "生き物",
+            "rawWord": "\u751f\u304d\u7269",
             "conceptId": "animals"
           },
           {
             "index": 14,
-            "rawWord": "すなわちいのちのあるすべてのものに",
-            "conceptId": "g1_すなわちいのちのあるすべてのものに"
+            "rawWord": "\u3059\u306a\u308f\u3061\u3044\u306e\u3061\u306e\u3042\u308b\u3059\u3079\u3066\u306e\u3082\u306e\u306b",
+            "conceptId": "g1_\u3059\u306a\u308f\u3061\u3044\u306e\u3061\u306e\u3042\u308b\u3059\u3079\u3066\u306e\u3082\u306e\u306b"
           },
           {
             "index": 15,
-            "rawWord": "すべて",
-            "conceptId": "g1_すべて"
+            "rawWord": "\u3059\u3079\u3066",
+            "conceptId": "g1_\u3059\u3079\u3066"
           },
           {
             "index": 16,
-            "rawWord": "の",
-            "conceptId": "g1_の"
+            "rawWord": "\u306e",
+            "conceptId": "g1_\u306e"
           },
           {
             "index": 17,
-            "rawWord": "緑の",
-            "conceptId": "g1_緑の"
+            "rawWord": "\u7dd1\u306e",
+            "conceptId": "g1_\u7dd1\u306e"
           },
           {
             "index": 18,
-            "rawWord": "草",
+            "rawWord": "\u8349",
             "conceptId": "vegetation"
           },
           {
             "index": 19,
-            "rawWord": "を",
-            "conceptId": "g1_を"
+            "rawWord": "\u3092",
+            "conceptId": "g1_\u3092"
           },
           {
             "index": 20,
-            "rawWord": "食物",
+            "rawWord": "\u98df\u7269",
             "conceptId": "food"
           },
           {
             "index": 21,
-            "rawWord": "として",
-            "conceptId": "g1_として"
+            "rawWord": "\u3068\u3057\u3066",
+            "conceptId": "g1_\u3068\u3057\u3066"
           },
           {
             "index": 22,
-            "rawWord": "与える",
-            "conceptId": "g1_与える"
+            "rawWord": "\u4e0e\u3048\u308b",
+            "conceptId": "g1_\u4e0e\u3048\u308b"
           },
           {
             "index": 23,
-            "rawWord": "」",
-            "conceptId": "g1_tok_23"
+            "rawWord": "\u300d",
           },
           {
             "index": 24,
-            "rawWord": "そのようになった",
-            "conceptId": "g1_そのようになった"
+            "rawWord": "\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f",
+            "conceptId": "g1_\u305d\u306e\u3088\u3046\u306b\u306a\u3063\u305f"
           }
         ]
       },
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Et à tout animal de la terre, à tout oiseau du ciel, et à tout ce qui se meut sur la terre, ayant en soi un souffle de vie, je donne toute herbe verte pour nourriture. Et cela fut ainsi.",
+        "fullText": "Et \u00e0 tout animal de la terre, \u00e0 tout oiseau du ciel, et \u00e0 tout ce qui se meut sur la terre, ayant en soi un souffle de vie, je donne toute herbe verte pour nourriture. Et cela fut ainsi.",
         "tokens": [
           {
             "index": 0,
@@ -46286,8 +45463,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 1,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 2,
@@ -46316,8 +45493,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 7,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 8,
@@ -46346,8 +45523,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 13,
-            "rawWord": "à",
-            "conceptId": "g1_à"
+            "rawWord": "\u00e0",
+            "conceptId": "g1_\u00e0"
           },
           {
             "index": 14,
@@ -46492,7 +45669,7 @@ export const VERSES: Verse[] = [
       "pt": {
         "language": "pt",
         "versionName": "NVI",
-        "fullText": "E viu Deus tudo quanto tinha feito, e eis que era muito bom; e foi a tarde e a manhã, o dia sexto.",
+        "fullText": "E viu Deus tudo quanto tinha feito, e eis que era muito bom; e foi a tarde e a manh\u00e3, o dia sexto.",
         "tokens": [
           {
             "index": 0,
@@ -46591,7 +45768,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 19,
-            "rawWord": "manhã,",
+            "rawWord": "manh\u00e3,",
             "conceptId": "morning"
           },
           {
@@ -46614,7 +45791,7 @@ export const VERSES: Verse[] = [
       "en": {
         "language": "en",
         "versionName": "NIV",
-        "fullText": "God saw all that he had made, and it was very good. And there was evening, and there was morning—the sixth day.",
+        "fullText": "God saw all that he had made, and it was very good. And there was evening, and there was morning\u2014the sixth day.",
         "tokens": [
           {
             "index": 0,
@@ -46713,7 +45890,7 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 19,
-            "rawWord": "morning—the",
+            "rawWord": "morning\u2014the",
             "conceptId": "g1_morningthe"
           },
           {
@@ -46730,67 +45907,67 @@ export const VERSES: Verse[] = [
       },
       "ja": {
         "language": "ja",
-        "versionName": "新改訳",
-        "fullText": "神は造られたすべてのものを見られた。見よ、それは非常に良かった。夕があり、朝があった。第六日。",
+        "versionName": "\u65b0\u6539\u8a33",
+        "fullText": "\u795e\u306f\u9020\u3089\u308c\u305f\u3059\u3079\u3066\u306e\u3082\u306e\u3092\u898b\u3089\u308c\u305f\u3002\u898b\u3088\u3001\u305d\u308c\u306f\u975e\u5e38\u306b\u826f\u304b\u3063\u305f\u3002\u5915\u304c\u3042\u308a\u3001\u671d\u304c\u3042\u3063\u305f\u3002\u7b2c\u516d\u65e5\u3002",
         "tokens": [
           {
             "index": 0,
-            "rawWord": "神は",
+            "rawWord": "\u795e\u306f",
             "conceptId": "god"
           },
           {
             "index": 1,
-            "rawWord": "造られた",
-            "conceptId": "g1_造られた"
+            "rawWord": "\u9020\u3089\u308c\u305f",
+            "conceptId": "g1_\u9020\u3089\u308c\u305f"
           },
           {
             "index": 2,
-            "rawWord": "すべて",
-            "conceptId": "g1_すべて"
+            "rawWord": "\u3059\u3079\u3066",
+            "conceptId": "g1_\u3059\u3079\u3066"
           },
           {
             "index": 3,
-            "rawWord": "のものを",
-            "conceptId": "g1_のものを"
+            "rawWord": "\u306e\u3082\u306e\u3092",
+            "conceptId": "g1_\u306e\u3082\u306e\u3092"
           },
           {
             "index": 4,
-            "rawWord": "見られた",
-            "conceptId": "g1_見られた"
+            "rawWord": "\u898b\u3089\u308c\u305f",
+            "conceptId": "g1_\u898b\u3089\u308c\u305f"
           },
           {
             "index": 5,
-            "rawWord": "見よ",
-            "conceptId": "g1_見よ"
+            "rawWord": "\u898b\u3088",
+            "conceptId": "g1_\u898b\u3088"
           },
           {
             "index": 6,
-            "rawWord": "それは",
-            "conceptId": "g1_それは"
+            "rawWord": "\u305d\u308c\u306f",
+            "conceptId": "g1_\u305d\u308c\u306f"
           },
           {
             "index": 7,
-            "rawWord": "非常に",
-            "conceptId": "g1_非常に"
+            "rawWord": "\u975e\u5e38\u306b",
+            "conceptId": "g1_\u975e\u5e38\u306b"
           },
           {
             "index": 8,
-            "rawWord": "良かった",
-            "conceptId": "g1_良かった"
+            "rawWord": "\u826f\u304b\u3063\u305f",
+            "conceptId": "g1_\u826f\u304b\u3063\u305f"
           },
           {
             "index": 9,
-            "rawWord": "夕があり",
+            "rawWord": "\u5915\u304c\u3042\u308a",
             "conceptId": "evening"
           },
           {
             "index": 10,
-            "rawWord": "朝があった",
+            "rawWord": "\u671d\u304c\u3042\u3063\u305f",
             "conceptId": "morning"
           },
           {
             "index": 11,
-            "rawWord": "第六日",
+            "rawWord": "\u7b2c\u516d\u65e5",
             "conceptId": "day"
           }
         ]
@@ -46798,7 +45975,7 @@ export const VERSES: Verse[] = [
       "fr": {
         "language": "fr",
         "versionName": "LSG",
-        "fullText": "Dieu vit tout ce qu'il avait fait et voici, cela était très bon. Ainsi, il y eut un soir, et il y eut un matin: ce fut le sixième jour.",
+        "fullText": "Dieu vit tout ce qu'il avait fait et voici, cela \u00e9tait tr\u00e8s bon. Ainsi, il y eut un soir, et il y eut un matin: ce fut le sixi\u00e8me jour.",
         "tokens": [
           {
             "index": 0,
@@ -46852,13 +46029,13 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 10,
-            "rawWord": "était",
-            "conceptId": "g1_était"
+            "rawWord": "\u00e9tait",
+            "conceptId": "g1_\u00e9tait"
           },
           {
             "index": 11,
-            "rawWord": "très",
-            "conceptId": "g1_très"
+            "rawWord": "tr\u00e8s",
+            "conceptId": "g1_tr\u00e8s"
           },
           {
             "index": 12,
@@ -46942,8 +46119,8 @@ export const VERSES: Verse[] = [
           },
           {
             "index": 28,
-            "rawWord": "sixième",
-            "conceptId": "g1_sixième"
+            "rawWord": "sixi\u00e8me",
+            "conceptId": "g1_sixi\u00e8me"
           },
           {
             "index": 29,

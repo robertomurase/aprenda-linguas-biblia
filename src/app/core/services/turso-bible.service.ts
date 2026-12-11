@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, map, forkJoin } from 'rxjs';
-import { Passage, Verse, Concept, WordToken, SupportedLanguage } from '../models/bible.model';
+import { Observable, map, forkJoin, of } from 'rxjs';
+import { Passage, Verse, Concept, WordToken, SupportedLanguage, VerseTranslation } from '../models/bible.model';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
@@ -82,6 +82,7 @@ export class TursoBibleService {
 
   getVersesByPassage(passageId: string): Observable<Verse[]> {
     const sqlVerses = 'SELECT v.id, v.passage_id as passageId, v.chapter, v.verse_number as verseNumber, vt.language, vt.version_name as versionName, vt.full_text as fullText FROM verses v JOIN verse_translations vt ON v.id = vt.verse_id WHERE v.passage_id = ? ORDER BY v.verse_number, vt.language';
+
     const sqlTokens = 'SELECT wt.verse_id as verseId, wt.language, wt.token_index as tokenIndex, wt.raw_word as rawWord, wt.romaji_reading as romajiReading, wt.furigana_reading as furiganaReading, wt.concept_id as conceptId FROM word_tokens wt JOIN verses v ON wt.verse_id = v.id WHERE v.passage_id = ? ORDER BY wt.verse_id, wt.language, wt.token_index';
 
     return forkJoin({

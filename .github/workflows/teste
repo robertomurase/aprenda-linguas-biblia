@@ -1,0 +1,31 @@
+name: Deploy SQL Turso
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy-sql:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Executar SQL no Turso via API REST
+      env:
+        TURSO_URL: ${{ secrets.TURSO_DATABASE_URL }}
+        TURSO_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+      run: |
+        CLEAN_URL=$(echo "$TURSO_URL" | sed 's|libsql://|https://|' | sed 's|/$||')
+        ENDPOINT="${CLEAN_URL}/v2/pipeline"
+
+        for file in $(ls db/*.sql | sort); do
+          echo "🚀 Executando $file..."
+          SQL_CONTENT=$(cat "$file" | jq -s -R .)
+
+          curl -s -X POST "$ENDPOINT" \
+            -H "Authorization: Bearer $TURSO_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"requests\": [{\"type\": \"execute\", \"stmt\": {\"sql\": $SQL_CONTENT}}, {\"type\": \"close\"}]}"
+        done
+
+        echo "✅ Banco atualizado com sucesso!"
