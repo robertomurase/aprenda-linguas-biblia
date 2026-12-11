@@ -1068,14 +1068,35 @@ export const CONCEPTS: Record<string, Concept> = {
     }
   },
   "g1_fez": {
-    id: 'g1_fez',
-    rootNote: "Exegese Bíblica: Análise do termo 'fez' em Gênesis 1:25.",
-    linguisticNote: 'Termo textual de Gênesis 1:25. Equivalências em 4 línguas.',
-    translations: {
-      pt: { word: 'fez', ipa: '', partOfSpeech: 'Verbo (Passado)', meaning: 'Ação criativa divina de moldar e fazer existir as espécies.' },
-      en: { word: 'made', ipa: '', partOfSpeech: 'Verb (Past)', meaning: 'Divine creative action of forming living species.' },
-      ja: { word: '造られた', pronunciation: 'Tsukurareta', ipa: '', partOfSpeech: 'Verbo (Passado)', meaning: 'Ação criativa divina de moldar e fazer existir as espécies.' },
-      fr: { word: 'fit', ipa: '', partOfSpeech: 'Verbe (Passé simple)', meaning: 'Action créatrice divine de former les espèces vivantes.' }
+    "id": "g1_fez",
+    "rootNote": "Exegese Bíblica: Análise do termo 'fez' em gen-1-1-31 (Versículo 25).",
+    "linguisticNote": "Termo no texto de Gênesis 1:25. Equivalências paralelas nas 4 línguas da Bíblia.",
+    "translations": {
+      "pt": {
+        "word": "fez",
+        "ipa": "",
+        "partOfSpeech": "Vocabulário / Gramática",
+        "meaning": "Estudo e sentido de 'fez' no texto de Gênesis 1:25."
+      },
+      "en": {
+        "word": "made",
+        "ipa": "",
+        "partOfSpeech": "Vocabulary / Grammar",
+        "meaning": "Contextual meaning of 'made' in Genesis 1:25."
+      },
+      "ja": {
+        "word": "神は",
+        "pronunciation": "神は",
+        "ipa": "",
+        "partOfSpeech": "Substantivo / Vocabulário",
+        "meaning": "'神は' no contexto bíblico de Gênesis 1:25."
+      },
+      "fr": {
+        "word": "Dieu",
+        "ipa": "",
+        "partOfSpeech": "Vocabulaire / Grammaire",
+        "meaning": "Sens biblique et grammatical de 'Dieu' dans Genèse 1:25."
+      }
     }
   },
   "g1_separação": {
@@ -19870,3 +19891,795 @@ export const VERSES: Verse[] = [
     }
   }
 ];
+
+
+export const DICTIONARY_PT: Record<string, any> = {
+  "princípio": {
+    "word": "princípio",
+    "pos": "Substantivo Masculino",
+    "meaning": "Origem primordial, começo de um processo ou tempo.",
+    "ipa": "/pɾĩ.ˈsi.pju/"
+  },
+  "deus": {
+    "word": "Deus",
+    "pos": "Substantivo Próprio",
+    "meaning": "O Ser Supremo, Criador e Sustentador do universo.",
+    "ipa": "/ˈdewʃ/"
+  },
+  "céu": {
+    "word": "céu",
+    "pos": "Substantivo Masculino",
+    "meaning": "Firmamento, morada celeste, expansão cósmica.",
+    "ipa": "/ˈsɛw/"
+  },
+  "céus": {
+    "word": "céus",
+    "pos": "Substantivo Plural",
+    "meaning": "As regiões celestes e o espaço sideral.",
+    "ipa": "/ˈsɛwʃ/"
+  },
+  "terra": {
+    "word": "terra",
+    "pos": "Substantivo Feminino",
+    "meaning": "Planeta terrestre, solo, mundo habitável.",
+    "ipa": "/ˈtɛ.ʁɐ/"
+  },
+  "luz": {
+    "word": "luz",
+    "pos": "Substantivo Feminino",
+    "meaning": "Radiação eletromagnética visível, iluminação, clareza.",
+    "ipa": "/ˈluʃ/"
+  },
+  "trevas": {
+    "word": "trevas",
+    "pos": "Substantivo Plural",
+    "meaning": "Escuridão profunda, ausência total de luz.",
+    "ipa": "/ˈtɾɛ.vɐʃ/"
+  },
+  "dia": {
+    "word": "dia",
+    "pos": "Substantivo Masculino",
+    "meaning": "Período claro de 24 horas ou período de iluminação solar.",
+    "ipa": "/ˈdʒi.ɐ/"
+  },
+  "noite": {
+    "word": "noite",
+    "pos": "Substantivo Feminino",
+    "meaning": "Período de escuridão entre o pôr e o nascer do sol.",
+    "ipa": "/ˈnoj.tʃi/"
+  },
+  "tarde": {
+    "word": "tarde",
+    "pos": "Substantivo Feminino",
+    "meaning": "Período do dia entre o meio-dia e o anoitecer.",
+    "ipa": "/ˈtaʁ.dʒi/"
+  },
+  "manhã": {
+    "word": "manhã",
+    "pos": "Substantivo Feminino",
+    "meaning": "Período do dia entre a alvorada e o meio-dia.",
+    "ipa": "/mɐ.ˈɲɐ̃/"
+  },
+  "águas": {
+    "word": "águas",
+    "pos": "Substantivo Plural",
+    "meaning": "Massa fluida de H2O, oceanos, rios e mares.",
+    "ipa": "/ˈa.ɡwɐʃ/"
+  },
+  "abismo": {
+    "word": "abismo",
+    "pos": "Substantivo Masculino",
+    "meaning": "Profundeza insondável, oceano primordial vasto.",
+    "ipa": "/a.ˈbiz.mu/"
+  },
+  "espírito": {
+    "word": "Espírito",
+    "pos": "Substantivo Próprio",
+    "meaning": "Sopro divino, presença incorpórea e vivificadora de Deus.",
+    "ipa": "/is.ˈpi.ɾi.tu/"
+  },
+  "expansão": {
+    "word": "expansão",
+    "pos": "Substantivo Feminino",
+    "meaning": "Firmamento, abóbada atmosférica ou espacial.",
+    "ipa": "/is.pɐ̃.ˈsɐ̃w/"
+  },
+  "mar": {
+    "word": "mar",
+    "pos": "Substantivo Masculino",
+    "meaning": "Grande extensão de água salgada.",
+    "ipa": "/ˈmaʁ/"
+  },
+  "mares": {
+    "word": "mares",
+    "pos": "Substantivo Plural",
+    "meaning": "Coleção dos oceanos e corpos aquáticos.",
+    "ipa": "/ˈma.ɾis/"
+  },
+  "homem": {
+    "word": "homem",
+    "pos": "Substantivo Masculino",
+    "meaning": "Ser humano, humanidade, indivíduo da espécie humana.",
+    "ipa": "/ˈɔ.mẽj/"
+  },
+  "mulher": {
+    "word": "mulher",
+    "pos": "Substantivo Feminino",
+    "meaning": "Pessoa do sexo feminino, ser humano feminino.",
+    "ipa": "/mu.ˈʎɛʁ/"
+  },
+  "imagem": {
+    "word": "imagem",
+    "pos": "Substantivo Feminino",
+    "meaning": "Representação, semelhança, reflexo de atributos.",
+    "ipa": "/i.ˈma.ʒẽj/"
+  },
+  "semelhança": {
+    "word": "semelhança",
+    "pos": "Substantivo Feminino",
+    "meaning": "Qualidade do que é semelhante, conformidade visual ou moral.",
+    "ipa": "/se.me.ˈʎɐ̃.sɐ/"
+  },
+  "peixe": {
+    "word": "peixe",
+    "pos": "Substantivo Masculino",
+    "meaning": "Vertebrado aquático dotado de guelras e nadadeiras.",
+    "ipa": "/ˈpej.ʃi/"
+  },
+  "peixes": {
+    "word": "peixes",
+    "pos": "Substantivo Plural",
+    "meaning": "Animais aquáticos da fauna marinha e fluvial.",
+    "ipa": "/ˈpej.ʃis/"
+  },
+  "ave": {
+    "word": "ave",
+    "pos": "Substantivo Feminino",
+    "meaning": "Vertebrado bípede, ovíparo, coberto de penas e dotado de asas.",
+    "ipa": "/ˈa.vi/"
+  },
+  "aves": {
+    "word": "aves",
+    "pos": "Substantivo Plural",
+    "meaning": "Fauna alada dos céus.",
+    "ipa": "/ˈa.vis/"
+  },
+  "animal": {
+    "word": "animal",
+    "pos": "Substantivo Masculino",
+    "meaning": "Ser vivo dotado de sensibilidade e movimento próprio.",
+    "ipa": "/a.ni.ˈmaw/"
+  },
+  "animais": {
+    "word": "animais",
+    "pos": "Substantivo Plural",
+    "meaning": "Conjunto dos seres vivos da fauna terrestre.",
+    "ipa": "/a.ni.ˈmajʃ/"
+  },
+  "erva": {
+    "word": "erva",
+    "pos": "Substantivo Feminino",
+    "meaning": "Planta de caule não lenhoso, vegetação rasteira.",
+    "ipa": "/ˈɛʁ.vɐ/"
+  },
+  "árvore": {
+    "word": "árvore",
+    "pos": "Substantivo Feminino",
+    "meaning": "Planta lenhosa de grande porte com tronco e ramificações.",
+    "ipa": "/ˈaʁ.vo.ɾi/"
+  },
+  "fruto": {
+    "word": "fruto",
+    "pos": "Substantivo Masculino",
+    "meaning": "Produto comestível das plantas e árvores contendo sementes.",
+    "ipa": "/ˈfɾu.tu/"
+  },
+  "semente": {
+    "word": "semente",
+    "pos": "Substantivo Feminino",
+    "meaning": "Órgão de reprodução das plantas espermatófitas.",
+    "ipa": "/se.ˈmẽ.tʃi/"
+  },
+  "criar": {
+    "word": "criar",
+    "pos": "Verbo",
+    "meaning": "Fazer existir do nada, produzir, conceber.",
+    "ipa": "/kɾi.ˈaʁ/"
+  },
+  "criou": {
+    "word": "criou",
+    "pos": "Verbo (Passado)",
+    "meaning": "Fez existir ex nihilo por poder divino.",
+    "ipa": "/kɾi.ˈow/"
+  },
+  "dizer": {
+    "word": "dizer",
+    "pos": "Verbo",
+    "meaning": "Expressar por palavras, decretar, declarar.",
+    "ipa": "/dʒi.ˈzeʁ/"
+  },
+  "disse": {
+    "word": "disse",
+    "pos": "Verbo (Passado)",
+    "meaning": "Declarou, ordenou soberanamente por palavra verbal.",
+    "ipa": "/ˈdʒi.si/"
+  },
+  "ver": {
+    "word": "ver",
+    "pos": "Verbo",
+    "meaning": "Perceber com os olhos, examinar, constatar.",
+    "ipa": "/ˈveʁ/"
+  },
+  "viu": {
+    "word": "viu",
+    "pos": "Verbo (Passado)",
+    "meaning": "Contemplou, examinou e aprovou o resultado da criação.",
+    "ipa": "/ˈvi.w/"
+  },
+  "fazer": {
+    "word": "fazer",
+    "pos": "Verbo",
+    "meaning": "Realizar, construir, moldar, produzir.",
+    "ipa": "/fa.ˈzeʁ/"
+  },
+  "fez": {
+    "word": "fez",
+    "pos": "Verbo (Passado)",
+    "meaning": "Construiu, moldou e deu forma à matéria criada.",
+    "ipa": "/ˈfeʃ/"
+  },
+  "chamar": {
+    "word": "chamar",
+    "pos": "Verbo",
+    "meaning": "Dar nome a, convocar, denominar.",
+    "ipa": "/ʃa.ˈmaʁ/"
+  },
+  "chamou": {
+    "word": "chamou",
+    "pos": "Verbo (Passado)",
+    "meaning": "Atribuiu nome, identidade e propósito a uma entidade.",
+    "ipa": "/ʃa.ˈmow/"
+  },
+  "haver": {
+    "word": "haver",
+    "pos": "Verbo",
+    "meaning": "Existir, ocorrer, estar presente.",
+    "ipa": "/a.ˈveʁ/"
+  },
+  "haja": {
+    "word": "haja",
+    "pos": "Verbo (Imperativo/Subjuntivo)",
+    "meaning": "Passe a existir! Que se faça presente!",
+    "ipa": "/ˈa.ʒɐ/"
+  },
+  "houve": {
+    "word": "houve",
+    "pos": "Verbo (Passado)",
+    "meaning": "Passou a existir, concretizou-se.",
+    "ipa": "/ˈow.vi/"
+  },
+  "mover": {
+    "word": "mover",
+    "pos": "Verbo",
+    "meaning": "Deslocar-se, pairar, agitar-se suavemente.",
+    "ipa": "/mo.ˈveʁ/"
+  },
+  "movia": {
+    "word": "movia",
+    "pos": "Verbo (Imperfeito)",
+    "meaning": "Pairava com cuidado vigilante sobre as águas.",
+    "ipa": "/mo.ˈvi.ɐ/"
+  },
+  "separar": {
+    "word": "separar",
+    "pos": "Verbo",
+    "meaning": "Dividir, estabelecer distinção ou limite entre elementos.",
+    "ipa": "/se.pa.ˈɾaʁ/"
+  },
+  "separação": {
+    "word": "separação",
+    "pos": "Substantivo Feminino",
+    "meaning": "Divisão clara, distinção entre duas realidades distintas.",
+    "ipa": "/se.pa.ɾa.ˈsɐ̃w/"
+  },
+  "abençoar": {
+    "word": "abençoar",
+    "pos": "Verbo",
+    "meaning": "Invocação de favor divino, consagrar, prosperar.",
+    "ipa": "/a.bẽ.so.ˈaʁ/"
+  },
+  "abençoou": {
+    "word": "abençoou",
+    "pos": "Verbo (Passado)",
+    "meaning": "Concedeu graça, vitalidade e fecundidade divina.",
+    "ipa": "/a.bẽ.so.ˈow/"
+  },
+  "bom": {
+    "word": "bom",
+    "pos": "Adjetivo Masculino",
+    "meaning": "De alta qualidade, perfeito, em plena harmonia com a vontade divina.",
+    "ipa": "/ˈbõ/"
+  },
+  "boa": {
+    "word": "boa",
+    "pos": "Adjetivo Feminino",
+    "meaning": "Perfeita, harmoniosa, boa sob a avaliação divina.",
+    "ipa": "/ˈbo.ɐ/"
+  },
+  "vazia": {
+    "word": "vazia",
+    "pos": "Adjetivo Feminino",
+    "meaning": "Desprovida de habitantes ou estrutura, despovoada.",
+    "ipa": "/va.ˈzi.ɐ/"
+  },
+  "sem forma": {
+    "word": "sem forma",
+    "pos": "Expressão Adjetiva",
+    "meaning": "Amorfa, caótica, matéria não estruturada inicial.",
+    "ipa": "/sẽ ˈfɔʁ.mɐ/"
+  }
+};
+export const DICTIONARY_EN: Record<string, any> = {
+  "beginning": {
+    "word": "beginning",
+    "pos": "Noun",
+    "meaning": "The initial origin, start of time and creation.",
+    "ipa": "/bɪˈɡɪn.ɪŋ/"
+  },
+  "god": {
+    "word": "God",
+    "pos": "Proper Noun",
+    "meaning": "The Supreme Being, Creator, and Sovereign of the universe.",
+    "ipa": "/ɡɒd/"
+  },
+  "heaven": {
+    "word": "heaven",
+    "pos": "Noun",
+    "meaning": "The sky, celestial expanse, or realm of God.",
+    "ipa": "/ˈhɛv.ən/"
+  },
+  "heavens": {
+    "word": "heavens",
+    "pos": "Plural Noun",
+    "meaning": "The vast celestial spaces and outer expanse.",
+    "ipa": "/ˈhɛv.ənz/"
+  },
+  "earth": {
+    "word": "earth",
+    "pos": "Noun",
+    "meaning": "The physical planet, land, and terrestrial realm.",
+    "ipa": "/ɜːθ/"
+  },
+  "light": {
+    "word": "light",
+    "pos": "Noun",
+    "meaning": "Electromagnetic radiation enabling sight, illumination.",
+    "ipa": "/laɪt/"
+  },
+  "darkness": {
+    "word": "darkness",
+    "pos": "Noun",
+    "meaning": "The total absence of light, deep obscurity.",
+    "ipa": "/ˈdɑːk.nɪs/"
+  },
+  "day": {
+    "word": "day",
+    "pos": "Noun",
+    "meaning": "The period of light between sunrise and sunset.",
+    "ipa": "/deɪ/"
+  },
+  "night": {
+    "word": "night",
+    "pos": "Noun",
+    "meaning": "The period of darkness between sunset and sunrise.",
+    "ipa": "/naɪt/"
+  },
+  "evening": {
+    "word": "evening",
+    "pos": "Noun",
+    "meaning": "The close of the day and beginning of night.",
+    "ipa": "/ˈiːv.nɪŋ/"
+  },
+  "morning": {
+    "word": "morning",
+    "pos": "Noun",
+    "meaning": "The early part of the day from dawn to noon.",
+    "ipa": "/ˈmɔː.nɪŋ/"
+  },
+  "waters": {
+    "word": "waters",
+    "pos": "Plural Noun",
+    "meaning": "The fluid primordial sea and water bodies.",
+    "ipa": "/ˈwɔː.təz/"
+  },
+  "deep": {
+    "word": "deep",
+    "pos": "Noun",
+    "meaning": "The vast ocean abyss or subterranean waters.",
+    "ipa": "/diːp/"
+  },
+  "spirit": {
+    "word": "Spirit",
+    "pos": "Proper Noun",
+    "meaning": "The Holy Spirit of God hovering over creation.",
+    "ipa": "/ˈspɪr.ɪt/"
+  },
+  "vault": {
+    "word": "vault",
+    "pos": "Noun",
+    "meaning": "The expanse or firmament separating the waters.",
+    "ipa": "/vɔːlt/"
+  },
+  "sky": {
+    "word": "sky",
+    "pos": "Noun",
+    "meaning": "The atmosphere and visible upper expanse.",
+    "ipa": "/skaɪ/"
+  },
+  "sea": {
+    "word": "sea",
+    "pos": "Noun",
+    "meaning": "Large body of salt water.",
+    "ipa": "/siː/"
+  },
+  "seas": {
+    "word": "seas",
+    "pos": "Plural Noun",
+    "meaning": "The gathered bodies of salt water.",
+    "ipa": "/siːz/"
+  },
+  "land": {
+    "word": "land",
+    "pos": "Noun",
+    "meaning": "The dry ground or terrestrial surface.",
+    "ipa": "/lænd/"
+  },
+  "mankind": {
+    "word": "mankind",
+    "pos": "Noun",
+    "meaning": "Humanity, human beings created in God's image.",
+    "ipa": "/mænˈkaɪnd/"
+  },
+  "create": {
+    "word": "create",
+    "pos": "Verb",
+    "meaning": "To bring into existence out of nothing.",
+    "ipa": "/kriːˈeɪt/"
+  },
+  "created": {
+    "word": "created",
+    "pos": "Verb (Past)",
+    "meaning": "Brought into existence out of nothing by divine command.",
+    "ipa": "/kriːˈeɪ.tɪd/"
+  },
+  "say": {
+    "word": "say",
+    "pos": "Verb",
+    "meaning": "To utter words, declare, command.",
+    "ipa": "/seɪ/"
+  },
+  "said": {
+    "word": "said",
+    "pos": "Verb (Past)",
+    "meaning": "Spoke, decreed authoritatively by divine word.",
+    "ipa": "/sɛd/"
+  },
+  "see": {
+    "word": "see",
+    "pos": "Verb",
+    "meaning": "To perceive with eyes, inspect, observe.",
+    "ipa": "/siː/"
+  },
+  "saw": {
+    "word": "saw",
+    "pos": "Verb (Past)",
+    "meaning": "Observed, inspected and approved as good.",
+    "ipa": "/sɔː/"
+  },
+  "make": {
+    "word": "make",
+    "pos": "Verb",
+    "meaning": "To form, construct, fashion.",
+    "ipa": "/meɪk/"
+  },
+  "made": {
+    "word": "made",
+    "pos": "Verb (Past)",
+    "meaning": "Formed, constructed and fashioned into structure.",
+    "ipa": "/meɪd/"
+  },
+  "call": {
+    "word": "call",
+    "pos": "Verb",
+    "meaning": "To give a name to, designate.",
+    "ipa": "/kɔːl/"
+  },
+  "called": {
+    "word": "called",
+    "pos": "Verb (Past)",
+    "meaning": "Named, designated with identity and function.",
+    "ipa": "/kɔːld/"
+  },
+  "good": {
+    "word": "good",
+    "pos": "Adjective",
+    "meaning": "Perfect, harmonious, fulfilling divine intention.",
+    "ipa": "/ɡʊd/"
+  },
+  "formless": {
+    "word": "formless",
+    "pos": "Adjective",
+    "meaning": "Unformed, chaotic, lacking defined shape.",
+    "ipa": "/ˈfɔːm.lɪs/"
+  },
+  "empty": {
+    "word": "empty",
+    "pos": "Adjective",
+    "meaning": "Void, uninhabited, unfilled.",
+    "ipa": "/ˈɛmp.ti/"
+  }
+};
+export const DICTIONARY_FR: Record<string, any> = {
+  "commencement": {
+    "word": "commencement",
+    "pos": "Nom masculin",
+    "meaning": "Le début initial, origine du temps et de la création.",
+    "ipa": "/kɔ.mɑ̃s.mɑ̃/"
+  },
+  "dieu": {
+    "word": "Dieu",
+    "pos": "Nom propre",
+    "meaning": "L'Être Suprême, Créateur et Souverain du monde.",
+    "ipa": "/djø/"
+  },
+  "ciel": {
+    "word": "ciel",
+    "pos": "Nom masculin",
+    "meaning": "La voûte céleste, l'atmosphère ou la demeure divine.",
+    "ipa": "/sjɛl/"
+  },
+  "cieux": {
+    "word": "cieux",
+    "pos": "Nom masculin pluriel",
+    "meaning": "L'immensité des espaces célestes.",
+    "ipa": "/sjø/"
+  },
+  "terre": {
+    "word": "terre",
+    "pos": "Nom féminin",
+    "meaning": "La planète physique, le sol, le monde créé.",
+    "ipa": "/tɛʁ/"
+  },
+  "lumière": {
+    "word": "lumière",
+    "pos": "Nom féminin",
+    "meaning": "Rayonnement visible, éclairage qui dissipe l'obscurité.",
+    "ipa": "/ly.mjɛʁ/"
+  },
+  "ténèbres": {
+    "word": "ténèbres",
+    "pos": "Nom féminin pluriel",
+    "meaning": "Obscurité profonde et absolue.",
+    "ipa": "/te.nɛbʁ/"
+  },
+  "jour": {
+    "word": "jour",
+    "pos": "Nom masculin",
+    "meaning": "Période de clarté entre le lever et le coucher du soleil.",
+    "ipa": "/ʒuʁ/"
+  },
+  "nuit": {
+    "word": "nuit",
+    "pos": "Nom féminin",
+    "meaning": "Période d'obscurité entre le coucher et le lever du soleil.",
+    "ipa": "/nɥi/"
+  },
+  "soir": {
+    "word": "soir",
+    "pos": "Nom masculin",
+    "meaning": "La fin de la journée et le début de la nuit.",
+    "ipa": "/swaʁ/"
+  },
+  "matin": {
+    "word": "matin",
+    "pos": "Nom masculin",
+    "meaning": "Le début de la journée dès l'aube.",
+    "ipa": "/ma.tɛ̃/"
+  },
+  "eaux": {
+    "word": "eaux",
+    "pos": "Nom féminin pluriel",
+    "meaning": "La masse fluide des mers, océans et rivières.",
+    "ipa": "/o/"
+  },
+  "abîme": {
+    "word": "abîme",
+    "pos": "Nom masculin",
+    "meaning": "Les profondeurs océaniques insondables primordiales.",
+    "ipa": "/a.bim/"
+  },
+  "esprit": {
+    "word": "Esprit",
+    "pos": "Nom propre masculin",
+    "meaning": "Le Souffle divin et Créateur de Dieu.",
+    "ipa": "/ɛs.pʁi/"
+  },
+  "étendue": {
+    "word": "étendue",
+    "pos": "Nom féminin",
+    "meaning": "Le firmament qui sépare les eaux d'en haut et d'en bas.",
+    "ipa": "/e.tɑ̃.dy/"
+  },
+  "créer": {
+    "word": "créer",
+    "pos": "Verbe",
+    "meaning": "Donner l'existence à partir de rien.",
+    "ipa": "/kʁe.e/"
+  },
+  "créa": {
+    "word": "créa",
+    "pos": "Verbe (Passé simple)",
+    "meaning": "A donné l'existence à la matière ex nihilo.",
+    "ipa": "/kʁe.a/"
+  },
+  "dire": {
+    "word": "dire",
+    "pos": "Verbe",
+    "meaning": "Exprimer par la parole, ordonner.",
+    "ipa": "/diʁ/"
+  },
+  "dit": {
+    "word": "dit",
+    "pos": "Verbe (Passé simple/Présent)",
+    "meaning": "A ordonné souverainement par sa parole créatrice.",
+    "ipa": "/di/"
+  },
+  "voir": {
+    "word": "voir",
+    "pos": "Verbe",
+    "meaning": "Percevoir par les yeux, examiner.",
+    "ipa": "/vwaʁ/"
+  },
+  "vit": {
+    "word": "vit",
+    "pos": "Verbe (Passé simple)",
+    "meaning": "A observé et approuvé le résultat parfait de l'œuvre.",
+    "ipa": "/vi/"
+  },
+  "faire": {
+    "word": "faire",
+    "pos": "Verbe",
+    "meaning": "Réaliser, fabriquer, façonner.",
+    "ipa": "/fɛʁ/"
+  },
+  "fit": {
+    "word": "fit",
+    "pos": "Verbe (Passé simple)",
+    "meaning": "A façonné et structuré la matière créée.",
+    "ipa": "/fi/"
+  },
+  "bon": {
+    "word": "bon",
+    "pos": "Adjectif masculin",
+    "meaning": "Parfait, harmonieux, conforme à la volonté divine.",
+    "ipa": "/bɔ̃/"
+  },
+  "bonne": {
+    "word": "bonne",
+    "pos": "Adjectif féminin",
+    "meaning": "Parfaite, harmonieuse, approuvée par Dieu.",
+    "ipa": "/bɔn/"
+  },
+  "informe": {
+    "word": "informe",
+    "pos": "Adjectif",
+    "meaning": "Sans forme définie, état matière chaotique initial.",
+    "ipa": "/ɛ̃.fɔʁm/"
+  },
+  "vide": {
+    "word": "vide",
+    "pos": "Adjectif",
+    "meaning": "Dénué d'habitants et de vie, non rempli.",
+    "ipa": "/vid/"
+  }
+};
+export const DICTIONARY_JA: Record<string, any> = {
+  "初めに": {
+    "word": "初めに",
+    "reading_kana": "はじめに",
+    "romaji": "Hajime ni",
+    "pos": "Substantivo + Partícula",
+    "meaning": "No começo absoluto antes de todo tempo e criação."
+  },
+  "神": {
+    "word": "神",
+    "reading_kana": "かみ",
+    "romaji": "Kami",
+    "pos": "Substantivo Próprio",
+    "meaning": "O Ser Supremo, Criador Divino e Soberano."
+  },
+  "神は": {
+    "word": "神は",
+    "reading_kana": "かみは",
+    "romaji": "Kami wa",
+    "pos": "Substantivo + Partícula (は)",
+    "meaning": "Deus (como sujeito soberano da ação na frase)."
+  },
+  "天": {
+    "word": "天",
+    "reading_kana": "てん",
+    "romaji": "Ten",
+    "pos": "Substantivo",
+    "meaning": "Os céus, a abóbada celeste e a morada divina."
+  },
+  "地": {
+    "word": "地",
+    "reading_kana": "ち",
+    "romaji": "Chi",
+    "pos": "Substantivo",
+    "meaning": "A terra física, o solo e o planeta habitável."
+  },
+  "光": {
+    "word": "光",
+    "reading_kana": "ひかり",
+    "romaji": "Hikari",
+    "pos": "Substantivo",
+    "meaning": "A luz física visível que ilumina e expulsa a escuridão."
+  },
+  "やみ": {
+    "word": "やみ",
+    "reading_kana": "やみ",
+    "romaji": "Yami",
+    "pos": "Substantivo",
+    "meaning": "A escuridão profunda primordial, ausência de luz."
+  },
+  "昼": {
+    "word": "昼",
+    "reading_kana": "ひる",
+    "romaji": "Hiru",
+    "pos": "Substantivo",
+    "meaning": "O período diurno de luz solar."
+  },
+  "夜": {
+    "word": "夜",
+    "reading_kana": "よる",
+    "romaji": "Yoru",
+    "pos": "Substantivo",
+    "meaning": "O período noturno de escuridão."
+  },
+  "水": {
+    "word": "水",
+    "reading_kana": "みず",
+    "romaji": "Mizu",
+    "pos": "Substantivo",
+    "meaning": "A água fluida e vital."
+  },
+  "創造した": {
+    "word": "創造した",
+    "reading_kana": "そうぞうした",
+    "romaji": "Sōzō shita",
+    "pos": "Verbo (Passado)",
+    "meaning": "Criou ex nihilo por ato de poder supremo."
+  },
+  "仰せられた": {
+    "word": "仰せられた",
+    "reading_kana": "おおせられた",
+    "romaji": "Ōserareta",
+    "pos": "Verbo Reverencial (Passado)",
+    "meaning": "Declarou, ordenou soberanamente por sua palavra."
+  },
+  "見られた": {
+    "word": "見られた",
+    "reading_kana": "みられた",
+    "romaji": "Mirareta",
+    "pos": "Verbo (Passado)",
+    "meaning": "Contemplou, examinou e aprovou o resultado."
+  },
+  "造られた": {
+    "word": "造られた",
+    "reading_kana": "つくられた",
+    "romaji": "Tsukurareta",
+    "pos": "Verbo (Passado)",
+    "meaning": "Moldou, fez e construiu a criação."
+  }
+};

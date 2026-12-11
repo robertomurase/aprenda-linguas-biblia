@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AppStateService } from '../../../core/services/app-state.service';
 import { SpeechService } from '../../../core/services/speech.service';
-import { CONCEPTS } from '../../../core/data/bible-data';
+import { CONCEPTS, DICTIONARY_PT, DICTIONARY_EN, DICTIONARY_FR, DICTIONARY_JA } from '../../../core/data/bible-data';
 import { Concept, SupportedLanguage, ConceptTranslation, WordToken, Verse } from '../../../core/models/bible.model';
 
 @Component({
