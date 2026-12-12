@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AppStateService } from '../../../core/services/app-state.service';
 import { SpeechService } from '../../../core/services/speech.service';
-import { CONCEPTS, DICTIONARY_PT, DICTIONARY_EN, DICTIONARY_FR, DICTIONARY_JA } from '../../../core/data/bible-data';
-import { Concept, SupportedLanguage, ConceptTranslation, WordToken, Verse } from '../../../core/models/bible.model';
+import { CONCEPTS, DICTIONARY_PT, DICTIONARY_EN, DICTIONARY_FR, DICTIONARY_JA, VERSES } from '../../../core/data/bible-data';
+import { Concept, SupportedLanguage, ConceptTranslation, WordToken } from '../../../core/models/bible.model';
 
 @Component({
   selector: 'app-word-modal',
@@ -27,7 +27,7 @@ import { Concept, SupportedLanguage, ConceptTranslation, WordToken, Verse } from
           
           <div class="analysis-section">
             <div class="section-label">CLASSE GRAMATICAL E MORFOLOGIA</div>
-            <div class="analysis-value">{{ getPtGrammar(c, modal.lang) }}</div>
+            <div class="analysis-value">{{ getPtGrammar(c) }}</div>
           </div>
 
           <div class="analysis-section">
@@ -42,49 +42,48 @@ import { Concept, SupportedLanguage, ConceptTranslation, WordToken, Verse } from
               
               <div class="equiv-card" (click)="selectLanguage('pt')">
                 <span class="badge-lang lang-pt">PT · NVI</span>
-                <div class="equiv-word">{{ getWordForLang(c, 'pt', modal) }}</div>
-                <div class="equiv-ipa">{{ getIpaForLang(c, 'pt') }}</div>
+                <div class="equiv-word">{{ getTranslation(c, 'pt').word || modal.token.rawWord }}</div>
+                <div class="equiv-ipa">{{ getTranslation(c, 'pt').ipa || '' }}</div>
               </div>
 
               <div class="equiv-card" (click)="selectLanguage('en')">
                 <span class="badge-lang lang-en">EN · NIV</span>
-                <div class="equiv-word">{{ getWordForLang(c, 'en', modal) }}</div>
-                <div class="equiv-ipa">{{ getIpaForLang(c, 'en') }}</div>
+                <div class="equiv-word">{{ getTranslation(c, 'en').word || modal.token.rawWord }}</div>
+                <div class="equiv-ipa">{{ getTranslation(c, 'en').ipa || '' }}</div>
               </div>
 
               <div class="equiv-card" (click)="selectLanguage('ja')">
                 <span class="badge-lang lang-ja">JA · 新改訳</span>
-                <div class="equiv-word">{{ getWordForLang(c, 'ja', modal) }}</div>
-                <div class="equiv-ipa">{{ getIpaForLang(c, 'ja') }}</div>
+                <div class="equiv-word">{{ getTranslation(c, 'ja').word || (modal.token.furiganaReading || modal.token.rawWord) }}</div>
+                <div class="equiv-ipa">{{ getTranslation(c, 'ja').pronunciation || getTranslation(c, 'ja').ipa || modal.token.romajiReading || '' }}</div>
               </div>
 
               <div class="equiv-card" (click)="selectLanguage('fr')">
                 <span class="badge-lang lang-fr">FR · LSG</span>
-                <div class="equiv-word">{{ getWordForLang(c, 'fr', modal) }}</div>
-                <div class="equiv-ipa">{{ getIpaForLang(c, 'fr') }}</div>
+                <div class="equiv-word">{{ getTranslation(c, 'fr').word || modal.token.rawWord }}</div>
+                <div class="equiv-ipa">{{ getTranslation(c, 'fr').ipa || '' }}</div>
               </div>
 
             </div>
           </div>
 
-          <!-- Biblical Root Box -->
+          <!-- Root & Linguistic Notes -->
           <div class="root-note-box" *ngIf="c.rootNote">
-            <div class="root-note-title">💡 RAIZ BÍBLICA</div>
+            <div class="root-note-title">RAÍZ BÍBLICA E ETIMOLOGIA</div>
             <div class="root-note-content">{{ c.rootNote }}</div>
           </div>
 
-          <!-- Linguistic Note Box -->
           <div class="ling-note-box" *ngIf="c.linguisticNote">
-            <div class="ling-note-title">📝 NOTA LINGUÍSTICA</div>
+            <div class="ling-note-title">NOTA LINGUÍSTICA E GRAMÁTICA</div>
             <div class="ling-note-content">{{ c.linguisticNote }}</div>
           </div>
 
         </div>
 
-        <!-- Footer Actions -->
-        <div class="modal-footer">
+        <!-- Footer -->
+        <div class="modal-footer" *ngIf="appState.activeWordModal() as modal">
           <button class="btn-action" (click)="saveWord(modal.token, modal.lang)">
-            💾 Salvar no Vocabulário
+            🔖 Salvar no Vocabulário
           </button>
           <button class="btn-action btn-speak" (click)="speak(modal.token.rawWord, modal.lang)">
             🔊 Ouvir Pronúncia
@@ -285,45 +284,135 @@ export class WordModalComponent {
     const modal = this.appState.activeWordModal();
     if (!modal) return this.createDynamicConcept('', 'pt');
     const token = modal.token;
+    const lang = modal.lang;
     
-    // 1. Tentar id direto do token em CONCEPTS
+    // 1. Check conceptId in CONCEPTS
     if (token.conceptId && CONCEPTS[token.conceptId]) {
       return CONCEPTS[token.conceptId];
     }
 
-    // 2. Busca estrita sem pontuações nem prefixos
-    let clean = token.rawWord.replace(/[.,;:!?()"''«»「」『』、。、。]/g, '').trim().toLowerCase();
-    clean = clean.replace(/^(l'|d'|n'|j'|s'|c'|t'|m'|qu'|l’|d’)/i, '').trim();
+    let clean = token.rawWord.replace(/[.,;:!?()"''«»「」『』\u3001\u3002、。]/g, '').trim();
+    let cleanLower = clean.toLowerCase();
+    cleanLower = cleanLower.replace(/^(l'|d'|n'|j'|s'|c'|t'|m'|qu'|l’|d’)/i, '').trim();
 
-    // 3. Busca flexível em CONCEPTS
+    if (!clean) {
+      clean = token.rawWord.trim() || 'Palavra';
+      cleanLower = clean.toLowerCase();
+    }
+
+    // 2. Lookup in DICTIONARY by Language
+    const activeDict = lang === 'ja' ? DICTIONARY_JA : (lang === 'fr' ? DICTIONARY_FR : (lang === 'en' ? DICTIONARY_EN : DICTIONARY_PT));
+    let dictEntry = activeDict[clean] || activeDict[cleanLower] || activeDict[token.rawWord];
+    
+    if (!dictEntry) {
+      for (const d of [DICTIONARY_JA, DICTIONARY_FR, DICTIONARY_EN, DICTIONARY_PT]) {
+        if (d[clean] || d[cleanLower] || d[token.rawWord]) {
+          dictEntry = d[clean] || d[cleanLower] || d[token.rawWord];
+          break;
+        }
+      }
+    }
+
+    if (dictEntry) {
+      const ptMeaning = dictEntry.meaning_pt || dictEntry.meaning || `Estudo e significado de '${clean}' no texto.`;
+      const ptPos = dictEntry.pos_pt || dictEntry.pos || dictEntry.part_of_speech || 'Vocabulário / Gramática';
+      
+      return {
+        id: token.conceptId || cleanLower || 'dict-token',
+        rootNote: dictEntry.rootNote || `Análise léxica do termo '${clean}' no texto bíblico.`,
+        linguisticNote: dictEntry.linguisticNote || (dictEntry.reading_kana ? `${clean} (leitura: ${dictEntry.reading_kana})` : `Forma gramatical no idioma ${lang.toUpperCase()}.`),
+        translations: {
+          pt: {
+            word: dictEntry.word_pt || dictEntry.pt || clean,
+            partOfSpeech: ptPos,
+            meaning: ptMeaning,
+            ipa: dictEntry.ipa_pt || ''
+          },
+          en: {
+            word: dictEntry.word_en || dictEntry.en || clean,
+            partOfSpeech: dictEntry.pos_en || 'Vocabulary / Grammar',
+            meaning: dictEntry.meaning_en || ptMeaning,
+            ipa: dictEntry.ipa_en || ''
+          },
+          ja: {
+            word: dictEntry.word_ja || dictEntry.ja || dictEntry.reading_kana || clean,
+            pronunciation: dictEntry.romaji || dictEntry.reading_kana || '',
+            partOfSpeech: dictEntry.pos_ja || 'Substantivo / Vocabulário',
+            meaning: dictEntry.meaning_ja || ptMeaning,
+            ipa: ''
+          },
+          fr: {
+            word: dictEntry.word_fr || dictEntry.fr || clean,
+            partOfSpeech: dictEntry.pos_fr || 'Vocabulaire / Grammaire',
+            meaning: dictEntry.meaning_fr || ptMeaning,
+            ipa: dictEntry.ipa_fr || ''
+          }
+        }
+      };
+    }
+
+    // 3. Search in CONCEPTS by word matching
     for (const cId in CONCEPTS) {
       const c = CONCEPTS[cId];
-
-      // Busca nas traduções
       if (c.translations) {
         for (const l of ['pt', 'en', 'ja', 'fr'] as SupportedLanguage[]) {
-          let w = (c.translations[l]?.word || '').replace(/[.,;:!?()"''«»「」『』、。、。]/g, '').trim().toLowerCase();
+          let w = (c.translations[l]?.word || '').replace(/[.,;:!?()"''«»「」『』\u3001\u3002、。]/g, '').trim().toLowerCase();
           w = w.replace(/^(l'|d'|n'|j'|s'|c'|t'|m'|qu'|l’|d’)/i, '').trim();
-          if (w && clean === w) {
+          if (w && cleanLower === w) {
             return c;
           }
         }
       }
     }
 
-    return this.createDynamicConcept(token.rawWord, modal.lang, token);
+    // 4. Fallback to Verse Parallel Lookup
+    const verseConcept = this.findParallelInVerse(token, lang, clean);
+    if (verseConcept) {
+      return verseConcept;
+    }
+
+    return this.createDynamicConcept(clean || token.rawWord, lang, token);
+  }
+
+  findParallelInVerse(token: WordToken, lang: SupportedLanguage, cleanWord: string): Concept | null {
+    // Search VERSES for a verse containing token.rawWord
+    for (const verse of VERSES) {
+      const tokensInLang = verse.translations[lang]?.tokens;
+      if (tokensInLang) {
+        const matchingIndex = tokensInLang.findIndex(t => t.rawWord === token.rawWord || t.index === token.index);
+        if (matchingIndex !== -1) {
+          const ptTok = verse.translations['pt']?.tokens?.[matchingIndex] || verse.translations['pt']?.tokens?.[0];
+          const enTok = verse.translations['en']?.tokens?.[matchingIndex] || verse.translations['en']?.tokens?.[0];
+          const jaTok = verse.translations['ja']?.tokens?.[matchingIndex] || verse.translations['ja']?.tokens?.[0];
+          const frTok = verse.translations['fr']?.tokens?.[matchingIndex] || verse.translations['fr']?.tokens?.[0];
+
+          return {
+            id: token.conceptId || cleanWord.toLowerCase() || 'verse-token',
+            rootNote: `Exegese Bíblica: Análise do termo '${cleanWord}' em Gênesis 1:${verse.verseNumber}.`,
+            linguisticNote: `Equivalências diretas extraídas da tradução do versículo Gênesis 1:${verse.verseNumber}.`,
+            translations: {
+              pt: { word: ptTok?.rawWord || cleanWord, partOfSpeech: 'Vocabulário / Gramática', meaning: `Termo '${cleanWord}' no texto de Gênesis 1:${verse.verseNumber}.` },
+              en: { word: enTok?.rawWord || cleanWord, partOfSpeech: 'Vocabulary / Grammar', meaning: `Contextual meaning in Genesis 1:${verse.verseNumber}.` },
+              ja: { word: jaTok?.rawWord || cleanWord, pronunciation: jaTok?.romajiReading || '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${cleanWord}' no texto de Gênesis 1:${verse.verseNumber}.` },
+              fr: { word: frTok?.rawWord || cleanWord, partOfSpeech: 'Vocabulaire / Grammaire', meaning: `Sens biblique dans Genèse 1:${verse.verseNumber}.` }
+            }
+          };
+        }
+      }
+    }
+    return null;
   }
 
   createDynamicConcept(rawWord: string, lang: SupportedLanguage, token?: WordToken): Concept {
-    const wordClean = rawWord.replace(/[.,;:!?()"''«»「」『』、。、。]/g, '').trim();
+    const wordClean = rawWord.replace(/[.,;:!?()"''«»「」『』\u3001\u3002、。]/g, '').trim();
     const displayWord = wordClean || 'Palavra';
 
     return {
       id: token?.conceptId || wordClean.toLowerCase() || 'vocabu-token',
-      rootNote: `Exegese Bíblica: Análise do termo '${displayWord}' na passagem.`,
+      rootNote: `Exegese Bíblica: Análise do termo '${displayWord}' no contexto original da passagem.`,
       linguisticNote: token?.furiganaReading ? `${displayWord} (leitura: ${token.furiganaReading})` : `Estudo gramatical de '${displayWord}'.`,
       translations: {
-        pt: { word: displayWord, ipa: '', partOfSpeech: 'Vocabulário / Gramática', meaning: `Estudo e significado de '${displayWord}' no texto.` },
+        pt: { word: displayWord, ipa: '', partOfSpeech: 'Vocabulário / Gramática', meaning: `Estudo e sentido de '${displayWord}' no texto.` },
         en: { word: displayWord, ipa: '', partOfSpeech: 'Vocabulary / Grammar', meaning: `Contextual meaning of '${displayWord}' in the passage.` },
         ja: { word: token?.furiganaReading || displayWord, pronunciation: token?.romajiReading || '', ipa: '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${displayWord}' no contexto da passagem.` },
         fr: { word: displayWord, ipa: '', partOfSpeech: 'Vocabulaire / Grammaire', meaning: `Sens biblique et grammatical de '${displayWord}'.` }
@@ -331,28 +420,21 @@ export class WordModalComponent {
     };
   }
 
-  getPtGrammar(c: Concept, currentLang: SupportedLanguage): string {
+  getPtGrammar(c: Concept): string {
     if (!c || !c.translations) return 'Vocabulário / Gramática';
-    return c.translations.pt?.partOfSpeech || c.translations[currentLang]?.partOfSpeech || 'Vocabulário / Gramática';
+    return c.translations['pt']?.partOfSpeech || 'Vocabulário / Gramática';
   }
 
   getPtMeaning(c: Concept, currentLang: SupportedLanguage): string {
     if (!c || !c.translations) return 'Vocabulário Bíblico Multilíngue';
-    return c.translations.pt?.meaning || c.translations[currentLang]?.meaning || 'Vocabulário Bíblico Multilíngue';
+    return c.translations['pt']?.meaning || c.translations[currentLang]?.meaning || 'Vocabulário Bíblico Multilíngue';
   }
 
-  getWordForLang(c: Concept, lang: SupportedLanguage, modal: any): string {
-    if (c && c.translations && c.translations[lang] && c.translations[lang].word) {
-      return c.translations[lang].word;
+  getTranslation(concept: Concept, lang: SupportedLanguage): ConceptTranslation {
+    if (!concept || !concept.translations) {
+      return { word: '', partOfSpeech: '', meaning: '' };
     }
-    if (lang === modal.lang) return modal.token.rawWord;
-    if (lang === 'ja' && modal.token.furiganaReading) return modal.token.furiganaReading;
-    return modal.token.rawWord;
-  }
-
-  getIpaForLang(c: Concept, lang: SupportedLanguage): string {
-    if (!c || !c.translations || !c.translations[lang]) return '';
-    return c.translations[lang].pronunciation || c.translations[lang].ipa || '';
+    return concept.translations[lang] || concept.translations['pt'] || { word: '', partOfSpeech: '', meaning: '' };
   }
 
   closeModal(): void {
