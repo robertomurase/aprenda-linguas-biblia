@@ -13,7 +13,7 @@ import { AppStateService } from '../../../core/services/app-state.service';
           <span class="sub-title">Estudo bíblico multilíngue paralelo · PT · EN · JA · FR</span>
           <div class="title-row">
             <h1>Aprenda Línguas com a Bíblia</h1>
-            <span class="version-badge">v60</span><span class="turso-badge" *ngIf="appState.isTursoConnected()">⚡ Turso On</span>
+            <span class="version-badge">v96</span><span class="turso-badge" *ngIf="appState.isTursoConnected()">⚡ Turso On</span>
           </div>
         </div>
         <div class="header-right">
