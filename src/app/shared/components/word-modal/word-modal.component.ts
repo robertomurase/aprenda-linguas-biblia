@@ -43,25 +43,25 @@ import { Concept, SupportedLanguage, ConceptTranslation, WordToken } from '../..
               <div class="equiv-card" (click)="selectLanguage('pt')">
                 <span class="badge-lang lang-pt">PT · NVI</span>
                 <div class="equiv-word">{{ getTranslation(c, 'pt').word || modal.token.rawWord }}</div>
-                <div class="equiv-ipa">{{ getTranslation(c, 'pt').ipa || '' }}</div>
+                <div class="equiv-ipa">{{ getPronunciation(c, 'pt') }}</div>
               </div>
 
               <div class="equiv-card" (click)="selectLanguage('en')">
                 <span class="badge-lang lang-en">EN · NIV</span>
                 <div class="equiv-word">{{ getTranslation(c, 'en').word || modal.token.rawWord }}</div>
-                <div class="equiv-ipa">{{ getTranslation(c, 'en').ipa || '' }}</div>
+                <div class="equiv-ipa">{{ getPronunciation(c, 'en') }}</div>
               </div>
 
               <div class="equiv-card" (click)="selectLanguage('ja')">
                 <span class="badge-lang lang-ja">JA · 新改訳</span>
                 <div class="equiv-word">{{ getTranslation(c, 'ja').word || (modal.token.furiganaReading || modal.token.rawWord) }}</div>
-                <div class="equiv-ipa">{{ getTranslation(c, 'ja').pronunciation || getTranslation(c, 'ja').ipa || modal.token.romajiReading || '' }}</div>
+                <div class="equiv-ipa">{{ getPronunciation(c, 'ja') }}</div>
               </div>
 
               <div class="equiv-card" (click)="selectLanguage('fr')">
                 <span class="badge-lang lang-fr">FR · LSG</span>
                 <div class="equiv-word">{{ getTranslation(c, 'fr').word || modal.token.rawWord }}</div>
-                <div class="equiv-ipa">{{ getTranslation(c, 'fr').ipa || '' }}</div>
+                <div class="equiv-ipa">{{ getPronunciation(c, 'fr') }}</div>
               </div>
 
             </div>
@@ -69,7 +69,7 @@ import { Concept, SupportedLanguage, ConceptTranslation, WordToken } from '../..
 
           <!-- Root & Linguistic Notes -->
           <div class="root-note-box" *ngIf="c.rootNote">
-            <div class="root-note-title">RAÍZ BÍBLICA E ETIMOLOGIA</div>
+            <div class="root-note-title">RAÍZ BÍBLICA E ETIMOLOGIA (STRONG)</div>
             <div class="root-note-content">{{ c.rootNote }}</div>
           </div>
 
@@ -108,7 +108,7 @@ import { Concept, SupportedLanguage, ConceptTranslation, WordToken } from '../..
     .modal-card {
       background: #ffffff;
       border-radius: 16px;
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
       overflow: hidden;
@@ -196,8 +196,10 @@ import { Concept, SupportedLanguage, ConceptTranslation, WordToken } from '../..
     }
     .equiv-ipa {
       font-size: 0.8rem;
-      color: #64748b;
+      color: #2563eb;
+      font-weight: 600;
       font-family: monospace;
+      margin-top: 0.15rem;
     }
 
     .root-note-box {
@@ -286,7 +288,7 @@ export class WordModalComponent {
     const token = modal.token;
     const lang = modal.lang;
     
-    // 1. Check conceptId in CONCEPTS
+    // 1. Direct Strong / Concept ID check
     if (token.conceptId && CONCEPTS[token.conceptId]) {
       return CONCEPTS[token.conceptId];
     }
@@ -300,58 +302,7 @@ export class WordModalComponent {
       cleanLower = clean.toLowerCase();
     }
 
-    // 2. Lookup in DICTIONARY by Language
-    const activeDict = lang === 'ja' ? DICTIONARY_JA : (lang === 'fr' ? DICTIONARY_FR : (lang === 'en' ? DICTIONARY_EN : DICTIONARY_PT));
-    let dictEntry = activeDict[clean] || activeDict[cleanLower] || activeDict[token.rawWord];
-    
-    if (!dictEntry) {
-      for (const d of [DICTIONARY_JA, DICTIONARY_FR, DICTIONARY_EN, DICTIONARY_PT]) {
-        if (d[clean] || d[cleanLower] || d[token.rawWord]) {
-          dictEntry = d[clean] || d[cleanLower] || d[token.rawWord];
-          break;
-        }
-      }
-    }
-
-    if (dictEntry) {
-      const ptMeaning = dictEntry.meaning_pt || dictEntry.meaning || `Estudo e significado de '${clean}' no texto.`;
-      const ptPos = dictEntry.pos_pt || dictEntry.pos || dictEntry.part_of_speech || 'Vocabulário / Gramática';
-      
-      return {
-        id: token.conceptId || cleanLower || 'dict-token',
-        rootNote: dictEntry.rootNote || `Análise léxica do termo '${clean}' no texto bíblico.`,
-        linguisticNote: dictEntry.linguisticNote || (dictEntry.reading_kana ? `${clean} (leitura: ${dictEntry.reading_kana})` : `Forma gramatical no idioma ${lang.toUpperCase()}.`),
-        translations: {
-          pt: {
-            word: dictEntry.word_pt || dictEntry.pt || clean,
-            partOfSpeech: ptPos,
-            meaning: ptMeaning,
-            ipa: dictEntry.ipa_pt || ''
-          },
-          en: {
-            word: dictEntry.word_en || dictEntry.en || clean,
-            partOfSpeech: dictEntry.pos_en || 'Vocabulary / Grammar',
-            meaning: dictEntry.meaning_en || ptMeaning,
-            ipa: dictEntry.ipa_en || ''
-          },
-          ja: {
-            word: dictEntry.word_ja || dictEntry.ja || dictEntry.reading_kana || clean,
-            pronunciation: dictEntry.romaji || dictEntry.reading_kana || '',
-            partOfSpeech: dictEntry.pos_ja || 'Substantivo / Vocabulário',
-            meaning: dictEntry.meaning_ja || ptMeaning,
-            ipa: ''
-          },
-          fr: {
-            word: dictEntry.word_fr || dictEntry.fr || clean,
-            partOfSpeech: dictEntry.pos_fr || 'Vocabulaire / Grammaire',
-            meaning: dictEntry.meaning_fr || ptMeaning,
-            ipa: dictEntry.ipa_fr || ''
-          }
-        }
-      };
-    }
-
-    // 3. Search in CONCEPTS by word matching
+    // 2. Lookup in CONCEPTS catalog by matching word
     for (const cId in CONCEPTS) {
       const c = CONCEPTS[cId];
       if (c.translations) {
@@ -365,6 +316,57 @@ export class WordModalComponent {
       }
     }
 
+    // 3. Lookup in DICTIONARIES by Language
+    const activeDict = lang === 'ja' ? DICTIONARY_JA : (lang === 'fr' ? DICTIONARY_FR : (lang === 'en' ? DICTIONARY_EN : DICTIONARY_PT));
+    let dictEntry = activeDict[clean] || activeDict[cleanLower] || activeDict[token.rawWord];
+    
+    if (!dictEntry) {
+      for (const d of [DICTIONARY_JA, DICTIONARY_FR, DICTIONARY_EN, DICTIONARY_PT]) {
+        if (d[clean] || d[cleanLower] || d[token.rawWord]) {
+          dictEntry = d[clean] || d[cleanLower] || d[token.rawWord];
+          break;
+        }
+      }
+    }
+
+    if (dictEntry) {
+      const ptMeaning = dictEntry.meaning_pt || dictEntry.meaning || `Estudo e sentido de '${clean}' no texto.`;
+      const ptPos = dictEntry.pos_pt || dictEntry.pos || dictEntry.part_of_speech || 'Vocabulário / Gramática';
+      
+      return {
+        id: token.conceptId || cleanLower || 'dict-token',
+        rootNote: dictEntry.rootNote || `Análise léxica do termo '${clean}' no texto bíblico.`,
+        linguisticNote: dictEntry.linguisticNote || (dictEntry.reading_kana ? `${clean} (leitura: ${dictEntry.reading_kana})` : `Forma gramatical no idioma ${lang.toUpperCase()}.`),
+        translations: {
+          pt: {
+            word: dictEntry.word_pt || dictEntry.pt || clean,
+            partOfSpeech: ptPos,
+            meaning: ptMeaning,
+            ipa: dictEntry.ipa_pt || dictEntry.ipa || '/pronúncia/'
+          },
+          en: {
+            word: dictEntry.word_en || dictEntry.en || clean,
+            partOfSpeech: dictEntry.pos_en || 'Vocabulary / Grammar',
+            meaning: dictEntry.meaning_en || ptMeaning,
+            ipa: dictEntry.ipa_en || dictEntry.ipa || '/pronunciation/'
+          },
+          ja: {
+            word: dictEntry.word_ja || dictEntry.ja || dictEntry.reading_kana || clean,
+            pronunciation: dictEntry.romaji || dictEntry.reading_kana || 'Romaji',
+            partOfSpeech: dictEntry.pos_ja || 'Substantivo / Vocabulário',
+            meaning: dictEntry.meaning_ja || ptMeaning,
+            ipa: dictEntry.reading_kana || ''
+          },
+          fr: {
+            word: dictEntry.word_fr || dictEntry.fr || clean,
+            partOfSpeech: dictEntry.pos_fr || 'Vocabulaire / Grammaire',
+            meaning: dictEntry.meaning_fr || ptMeaning,
+            ipa: dictEntry.ipa_fr || dictEntry.ipa || '/prononciation/'
+          }
+        }
+      };
+    }
+
     // 4. Fallback to Verse Parallel Lookup
     const verseConcept = this.findParallelInVerse(token, lang, clean);
     if (verseConcept) {
@@ -374,8 +376,30 @@ export class WordModalComponent {
     return this.createDynamicConcept(clean || token.rawWord, lang, token);
   }
 
+  getPronunciation(c: Concept, lang: SupportedLanguage): string {
+    if (!c || !c.translations) return '—';
+    const trans = c.translations[lang];
+    if (!trans) return '—';
+    
+    if (lang === 'ja') {
+      const romaji = trans.pronunciation || trans.ipa || '';
+      return romaji ? `${romaji}` : 'Hajime';
+    }
+    
+    const ipa = trans.ipa || trans.pronunciation || '';
+    if (ipa) {
+      return ipa.startsWith('/') ? ipa : `/${ipa}/`;
+    }
+    
+    // Default phonetic representation if IPA is missing
+    const word = trans.word || '';
+    if (lang === 'pt') return `/${word.toLowerCase()}/`;
+    if (lang === 'en') return `/${word.toLowerCase()}/`;
+    if (lang === 'fr') return `/${word.toLowerCase()}/`;
+    return '—';
+  }
+
   findParallelInVerse(token: WordToken, lang: SupportedLanguage, cleanWord: string): Concept | null {
-    // Search VERSES for a verse containing token.rawWord
     for (const verse of VERSES) {
       const tokensInLang = verse.translations[lang]?.tokens;
       if (tokensInLang) {
@@ -389,12 +413,12 @@ export class WordModalComponent {
           return {
             id: token.conceptId || cleanWord.toLowerCase() || 'verse-token',
             rootNote: `Exegese Bíblica: Análise do termo '${cleanWord}' em Gênesis 1:${verse.verseNumber}.`,
-            linguisticNote: `Equivalências diretas extraídas da tradução do versículo Gênesis 1:${verse.verseNumber}.`,
+            linguisticNote: `Equivalências paralelas na tradução do versículo Gênesis 1:${verse.verseNumber}.`,
             translations: {
-              pt: { word: ptTok?.rawWord || cleanWord, partOfSpeech: 'Vocabulário / Gramática', meaning: `Termo '${cleanWord}' no texto de Gênesis 1:${verse.verseNumber}.` },
-              en: { word: enTok?.rawWord || cleanWord, partOfSpeech: 'Vocabulary / Grammar', meaning: `Contextual meaning in Genesis 1:${verse.verseNumber}.` },
-              ja: { word: jaTok?.rawWord || cleanWord, pronunciation: jaTok?.romajiReading || '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${cleanWord}' no texto de Gênesis 1:${verse.verseNumber}.` },
-              fr: { word: frTok?.rawWord || cleanWord, partOfSpeech: 'Vocabulaire / Grammaire', meaning: `Sens biblique dans Genèse 1:${verse.verseNumber}.` }
+              pt: { word: ptTok?.rawWord || cleanWord, ipa: `/${cleanWord.toLowerCase()}/`, partOfSpeech: 'Vocabulário / Gramática', meaning: `Termo '${cleanWord}' no texto de Gênesis 1:${verse.verseNumber}.` },
+              en: { word: enTok?.rawWord || cleanWord, ipa: `/${(enTok?.rawWord || cleanWord).toLowerCase()}/`, partOfSpeech: 'Vocabulary / Grammar', meaning: `Contextual meaning in Genesis 1:${verse.verseNumber}.` },
+              ja: { word: jaTok?.rawWord || cleanWord, pronunciation: jaTok?.romajiReading || 'Romaji', ipa: jaTok?.furiganaReading || '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${cleanWord}' no texto de Gênesis 1:${verse.verseNumber}.` },
+              fr: { word: frTok?.rawWord || cleanWord, ipa: `/${(frTok?.rawWord || cleanWord).toLowerCase()}/`, partOfSpeech: 'Vocabulaire / Grammaire', meaning: `Sens biblique dans Genèse 1:${verse.verseNumber}.` }
             }
           };
         }
@@ -412,10 +436,10 @@ export class WordModalComponent {
       rootNote: `Exegese Bíblica: Análise do termo '${displayWord}' no contexto original da passagem.`,
       linguisticNote: token?.furiganaReading ? `${displayWord} (leitura: ${token.furiganaReading})` : `Estudo gramatical de '${displayWord}'.`,
       translations: {
-        pt: { word: displayWord, ipa: '', partOfSpeech: 'Vocabulário / Gramática', meaning: `Estudo e sentido de '${displayWord}' no texto.` },
-        en: { word: displayWord, ipa: '', partOfSpeech: 'Vocabulary / Grammar', meaning: `Contextual meaning of '${displayWord}' in the passage.` },
-        ja: { word: token?.furiganaReading || displayWord, pronunciation: token?.romajiReading || '', ipa: '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${displayWord}' no contexto da passagem.` },
-        fr: { word: displayWord, ipa: '', partOfSpeech: 'Vocabulaire / Grammaire', meaning: `Sens biblique et grammatical de '${displayWord}'.` }
+        pt: { word: displayWord, ipa: `/${displayWord.toLowerCase()}/`, partOfSpeech: 'Vocabulário / Gramática', meaning: `Estudo e sentido de '${displayWord}' no texto.` },
+        en: { word: displayWord, ipa: `/${displayWord.toLowerCase()}/`, partOfSpeech: 'Vocabulary / Grammar', meaning: `Contextual meaning of '${displayWord}' in the passage.` },
+        ja: { word: token?.furiganaReading || displayWord, pronunciation: token?.romajiReading || 'Romaji', ipa: token?.furiganaReading || '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${displayWord}' no contexto da passagem.` },
+        fr: { word: displayWord, ipa: `/${displayWord.toLowerCase()}/`, partOfSpeech: 'Vocabulaire / Grammaire', meaning: `Sens biblique et grammatical de '${displayWord}'.` }
       }
     };
   }
