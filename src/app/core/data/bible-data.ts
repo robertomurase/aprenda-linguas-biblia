@@ -7979,6 +7979,50 @@ export const DICTIONARY_JA: Record<string, any> = {
 };
 
 export const CONCEPTS: Record<string, Concept> = {
+  "g1_16_luminares": {
+    "id": "g1_16_luminares",
+    "rootNote": "Heb: מְאֹרֹת (Me'orot) - Strong H3974: corpos luminosos, astros ou luminaires.",
+    "linguisticNote": "Substantivo plural para designar o Sol e a Lua como corpos celestes luminosos.",
+    "translations": {
+      "pt": { "word": "luminares", "ipa": "/lu.mi.ˈna.ɾis/", "partOfSpeech": "Substantivo Plural", "meaning": "Corpos celestes que emitem ou refletem luz (Sol e Lua)." },
+      "en": { "word": "lights", "ipa": "/laɪts/", "partOfSpeech": "Noun Plural", "meaning": "Luminous celestial bodies created to govern day and night." },
+      "ja": { "word": "物には", "pronunciation": "Mono ni wa", "ipa": "ものには", "partOfSpeech": "Substantivo + Partícula", "meaning": "Luminares / astros luminosos no contexto de Gênesis 1:16." },
+      "fr": { "word": "luminaires", "ipa": "/ly.mi.nɛʁ/", "partOfSpeech": "Nom masculin pluriel", "meaning": "Corps célestes lumineux (le Soleil et la Lune)." }
+    }
+  },
+  "g1_16_maior": {
+    "id": "g1_16_maior",
+    "rootNote": "Heb: הַגָּדֹל (Hagadol) - Strong H1419: grande, principal, maior.",
+    "linguisticNote": "Adjetivo qualificativo designando o astro principal (o Sol).",
+    "translations": {
+      "pt": { "word": "maior", "ipa": "/ma.ˈjɔʁ/", "partOfSpeech": "Adjetivo", "meaning": "O luminar principal (o Sol) para presidir o dia." },
+      "en": { "word": "greater", "ipa": "/ˈɡɹeɪ.tə/", "partOfSpeech": "Adjective", "meaning": "The primary light (the Sun) to rule the day." },
+      "ja": { "word": "大きいほうの", "pronunciation": "Ōkii hō no", "ipa": "おおきいほうの", "partOfSpeech": "Expressão Adjetiva", "meaning": "O luminar maior (Sol)." },
+      "fr": { "word": "grand", "ipa": "/ɡʁɑ̃/", "partOfSpeech": "Adjectif", "meaning": "Le grand luminaire (le Soleil) pour régir le jour." }
+    }
+  },
+  "g1_16_menor": {
+    "id": "g1_16_menor",
+    "rootNote": "Heb: הַקָּטָן (Haqatan) - Strong H6996: menor, secundário.",
+    "linguisticNote": "Adjetivo qualificativo designando o astro secundário (a Lua).",
+    "translations": {
+      "pt": { "word": "menor", "ipa": "/me.ˈnɔʁ/", "partOfSpeech": "Adjetivo", "meaning": "O luminar secundário (a Lua) para presidir a noite." },
+      "en": { "word": "lesser", "ipa": "/ˈlɛs.ə/", "partOfSpeech": "Adjective", "meaning": "The secondary light (the Moon) to rule the night." },
+      "ja": { "word": "小さいほうの", "pronunciation": "Chiisai hō no", "ipa": "ちいさいほうの", "partOfSpeech": "Expressão Adjetiva", "meaning": "O luminar menor (Lua)." },
+      "fr": { "word": "petit", "ipa": "/pə.ti/", "partOfSpeech": "Adjectif", "meaning": "Le petit luminaire (la Lune) pour régir la nuit." }
+    }
+  },
+  "g1_16_estrelas": {
+    "id": "g1_16_estrelas",
+    "rootNote": "Heb: הַכּוֹכָבִים (Hakokavim) - Strong H3556: estrelas, corpos celestes resplandecentes.",
+    "linguisticNote": "Substantivo plural designando a infinidade dos corpos estelares siderais.",
+    "translations": {
+      "pt": { "word": "estrelas", "ipa": "/es.ˈtɾe.lɐʃ/", "partOfSpeech": "Substantivo Plural", "meaning": "Corpos celestes cintilantes no firmamento." },
+      "en": { "word": "stars", "ipa": "/stɑːz/", "partOfSpeech": "Noun Plural", "meaning": "Distant celestial bodies created in the universe." },
+      "ja": { "word": "星を", "pronunciation": "Hoshi wo", "ipa": "ほしを", "partOfSpeech": "Substantivo + Partícula", "meaning": "As estrelas criadas no universo." },
+      "fr": { "word": "étoiles", "ipa": "/e.twal/", "partOfSpeech": "Nom féminin pluriel", "meaning": "Les étoiles et corps célestes du cosmos." }
+    }
+  },
   "g1_no": {
     "id": "g1_no",
     "rootNote": "Exegese Bíblica: Análise do termo 'no' em gen-1-1-31 (Versículo 6).",
@@ -19693,7 +19737,7 @@ export const VERSES: Verse[] = [
           {
             "index": 8,
             "rawWord": "物には",
-            "conceptId": "g1_物には"
+            "conceptId": "g1_16_luminares"
           },
           {
             "index": 9,
@@ -19723,7 +19767,7 @@ export const VERSES: Verse[] = [
           {
             "index": 14,
             "rawWord": "物には",
-            "conceptId": "g1_物には"
+            "conceptId": "g1_16_luminares"
           },
           {
             "index": 15,

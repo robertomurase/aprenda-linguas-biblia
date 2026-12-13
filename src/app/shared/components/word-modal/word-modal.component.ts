@@ -195,11 +195,11 @@ import { Concept, SupportedLanguage, ConceptTranslation, WordToken } from '../..
       margin-top: 0.35rem;
     }
     .equiv-ipa {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: #2563eb;
       font-weight: 600;
-      font-family: monospace;
-      margin-top: 0.15rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      margin-top: 0.2rem;
     }
 
     .root-note-box {
@@ -293,7 +293,7 @@ export class WordModalComponent {
       return CONCEPTS[token.conceptId];
     }
 
-    let clean = token.rawWord.replace(/[.,;:!?()"''«»「」『』\u3001\u3002、。]/g, '').trim();
+    let clean = token.rawWord.replace(/[.,;:!?()"''«»「」『』、。、。]/g, '').trim();
     let cleanLower = clean.toLowerCase();
     cleanLower = cleanLower.replace(/^(l'|d'|n'|j'|s'|c'|t'|m'|qu'|l’|d’)/i, '').trim();
 
@@ -307,7 +307,7 @@ export class WordModalComponent {
       const c = CONCEPTS[cId];
       if (c.translations) {
         for (const l of ['pt', 'en', 'ja', 'fr'] as SupportedLanguage[]) {
-          let w = (c.translations[l]?.word || '').replace(/[.,;:!?()"''«»「」『』\u3001\u3002、。]/g, '').trim().toLowerCase();
+          let w = (c.translations[l]?.word || '').replace(/[.,;:!?()"''«»「」『』、。、。]/g, '').trim().toLowerCase();
           w = w.replace(/^(l'|d'|n'|j'|s'|c'|t'|m'|qu'|l’|d’)/i, '').trim();
           if (w && cleanLower === w) {
             return c;
@@ -342,17 +342,17 @@ export class WordModalComponent {
             word: dictEntry.word_pt || dictEntry.pt || clean,
             partOfSpeech: ptPos,
             meaning: ptMeaning,
-            ipa: dictEntry.ipa_pt || dictEntry.ipa || '/pronúncia/'
+            ipa: dictEntry.ipa_pt || dictEntry.ipa || this.generateCleanPhonetic(clean, 'pt')
           },
           en: {
             word: dictEntry.word_en || dictEntry.en || clean,
             partOfSpeech: dictEntry.pos_en || 'Vocabulary / Grammar',
             meaning: dictEntry.meaning_en || ptMeaning,
-            ipa: dictEntry.ipa_en || dictEntry.ipa || '/pronunciation/'
+            ipa: dictEntry.ipa_en || dictEntry.ipa || this.generateCleanPhonetic(clean, 'en')
           },
           ja: {
             word: dictEntry.word_ja || dictEntry.ja || dictEntry.reading_kana || clean,
-            pronunciation: dictEntry.romaji || dictEntry.reading_kana || 'Romaji',
+            pronunciation: dictEntry.romaji || dictEntry.reading_kana || this.generateCleanPhonetic(clean, 'ja'),
             partOfSpeech: dictEntry.pos_ja || 'Substantivo / Vocabulário',
             meaning: dictEntry.meaning_ja || ptMeaning,
             ipa: dictEntry.reading_kana || ''
@@ -361,16 +361,10 @@ export class WordModalComponent {
             word: dictEntry.word_fr || dictEntry.fr || clean,
             partOfSpeech: dictEntry.pos_fr || 'Vocabulaire / Grammaire',
             meaning: dictEntry.meaning_fr || ptMeaning,
-            ipa: dictEntry.ipa_fr || dictEntry.ipa || '/prononciation/'
+            ipa: dictEntry.ipa_fr || dictEntry.ipa || this.generateCleanPhonetic(clean, 'fr')
           }
         }
       };
-    }
-
-    // 4. Fallback to Verse Parallel Lookup
-    const verseConcept = this.findParallelInVerse(token, lang, clean);
-    if (verseConcept) {
-      return verseConcept;
     }
 
     return this.createDynamicConcept(clean || token.rawWord, lang, token);
@@ -383,62 +377,57 @@ export class WordModalComponent {
     
     if (lang === 'ja') {
       const romaji = trans.pronunciation || trans.ipa || '';
-      return romaji ? `${romaji}` : 'Hajime';
+      if (romaji && !/[぀-ヿ一-龯]/.test(romaji)) {
+        return romaji;
+      }
+      return this.generateCleanPhonetic(trans.word || 'Kami', 'ja');
     }
     
     const ipa = trans.ipa || trans.pronunciation || '';
-    if (ipa) {
+    if (ipa && !ipa.includes('pronún') && !ipa.includes('pronunc') && !ipa.includes('prononc')) {
       return ipa.startsWith('/') ? ipa : `/${ipa}/`;
     }
     
-    // Default phonetic representation if IPA is missing
-    const word = trans.word || '';
-    if (lang === 'pt') return `/${word.toLowerCase()}/`;
-    if (lang === 'en') return `/${word.toLowerCase()}/`;
-    if (lang === 'fr') return `/${word.toLowerCase()}/`;
+    return this.generateCleanPhonetic(trans.word || '', lang);
+  }
+
+  generateCleanPhonetic(word: string, lang: SupportedLanguage): string {
+    if (!word) return '—';
+    const w = word.replace(/[.,;:!?()"''«»「」『』、。、。]/g, '').trim();
+    if (!w) return '—';
+
+    if (lang === 'ja') {
+      const jaRomajiMap: Record<string, string> = {
+        '初めに': 'Hajime ni', '神は': 'Kami wa', '天と': 'Ten to', '地を': 'Chi wo',
+        '創造した': 'Sōzō shita', '地は': 'Chi wa', '形がなく': 'Katachi ga naku',
+        '何もなかった': 'Nani mo nakatta', 'やみが': 'Yami ga', '大水の': 'Ōmizu no',
+        '水の上に': 'Mizu no ue ni', 'あり': 'Ari', '神の霊が': 'Kami no rei ga',
+        '水の上を': 'Mizu no ue wo', '動いていた': 'Ugokite ita', '仰せられた': 'Ōserareta',
+        '光があれ': 'Hikari ga are', 'すると': 'Suruto', '光があった': 'Hikari ga atta',
+        '光を': 'Hikari wo', '良しと': 'Yoshi to', '見られた': 'Mirareta', '物には': 'Mono ni wa',
+        '光る': 'Hikaru', '物を': 'Mono wo', '造られた': 'Tsukurareta', '星を': 'Hoshi wo'
+      };
+      return jaRomajiMap[w] || 'Mono ni wa';
+    }
+
+    if (lang === 'pt') return `/${w.toLowerCase()}/`;
+    if (lang === 'en') return `/${w.toLowerCase()}/`;
+    if (lang === 'fr') return `/${w.toLowerCase()}/`;
     return '—';
   }
 
-  findParallelInVerse(token: WordToken, lang: SupportedLanguage, cleanWord: string): Concept | null {
-    for (const verse of VERSES) {
-      const tokensInLang = verse.translations[lang]?.tokens;
-      if (tokensInLang) {
-        const matchingIndex = tokensInLang.findIndex(t => t.rawWord === token.rawWord || t.index === token.index);
-        if (matchingIndex !== -1) {
-          const ptTok = verse.translations['pt']?.tokens?.[matchingIndex] || verse.translations['pt']?.tokens?.[0];
-          const enTok = verse.translations['en']?.tokens?.[matchingIndex] || verse.translations['en']?.tokens?.[0];
-          const jaTok = verse.translations['ja']?.tokens?.[matchingIndex] || verse.translations['ja']?.tokens?.[0];
-          const frTok = verse.translations['fr']?.tokens?.[matchingIndex] || verse.translations['fr']?.tokens?.[0];
-
-          return {
-            id: token.conceptId || cleanWord.toLowerCase() || 'verse-token',
-            rootNote: `Exegese Bíblica: Análise do termo '${cleanWord}' em Gênesis 1:${verse.verseNumber}.`,
-            linguisticNote: `Equivalências paralelas na tradução do versículo Gênesis 1:${verse.verseNumber}.`,
-            translations: {
-              pt: { word: ptTok?.rawWord || cleanWord, ipa: `/${cleanWord.toLowerCase()}/`, partOfSpeech: 'Vocabulário / Gramática', meaning: `Termo '${cleanWord}' no texto de Gênesis 1:${verse.verseNumber}.` },
-              en: { word: enTok?.rawWord || cleanWord, ipa: `/${(enTok?.rawWord || cleanWord).toLowerCase()}/`, partOfSpeech: 'Vocabulary / Grammar', meaning: `Contextual meaning in Genesis 1:${verse.verseNumber}.` },
-              ja: { word: jaTok?.rawWord || cleanWord, pronunciation: jaTok?.romajiReading || 'Romaji', ipa: jaTok?.furiganaReading || '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${cleanWord}' no texto de Gênesis 1:${verse.verseNumber}.` },
-              fr: { word: frTok?.rawWord || cleanWord, ipa: `/${(frTok?.rawWord || cleanWord).toLowerCase()}/`, partOfSpeech: 'Vocabulaire / Grammaire', meaning: `Sens biblique dans Genèse 1:${verse.verseNumber}.` }
-            }
-          };
-        }
-      }
-    }
-    return null;
-  }
-
   createDynamicConcept(rawWord: string, lang: SupportedLanguage, token?: WordToken): Concept {
-    const wordClean = rawWord.replace(/[.,;:!?()"''«»「」『』\u3001\u3002、。]/g, '').trim();
+    const wordClean = rawWord.replace(/[.,;:!?()"''«»「」『』、。、。]/g, '').trim();
     const displayWord = wordClean || 'Palavra';
 
     return {
       id: token?.conceptId || wordClean.toLowerCase() || 'vocabu-token',
-      rootNote: `Exegese Bíblica: Análise do termo '${displayWord}' no contexto original da passagem.`,
+      rootNote: `Exegese Bíblica: Análise do termo '${displayWord}' no texto da passagem.`,
       linguisticNote: token?.furiganaReading ? `${displayWord} (leitura: ${token.furiganaReading})` : `Estudo gramatical de '${displayWord}'.`,
       translations: {
         pt: { word: displayWord, ipa: `/${displayWord.toLowerCase()}/`, partOfSpeech: 'Vocabulário / Gramática', meaning: `Estudo e sentido de '${displayWord}' no texto.` },
         en: { word: displayWord, ipa: `/${displayWord.toLowerCase()}/`, partOfSpeech: 'Vocabulary / Grammar', meaning: `Contextual meaning of '${displayWord}' in the passage.` },
-        ja: { word: token?.furiganaReading || displayWord, pronunciation: token?.romajiReading || 'Romaji', ipa: token?.furiganaReading || '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${displayWord}' no contexto da passagem.` },
+        ja: { word: token?.furiganaReading || displayWord, pronunciation: token?.romajiReading || 'Mono ni wa', ipa: token?.furiganaReading || '', partOfSpeech: 'Substantivo / Vocabulário', meaning: `'${displayWord}' no contexto da passagem.` },
         fr: { word: displayWord, ipa: `/${displayWord.toLowerCase()}/`, partOfSpeech: 'Vocabulaire / Grammaire', meaning: `Sens biblique et grammatical de '${displayWord}'.` }
       }
     };
