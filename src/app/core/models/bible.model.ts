@@ -1,5 +1,19 @@
 export type SupportedLanguage = 'pt' | 'en' | 'ja' | 'fr';
 
+export interface ParallelWordGroup {
+  id: string;
+  grammar_pt: string;
+  meaning_pt: string;
+  root_note?: string;
+  linguistic_note?: string;
+  translations: {
+    pt: { word: string; ipa: string };
+    en: { word: string; ipa: string };
+    ja: { word: string; romaji: string; furigana?: string };
+    fr: { word: string; ipa: string };
+  };
+}
+
 export interface ConceptTranslation {
   word: string;
   pronunciation?: string;
@@ -23,9 +37,10 @@ export interface Concept {
 export interface WordToken {
   index: number;
   rawWord: string;
+  groupId?: string | null;
+  conceptId?: string | null;
   romajiReading?: string;
   furiganaReading?: string;
-  conceptId?: string | null;
 }
 
 export interface VerseTranslation {
@@ -55,6 +70,7 @@ export interface SavedVocabItem {
   id: string;
   rawWord: string;
   language: SupportedLanguage;
+  groupId?: string | null;
   conceptId?: string | null;
   mastered: boolean;
   dateAdded: string;
