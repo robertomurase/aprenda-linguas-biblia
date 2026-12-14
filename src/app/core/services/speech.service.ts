@@ -1,11 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { SupportedLanguage } from '../models/bible.model';
+import { AppStateService } from './app-state.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SpeechService {
-  speak(text: string, lang: SupportedLanguage): void {
+  private appState = inject(AppStateService);
+
+  speak(text: string, lang: SupportedLanguage, customRate?: number): void {
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
 
@@ -17,7 +20,8 @@ export class SpeechService {
       fr: 'fr-FR'
     };
     utterance.lang = langMap[lang] || 'pt-BR';
-    utterance.rate = 0.9;
+    const rate = customRate || this.appState.playbackSpeed() || 1.0;
+    utterance.rate = rate;
     window.speechSynthesis.speak(utterance);
   }
 }

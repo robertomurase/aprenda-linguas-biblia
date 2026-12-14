@@ -74,7 +74,7 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
                           <ruby *ngIf="seg.isKanji && appState.showFurigana(); else plainSeg">
                             {{ seg.text }}<rt>{{ seg.furigana }}</rt>
                           </ruby>
-                          <ng-template #plainSeg>{{ seg.text }}</ng-template>
+                          <ng-template #plainSeg><span class="plain-seg">{{ seg.text }}</span></ng-template>
                         </ng-container>
                       </div>
                       <div *ngIf="appState.showRomaji() && t.romajiReading" class="ja-romaji-below">
@@ -117,8 +117,19 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
           <button class="btn-action" (click)="saveVerse(v)">
             🔖 Salvar Versículo no Vocabulário
           </button>
+          
+          <div class="speed-control-group">
+            <span class="speed-label">Velocidade:</span>
+            <button *ngFor="let spd of [0.5, 0.75, 1.0, 1.25, 1.5]" 
+                    class="btn-speed" 
+                    [class.active]="appState.playbackSpeed() === spd"
+                    (click)="appState.setPlaybackSpeed(spd)">
+              {{ spd }}x
+            </button>
+          </div>
+
           <button class="btn-action btn-speak" (click)="speak(getVerseText(v, activeLang), activeLang)">
-            🔊 Ouvir Versículo Inteiro
+            🔊 Ouvir ({{ appState.playbackSpeed() }}x)
           </button>
         </div>
 
@@ -140,7 +151,7 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
     .modal-card {
       background: #ffffff;
       border-radius: 16px;
-      max-width: 680px;
+      max-width: 660px;
       width: 100%;
       box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1);
       overflow: hidden;
@@ -220,7 +231,7 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
       transition: all 0.2s ease;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
     .equiv-card:hover {
       border-color: #3b82f6;
@@ -250,52 +261,71 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
     }
     .equiv-ipa {
       font-size: 0.82rem;
-      color: #334155;
+      color: #2563eb;
       font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.35;
     }
 
-    /* JAPANESE WORDS IN MODAL CARD */
+    /* JAPANESE WORDS INLINE CONTAINER WITH FURIGANA ON TOP & ROMAJI BELOW */
     .ja-modal-words-container {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      gap: 0.35rem 0.25rem;
-      margin-top: 0.2rem;
+      gap: 0.4rem 0.3rem;
+      line-height: 1.3;
+      margin-top: 0.25rem;
     }
+
     .ja-word-box {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
+      vertical-align: bottom;
       padding: 0.1rem 0.2rem;
       border-radius: 4px;
     }
+
     .ja-kanji-row {
       font-size: 1.05rem;
       font-weight: 700;
       color: #0f172a;
       display: inline-flex;
       align-items: flex-end;
+      line-height: 1;
     }
+
     ruby {
       display: inline-flex;
       flex-direction: column-reverse;
       align-items: center;
       line-height: 1;
+      vertical-align: bottom;
     }
+
     rt {
+      display: block;
       font-size: 0.62rem;
       color: #92400e;
       font-weight: 700;
       line-height: 1;
       margin-bottom: 2px;
+      height: 0.75em;
+      text-align: center;
     }
+
+    .plain-seg {
+      display: inline-block;
+      line-height: 1;
+      vertical-align: bottom;
+    }
+
     .ja-romaji-below {
       font-size: 0.72rem;
+      font-weight: 600;
       color: #2563eb;
-      font-weight: 700;
       line-height: 1.1;
       margin-top: 2px;
+      text-align: center;
+      white-space: nowrap;
     }
 
     .root-note-box {
@@ -341,13 +371,49 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 0.75rem;
     }
-    .btn-action {
-      flex: 1;
-      padding: 0.65rem 1rem;
+
+    .speed-control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0.25rem 0.5rem;
       border-radius: 8px;
-      font-size: 0.88rem;
+    }
+
+    .speed-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-right: 0.25rem;
+    }
+
+    .btn-speed {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 0.15rem 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+    .btn-speed.active {
+      background: #f97316;
+      color: #ffffff;
+      border-color: #ea580c;
+    }
+
+    .btn-action {
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
       font-weight: 600;
       border: 1px solid #cbd5e1;
       background: #ffffff;
@@ -425,86 +491,86 @@ export class WordModalComponent {
     16: "[i ˈfeʃ djawʃ uʃ dojs ˈɡɾɐ̃.dʒiʃ lu.miˈna.ɾiʃ: u lu.miˈnaʁ maˈjɔʁ pɐ.ɾɐ ɡo.veʁˈnaʁ u ˈdʒi.ɐ, i u lu.miˈnaʁ meˈnɔʁ pɐ.ɾɐ ɡo.veʁˈnaʁ ɐ ˈnoj.tʃi; i ˈfeʃ ɐʃ eʃˈtɾe.lɐʃ]",
     17: "[i djawʃ uʃ poʃ nɐ eʃ.pɐ̃ˈsɐ̃w duʃ ˈsɛ.uʃ pɐ.ɾɐ i.lu.mi.na.ɾẽj ɐ ˈtɛ.ʁɐ]",
     18: "[i pɐ.ɾɐ ɡo.veʁ.na.ɾẽj u ˈdʒi.ɐ i ɐ ˈnoj.tʃi, i pɐ.ɾɐ fa.ze.ɾẽj ˈse.pɐ.ɾɐ.ˈsɐ̃w ˈẽ.tɾi ɐ luʃ i ɐʃ ˈtɾɛ.vɐʃ; i ˈvi.u djawʃ ki ˈɛ.ɾɐ bõ]",
-    19: "[i ˈfoj ɐ ˈtaʁ.dʒi i ɐ mɐˈɲɐ̃, u ˈdʒi.ɐ kwaʁˈtu]",
-    20: "[i ˈdʒi.si djawʃ: pɾo.duˈzɐ̃w ɐʃ ˈa.ɡwɐʃ a.bun.dɐ̃.tʃe.mẽ.tʃi e.lɛ.mẽ.tuʃ vi.vẽ.tʃiʃ; i ˈvo.ẽj ɐʃ ˈa.viʃ ˈso.bɾi ɐ ˈtɛ.ʁɐ, nɐ eʃ.pɐ̃ˈsɐ̃w duʃ ˈsɛ.uʃ]",
-    21: "[i djawʃ kɾiˈo uʃ ˈɡɾɐ̃.dʒiʃ a.ni.ma.jʃ ma.ɾi.ɲuʃ, i ˈto.du u ˈseʁ vi.vẽ.tʃi ki si moˈve, ki ɐʃ ˈa.ɡwɐʃ pɾo.du.zi.ɾɐ̃w a.bun.dɐ̃.tʃe.mẽ.tʃi se.ɡũ.du ɐʃ su.ɐʃ eʃ.pɛ.si.iʃ; i ˈto.dɐ ˈa.vi dʒi ˈa.lɐʃ se.ɡũ.du ɐ sua eʃ.pɛ.si.i; i ˈvi.u djawʃ ki ˈɛ.ɾɐ bõ]",
-    22: "[i djawʃ uʃ a.bẽ.soˈo, dʒi.ˈzẽ.du: fɾu.tʃi.fi.ka.j, i mul.tʃi.pli.ka.j, i ẽ.ʃe.j ɐʃ ˈa.ɡwɐʃ nuʃ ˈma.ɾiʃ; i ɐʃ ˈa.viʃ si mul.tʃi.pli.kẽj nɐ ˈtɛ.ʁɐ]",
+    19: "[i ˈfoj ɐ ˈtaʁ.dʒi i ɐ mɐˈɲɐ̃, u ˈdʒi.ɐ kwaʁ.tu]",
+    20: "[i ˈdʒi.si djawʃ: pɾo.du.zɐ̃w ɐʃ ˈa.ɡwɐʃ a.bũ.dɐ̃.tʃe.mẽ.tʃi e.ʃa.mẽjʃ dʒi se.ɾeʃ vi.vuʃ; i vo.ẽj̃m ɐʃ ˈa.vIʃ ˈso.bɾi ɐ ˈtɛ.ʁɐ, nɐ eʃ.pɐ̃ˈsɐ̃w duʃ ˈsɛ.uʃ]",
+    21: "[i djawʃ kɾi.o uʃ ˈɡɾɐ̃.dʒiʃ ˈa.ni.majʃ ma.ɾI.ɲuʃ, i ˈto.du u seʁ vi.vu ki si mo.vi, ki ɐʃ ˈa.ɡwɐʃ pɾo.du.zi.ɾɐ̃w a.bũ.dɐ̃.tʃe.mẽ.tʃi se.ɡũ.du ɐ su.ɐʃ eʃ.pɛ.si.iʃ; i ˈto.dɐ ɐ ˈa.vi dʒe ˈa.lɐʃ se.ɡũ.du ɐ sua eʃ.pɛ.si.i; i ˈvi.u djawʃ ki ˈɛ.ɾɐ bõ]",
+    22: "[i djawʃ uʃ a.bẽ.so.o, dʒi.zẽ.du: se.dʒɐ̃w fe.kũ.duʃ, i mũ.tʃi.pli.kɐ̃w-si, i eɲ.ʃɐ̃w ɐʃ ˈa.ɡwɐʃ nuʃ ˈma.ɾiʃ; i ɐʃ ˈa.vIʃ si mũ.tʃi.pli.kẽj nɐ ˈtɛ.ʁɐ]",
     23: "[i ˈfoj ɐ ˈtaʁ.dʒi i ɐ mɐˈɲɐ̃, u ˈdʒi.ɐ kĩ.tu]",
-    24: "[i ˈdʒi.si djawʃ: pɾo.duˈzɐ ɐ ˈtɛ.ʁɐ ˈse.ɾeʃ vi.vẽ.tʃiʃ se.ɡũ.du ɐ su.ɐʃ eʃ.pɛ.si.iʃ; ka.ˈtʃi.kuʃ, e ɾɛp.tʃe.jʃ i ˈfe.ɾɐʃ da ˈtɛ.ʁɐ se.ɡũ.du ɐ su.ɐʃ eʃ.pɛ.si.iʃ; i aˈsĩ ˈfoj]",
-    25: "[i ˈfeʃ djawʃ ɐʃ ˈfe.ɾɐʃ da ˈtɛ.ʁɐ se.ɡũ.du ɐ su.ɐʃ eʃ.pɛ.si.iʃ, i u ka.ˈtʃi.ku se.ɡũ.du ɐ sua eʃ.pɛ.si.i, i ˈto.du u ɾɛp.tʃil da ˈtɛ.ʁɐ se.ɡũ.du ɐ sua eʃ.pɛ.si.i; i ˈvi.u djawʃ ki ˈɛ.ɾɐ bõ]",
-    26: "[i ˈdʒi.si djawʃ: fa.ˈsɐ.muʃ u ˈho.mẽj ɐ ˈno.sɐ i.ma.ʒẽj, se.ɡũ.du ɐ ˈno.sɐ se.me.ʎɐ̃.sɐ; i do.mi.ni ˈso.bɾi uʃ pej.ʃiʃ du ˈmaʁ, i ˈso.bɾi ɐʃ ˈa.viʃ duʃ ˈsɛ.uʃ, i ˈso.bɾi u ka.ˈtʃi.ku, i ˈso.bɾi ˈto.dɐ ɐ ˈtɛ.ʁɐ, i ˈso.bɾi ˈto.du u ɾɛp.tʃil ki si mo.vi ˈso.bɾi ɐ ˈtɛ.ʁɐ]",
-    27: "[i kɾiˈo djawʃ u ˈho.mẽj ɐ sua i.ma.ʒẽj; ɐ i.ma.ʒẽj dʒi djawʃ u kɾiˈo; ho.mẽj i mu.ˈʎɛʁ uʃ kɾiˈo]",
-    28: "[i djawʃ uʃ a.bẽ.soˈo, i djawʃ ljiʃ ˈdʒi.si: fɾu.tʃi.fi.ka.j, i mul.tʃi.pli.ka.j, i ẽ.ˈʃe.j ɐ ˈtɛ.ʁɐ, i su.ʒej.ta.j-ɐ; i do.mi.na.j ˈso.bɾi uʃ pej.ʃiʃ du ˈmaʁ i ˈso.bɾi ɐʃ ˈa.viʃ duʃ ˈsɛ.uʃ, i ˈso.bɾi ˈto.du u a.ni.mal ki si mo.vi ˈso.bɾi ɐ ˈtɛ.ʁɐ]",
-    29: "[i ˈdʒi.si djawʃ: eˈi ki voʃ ˈtẽ.ɲu da.du ˈto.dɐ ɐ eʁ.vɐ ki dɐ̃j ˈsẽ.tʃi, ki iʃˈta ˈso.bɾi ɐ ˈfa.si dʒi ˈto.dɐ ɐ ˈtɛ.ʁɐ; i ˈto.dɐ ɐ aʁ.vɔ.ɾi, ẽ ki a fɾu.tu ki dɐ̃j ˈsẽ.tʃi, se.ʁa pɐ.ɾɐ voʃ pɐ.ɾɐ mɐ̃.ti.mẽ.tu]",
-    30: "[i a ˈto.du u a.ni.mal da ˈtɛ.ʁɐ, i a ˈto.dɐ ɐ ˈa.vi duʃ ˈsɛ.uʃ, i a ˈto.du u ɾɛp.tʃil da ˈtɛ.ʁɐ, ẽ ki a ɐ.ni.mɐ vi.vẽ.tʃi, ˈto.dɐ ɐ eʁ.vɐ ˈveʁ.dʒi se.ʁa pɐ.ɾɐ mɐ̃.ti.mẽ.tu; i aˈsĩ ˈfoj]",
-    31: "[i ˈvi.u djawʃ ˈto.du u ki tI.ɲɐ ˈfei.tu, i eˈi ki ˈɛ.ɾɐ muĩ.tu bõ; i ˈfoj ɐ ˈtaʁ.dʒi i ɐ mɐˈɲɐ̃, u ˈdʒi.ɐ seʃ.tu]"
+    24: "[i ˈdʒi.si djawʃ: pɾo.du.zɐ ɐ ˈtɛ.ʁɐ se.ɾeʃ vi.vuʃ se.ɡũ.du ɐ su.ɐʃ eʃ.pɛ.si.iʃ; ɡa.du, i ɾɛp.tʃejʃ i ˈfe.ɾɐʃ da ˈtɛ.ʁɐ se.ɡũ.du ɐ su.ɐʃ eʃ.pɛ.si.iʃ; i aˈsĩ ˈfoj]",
+    25: "[i ˈfeʃ djawʃ ɐʃ ˈfe.ɾɐʃ da ˈtɛ.ʁɐ se.ɡũ.du ɐ su.ɐʃ eʃ.pɛ.si.iʃ, i u ɡa.du se.ɡũ.du ɐ sua eʃ.pɛ.si.i, i ˈto.du u ɾɛp.tʃiwl da ˈtɛ.ʁɐ se.ɡũ.du ɐ sua eʃ.pɛ.si.i; i ˈvi.u djawʃ ki ˈɛ.ɾɐ bõ]",
+    26: "[i ˈdʒi.si djawʃ: fa.sɐ.muʃ u ho.mẽj̃ ɐ ˈno.sɐ i.ma.ʒẽj̃, se.ɡũ.du ɐ ˈno.sɐ se.me.ʎɐ̃.sɐ; i te.ɲɐ̃w do.mI.nju ˈso.bɾi uʃ pej.ʃiʃ du maʁ, i ˈso.bɾi ɐʃ ˈa.vIʃ duʃ ˈsɛ.uʃ, i ˈso.bɾi u ɡa.du, i ˈso.bɾi ˈto.dɐ ɐ ˈtɛ.ʁɐ, i ˈso.bɾi ˈto.du u ɾɛp.tʃiwl ki si mo.vi ˈso.bɾi ɐ ˈtɛ.ʁɐ]",
+    27: "[i kɾi.o djawʃ u ho.mẽj̃ ɐ sua i.ma.ʒẽj̃; ɐ i.ma.ʒẽj̃ dʒi djawʃ u kɾi.o; ho.mẽj̃ i mu.ʎɛʁ uʃ kɾi.o]",
+    28: "[i djawʃ uʃ a.bẽ.so.o, i djawʃ lheʃ ˈdʒi.si: se.dʒɐ̃w fe.kũ.duʃ, i mũ.tʃi.pli.kɐ̃w-si, i eɲ.ʃɐ̃w ɐ ˈtɛ.ʁɐ, i su.ʒej.tẽj-nɐ; i te.ɲɐ̃w do.mI.nju ˈso.bɾi uʃ pej.ʃiʃ du maʁ i ˈso.bɾi ɐʃ ˈa.vIʃ duʃ ˈsɛ.uʃ, i ˈso.bɾi ˈto.du u seʁ vi.vu ki si mo.vi ˈso.bɾi ɐ ˈtɛ.ʁɐ]",
+    29: "[i ˈdʒi.si djawʃ: ej ki voʃ tẽ.ɲu da.du ˈto.dɐ ɐ eʁ.vɐ ki dɐ̃ ˈsẽ.tʃi, ki iʃ.ta ˈso.bɾi ɐ ˈfa.si dʒi ˈto.dɐ ɐ ˈtɛ.ʁɐ; i ˈto.dɐ ɐ aʁ.vɔ.ɾi, ẽ ki a fɾu.tu dʒi aʁ.vɔ.ɾi ki dɐ̃ ˈsẽ.tʃi, se.ɾa pɐ.ɾɐ voʃ pɐ.ɾɐ mɐ̃.tʃi.mẽ.tu]",
+    30: "[i a ˈto.du u a.ni.mal da ˈtɛ.ʁɐ, i a ˈto.dɐ ɐ ˈa.vi duʃ ˈsɛ.uʃ, i a ˈto.du u ɾɛp.tʃiwl da ˈtɛ.ʁɐ, ẽ ki a vi.dɐ, tẽ.ɲu da.du ˈto.dɐ ɐ eʁ.vɐ ˈveʁ.dʒi pɐ.ɾɐ mɐ̃.tʃi.mẽ.tu; i aˈsĩ ˈfoj]",
+    31: "[i ˈvi.u djawʃ ˈtu.du kwɐ̃.tu tI.ɲɐ ˈfej.tu, i ej ki ˈɛ.ɾɐ muj.tu bõ; i ˈfoj ɐ ˈtaʁ.dʒi i ɐ mɐˈɲɐ̃, u ˈdʒi.ɐ seʃ.tu]"
   };
 
   enIpaMap: Record<number, string> = {
     1: "[ɪn ðə bɪˈɡɪn.ɪŋ ɡɒd kɹiːˈeɪ.tɪd ðə ˈhɛv.ənz ænd ði ɜːθ]",
-    2: "[naʊ ðə ɜːθ wɒz ˈfɔːm.lɪs ænd ˈɛmp.ti ˈdɑːk.nəs wɒz ˈəʊ.və ðə ˈsɜː.fɪs əv ðə diːp ænd ðə ˈspɪɹ.ɪt əv ɡɒd wɒz ˈhʌv.ə.ɹɪŋ ˈəʊ.və ðə ˈwɔː.təz]",
-    3: "[ænd ɡɒd sɛd lɛt ðɛə biː laɪt ænd ðɛə wɒz laɪt]",
-    4: "[ɡɒd sɔː ðæt ðə laɪt wɒz ɡʊd ænd hiː sɛp.ə.ɹeɪ.tɪd ðə laɪt frɒm ðə ˈdɑːk.nəs]",
-    5: "[ɡɒd kɔːld ðə laɪt deɪ ænd ðə ˈdɑːk.nəs hiː kɔːld naɪt ænd ðɛə wɒz ˈiːv.nɪŋ ænd ðɛə wɒz ˈmɔː.nɪŋ ðə fɜːst deɪ]",
-    6: "[ænd ɡɒd sɛd lɛt ðɛə biː ən vaʊt bɪˈtwiːn ðə ˈwɔː.təz tuː sɛp.ə.ɹeɪt ˈwɔː.tə frɒm ˈwɔː.tə]",
-    7: "[soʊ ɡɒd meɪd ðə vaʊt ænd sɛp.ə.ɹeɪ.tɪd ðə ˈwɔː.tə ʌn.də ðə vaʊt frɒm ðə ˈwɔː.tə əˈbʌv ɪt ænd ɪt wɒz soʊ]",
-    8: "[ɡɒd kɔːld ðə vaʊt skaɪ ænd ðɛə wɒz ˈiːv.nɪŋ ænd ðɛə wɒz ˈmɔː.nɪŋ ðə sɛk.ənd deɪ]",
-    9: "[ænd ɡɒd sɛd lɛt ðə ˈwɔː.tə ʌn.də ðə skaɪ biː ɡæð.əd tuː wʌn pleɪs ænd lɛt dɹaɪ ɡɹaʊnd əˈpɪə ænd ɪt wɒz soʊ]",
-    10: "[ɡɒd kɔːld ðə dɹaɪ ɡɹaʊnd lænd ænd ðə ɡæð.əd ˈwɔː.təz hiː kɔːld siːz ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]",
-    11: "[then ɡɒd sɛd lɛt ðə lænd pɹəˈdjuːs vɛdʒ.ɪˈteɪ.ʃən siːd bɛə.ɹɪŋ plɑːnts ænd tɹiːz ɒn ðə lænd ðæt bɛə fɹuːt wɪð siːd ɪn ɪt əˈkɔː.dɪŋ tuː ðɛə vaɪ.ə.əs kaɪndz ænd ɪt wɒz soʊ]",
-    12: "[ðə lænd pɹəˈdjuːst vɛdʒ.ɪˈteɪ.ʃən plɑːnts bɛə.ɹɪŋ siːd əˈkɔː.dɪŋ tuː ðɛə kaɪndz ænd tɹiːz bɛə.ɹɪŋ fɹuːt wɪð siːd ɪn ɪt əˈkɔː.dɪŋ tuː ðɛə kaɪndz ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]",
-    13: "[ænd ðɛə wɒz ˈiːv.nɪŋ ænd ðɛə wɒz ˈmɔː.nɪŋ ðə θɜːd deɪ]",
-    14: "[ænd ɡɒd sɛd lɛt ðɛə biː laɪts ɪn ðə vaʊt əv ðə skaɪ tuː sɛp.ə.ɹeɪt ðə deɪ frɒm ðə naɪt ænd lɛt ðəm sɜːv æz saɪnz tuː mɑːk seɪ.kɹɪd taɪmz ænd deɪz ænd jɪəz]",
-    15: "[ænd lɛt ðəm biː laɪts ɪn ðə vaʊt əv ðə skaɪ tuː ɡɪv laɪt ɒn ðə ɜːθ ænd ɪt wɒz soʊ]",
-    16: "[ɡɒd meɪd tuː ɡɹeɪt laɪts ðə ɡɹeɪ.tə laɪt tuː ɡʌv.ən ðə deɪ ænd ðə lɛs.ə laɪt tuː ɡʌv.ən ðə naɪt hiː æls.əʊ meɪd ðə stɑːz]",
-    17: "[ɡɒd sɛt ðəm ɪn ðə vaʊt əv ðə skaɪ tuː ɡɪv laɪt ɒn ðə ɜːθ]",
-    18: "[tuː ɡʌv.ən ðə deɪ ænd ðə naɪt ænd tuː sɛp.ə.ɹeɪt laɪt frɒm ˈdɑːk.nəs ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]",
-    19: "[ænd ðɛə wɒz ˈiːv.nɪŋ ænd ðɛə wɒz ˈmɔː.nɪŋ ðə fɔːθ deɪ]",
-    20: "[ænd ɡɒd sɛd lɛt ðə ˈwɔː.tə tiːm wɪð lɪv.ɪŋ kɹiː.tʃəz ænd lɛt bɜːdz flaɪ əˈbʌv ðə ɜːθ əˈkrɒs ðə vaʊt əv ðə skaɪ]",
-    21: "[soʊ ɡɒd kɹiːˈeɪ.tɪd ðə ɡɹeɪt kɹiː.tʃəz əv ðə siː ænd ˈɛv.ɹi lɪv.ɪŋ θɪŋ wɪð wɪtʃ ðə ˈwɔː.tə tiːmz ænd ðæt moʊvz əˈboʊt ɪn ɪt əˈkɔː.dɪŋ tuː ðɛə kaɪndz ænd ˈɛv.ɹi wɪŋd bɜːd əˈkɔː.dɪŋ tuː ɪts kaɪnd ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]",
-    22: "[ɡɒd blɛst ðəm ænd sɛd biː fɹuːt.fəl ænd ɪn.kɹiːs ɪn nʌm.bə ænd fɪl ðə ˈwɔː.tə ɪn ðə siːz ænd lɛt ðə bɜːdz ɪn.kɹiːs ɒn ðə ɜːθ]",
-    23: "[ænd ðɛə wɒz ˈiːv.nɪŋ ænd ðɛə wɒz ˈmɔː.nɪŋ ðə fɪfθ deɪ]",
-    24: "[ænd ɡɒd sɛd lɛt ðə lænd pɹəˈdjuːs lɪv.ɪŋ kɹiː.tʃəz əˈkɔː.dɪŋ tuː ðɛə kaɪndz ðə lɑɪv.stɒk ðə kɹiː.tʃəz ðæt moʊv əˈlɒŋ ðə ɡɹaʊnd ænd ðə waɪld a.nɪ.məlz eætʃ əˈkɔː.dɪŋ tuː ɪts kaɪnd ænd ɪt wɒz soʊ]",
-    25: "[ɡɒd meɪd ðə waɪld a.nɪ.məlz əˈkɔː.dɪŋ tuː ðɛə kaɪndz ðə lɑɪv.stɒk əˈkɔː.dɪŋ tuː ðɛə kaɪndz ænd ɔːl ðə kɹiː.tʃəz ðæt moʊv əˈlɒŋ ðə ɡɹaʊnd əˈkɔː.dɪŋ tuː ðɛə kaɪndz ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]",
-    26: "[then ɡɒd sɛd lɛt ʌs meɪk mæn.kaɪnd ɪn aʊə ɪm.ɪdʒ ɪn aʊə laɪk.nəs soʊ ðæt ðeɪ meɪ ɹuːl ˈoʊ.və ðə fɪʃ ɪn ðə siː ænd ðə bɜːdz ɪn ðə skaɪ ˈoʊ.və ðə lɑɪv.stɒk ænd ɔːl ðə waɪld a.nɪ.məlz ænd ˈoʊ.və ɔːl ðə kɹiː.tʃəz ðæt moʊv əˈlɒŋ ðə ɡɹaʊnd]",
-    27: "[soʊ ɡɒd kɹiːˈeɪ.tɪd mæn.kaɪnd ɪn hɪz oʊn ɪm.ɪdʒ ɪn ðə ɪm.ɪdʒ əv ɡɒd hiː kɹiːˈeɪ.tɪd meɪl ænd fiː.meɪl hiː kɹiːˈeɪ.tɪd ðəm]",
-    28: "[ɡɒd blɛst ðəm ænd sɛd tuː ðəm biː fɹuːt.fəl ænd ɪn.kɹiːs ɪn nʌm.bə fɪl ðə ɜːθ ænd sʌb.djuː ɪt ɹuːl ˈoʊ.və ðə fɪʃ ɪn ðə siː ænd ðə bɜːdz ɪn ðə skaɪ ænd ˈoʊ.və ˈɛv.ɹi lɪv.ɪŋ kɹiː.tʃə ðæt moʊvz ɒn ðə ɡɹaʊnd]",
-    29: "[then ɡɒd sɛd I ɡɪv juː ˈɛv.ɹi siːd bɛə.ɹɪŋ plɑːnt ɒn ðə feɪs əv ðə hoʊl ɜːθ ænd ˈɛv.ɹi tɹiː ðæt hæz fɹuːt wɪð siːd ɪn ɪt ðeɪ wɪl biː juːəz fɔː fuːd]",
-    30: "[ænd tuː ɔːl ðə bɪːsts əv ðə ɜːθ ænd ɔːl ðə bɜːdz ɪn ðə skaɪ ænd ɔːl ðə kɹiː.tʃəz ðæt moʊv əˈlɒŋ ðə ɡɹaʊnd ˈɛv.ɹi.θɪŋ ðæt hæz ðə bɹɛθ əv laɪf ɪn ɪt I ɡɪv ˈɛv.ɹi ɡɹiːn plɑːnt fɔː fuːd ænd ɪt wɒz soʊ]",
-    31: "[ɡɒd sɔː ɔːl ðæt hiː hæd meɪd ænd ɪt wɒz vɛɹ.i ɡʊd ænd ðɛə wɒz ˈiːv.nɪŋ ænd ðɛə wɒz ˈmɔː.nɪŋ ðə sɪksθ deɪ]"
+    2: "[naʊ ði ɜːθ wɒz ˈfɔːm.lɪs ænd ˈɛmp.ti, ˈdɑːk.nɪs wɒz ˈəʊ.və ðə ˈsɜː.fɪs əv ðə diːp, ænd ðə ˈspɪɹ.ɪt əv ɡɒd wɒz ˈhɒv.ə.ɹɪŋ ˈəʊ.və ðə ˈwɔː.təz]",
+    3: "[ænd ɡɒd sɛd, lɛt ðɛə biː laɪt, ænd ðɛə wɒz laɪt]",
+    4: "[ænd ɡɒd sɔː ðə laɪt, ðæt ɪt wɒz ɡʊd, ænd ɡɒd dɪˈvaɪ.dɪd ðə laɪt frəm ðə ˈdɑːk.nɪs]",
+    5: "[ænd ɡɒd kɔːld ðə laɪt deɪ, ænd ðə ˈdɑːk.nɪs hiː kɔːld naɪt. ænd ði ˈiːv.nɪŋ ænd ðə ˈmɔː.nɪŋ wɜː ðə fɜːst deɪ]",
+    6: "[ænd ɡɒd sɛd, lɛt ðɛə biː ə ˈfɜː.mə.mənt ɪn ðə mɪdst əv ðə ˈwɔː.təz, ænd lɛt ɪt dɪˈvaɪd ðə ˈwɔː.təz frəm ðə ˈwɔː.təz]",
+    7: "[ænd ɡɒd meɪd ðə ˈfɜː.mə.mənt, ænd dɪˈvaɪ.dɪd ðə ˈwɔː.təz wɪtʃ wɜː ˈʌn.də ðə ˈfɜː.mə.mənt frəm ðə ˈwɔː.təz wɪtʃ wɜː əˈbʌv ðə ˈfɜː.mə.mənt: ænd ɪt wɒz səʊ]",
+    8: "[ænd ɡɒd kɔːld ðə ˈfɜː.mə.mənt ˈhɛv.ən. ænd ði ˈiːv.nɪŋ ænd ðə ˈmɔː.nɪŋ wɜː ðə ˈsɛk.ənd deɪ]",
+    9: "[ænd ɡɒd sɛd, lɛt ðə ˈwɔː.təz ˈʌn.də ðə ˈhɛv.ən biː ˈɡæð.əd təˈɡɛð.ə ʌnˈtuː wʌn pleɪs, ænd lɛt ðə dɹaɪ lænd əˈpɪə: ænd ɪt wɒz səʊ]",
+    10: "[ænd ɡɒd kɔːld ðə dɹaɪ lænd ɜːθ; ænd ðə ˈɡæð.ə.ɹɪŋ təˈɡɛð.ə əv ðə ˈwɔː.təz kɔːld hiː siːz: ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]",
+    11: "[ænd ɡɒd sɛd, lɛt ði ɜːθ bɹɪŋ fɔːθ ɡɹɑːs, ðə hɜːb jiːld.ɪŋ siːd, ænd ðə fɹuːt tɹiː jiːld.ɪŋ fɹuːt ˈæf.tə hɪz kaɪnd, huːz siːd ɪz ɪn ɪtˈsɛlf, ʌpˈɒn ði ɜːθ: ænd ɪt wɒz səʊ]",
+    12: "[ænd ði ɜːθ bɹɔːt fɔːθ ɡɹɑːs, ænd hɜːb jiːld.ɪŋ siːd ˈæf.tə hɪz kaɪnd, ænd ðə tɹiː jiːld.ɪŋ fɹuːt, huːz siːd wɒz ɪn ɪtˈsɛlf, ˈæf.tə hɪz kaɪnd: ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]",
+    13: "[ænd ði ˈiːv.nɪŋ ænd ðə ˈmɔː.nɪŋ wɜː ðə θɜːd deɪ]",
+    14: "[ænd ɡɒd sɛd, lɛt ðɛə biː laɪts ɪn ðə ˈfɜː.mə.mənt əv ðə ˈhɛv.ən tə dɪˈvaɪd ðə deɪ frəm ðə naɪt; ænd lɛt ðɛm biː fɔː saɪnz, ænd fɔː ˈsiː.zənz, ænd fɔː deɪz, ænd jɪəz]",
+    15: "[ænd lɛt ðɛm biː fɔː laɪts ɪn ðə ˈfɜː.mə.mənt əv ðə ˈhɛv.ən tə ɡɪv laɪt ʌpˈɒn ði ɜːθ: ænd ɪt wɒz səʊ]",
+    16: "[ænd ɡɒd meɪd tuː ɡɹeɪt laɪts; ðə ɡɹeɪ.tə laɪt tə ɹuːl ðə deɪ, ænd ðə ˈlɛs.ə laɪt tə ɹuːl ðə naɪt: hiː meɪd ðə stɑːz ɔːl.səʊ]",
+    17: "[ænd ɡɒd sɛt ðɛm ɪn ðə ˈfɜː.mə.mənt əv ðə ˈhɛv.ən tə ɡɪv laɪt ʌpˈɒn ði ɜːθ]",
+    18: "[ænd tə ɹuːl ˈəʊ.və ðə deɪ ænd ˈəʊ.və ðə naɪt, ænd tə dɪˈvaɪd ðə laɪt frəm ðə ˈdɑːk.nɪs: ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]",
+    19: "[ænd ði ˈiːv.nɪŋ ænd ðə ˈmɔː.nɪŋ wɜː ðə fɔːθ deɪ]",
+    20: "[ænd ɡɒd sɛd, lɛt ðə ˈwɔː.təz bɹɪŋ fɔːθ əˈbʌn.dənt.li ðə ˈmoʊ.vɪŋ ˈkɹiː.tʃə ðæt hæθ laɪf, ænd faʊl ðæt meɪ flaɪ əˈbʌv ði ɜːθ ɪn ði ˈəʊ.pən ˈfɜː.mə.mənt əv ˈhɛv.ən]",
+    21: "[ænd ɡɒd kɹiːˈeɪ.tɪd ɡɹeɪt wheɪlz, ænd ˈɛv.ɹi ˈlɪv.ɪŋ ˈkɹiː.tʃə ðæt ˈmoʊ.vəθ, wɪtʃ ðə ˈwɔː.təz bɹɔːt fɔːθ əˈbʌn.dənt.li, ˈæf.tə ðɛə kaɪnd, ænd ˈɛv.ɹi ˈwɪŋ.ɪd faʊl ˈæf.tə hɪz kaɪnd: ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]",
+    22: "[ænd ɡɒd blɛst ðɛm, ˈseɪ.ɪŋ, biː fɹuːt.fʊl, ænd ˈmʌl.tɪ.plaɪ, ænd fɪl ðə ˈwɔː.təz ɪn ðə siːz, ænd lɛt faʊl ˈmʌl.tɪ.plaɪ ɪn ði ɜːθ]",
+    23: "[ænd ði ˈiːv.nɪŋ ænd ðə ˈmɔː.nɪŋ wɜː ðə fɪfθ deɪ]",
+    24: "[ænd ɡɒd sɛd, lɛt ði ɜːθ bɹɪŋ fɔːθ ðə ˈlɪv.ɪŋ ˈkɹiː.tʃə ˈæf.tə hɪz kaɪnd, ˈkæt.əl, ænd ˈkɹiː.pɪŋ θɪŋ, ænd biːst əv ði ɜːθ ˈæf.tə hɪz kaɪnd: ænd ɪt wɒz səʊ]",
+    25: "[ænd ɡɒd meɪd ðə biːst əv ði ɜːθ ˈæf.tə hɪz kaɪnd, ænd ˈkæt.əl ˈæf.tə ðɛə kaɪnd, ænd ˈɛv.ɹi θɪŋ ðæt ˈkɹiː.pəθ ʌpˈɒn ði ɜːθ ˈæf.tə hɪz kaɪnd: ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]",
+    26: "[ænd ɡɒd sɛd, lɛt ʌs meɪk mæn ɪn ˈaʊ.ə ˈɪm.ɪdʒ, ˈæf.tə ˈaʊ.ə ˈlaɪk.nɪs: ænd lɛt ðɛm hæv dəˈmɪn.jən ˈəʊ.və ðə fɪʃ əv ðə siː, ænd ˈəʊ.və ðə faʊl əv ðə ˈhɛv.ən, ænd ˈəʊ.və ðə ˈkæt.əl, ænd ˈəʊ.və ɔːl ði ɜːθ, ænd ˈəʊ.və ˈɛv.ɹi ˈkɹiː.pɪŋ θɪŋ ðæt ˈkɹiː.pəθ ʌpˈɒn ði ɜːθ]",
+    27: "[səʊ ɡɒd kɹiːˈeɪ.tɪd mæn ɪn hɪz ˈoʊn ˈɪm.ɪdʒ, ɪn ðə ˈɪm.ɪdʒ əv ɡɒd kɹiːˈeɪ.tɪd hiː hɪm; meɪl ænd ˈfiː.meɪl kɹiːˈeɪ.tɪd hiː ðɛm]",
+    28: "[ænd ɡɒd blɛst ðɛm, ænd ɡɒd sɛd ʌnˈtuː ðɛm, biː fɹuːt.fʊl, ænd ˈmʌl.tɪ.plaɪ, ænd rɪˈplɛn.ɪʃ ði ɜːθ, ænd sʌbˈdjuː ɪt: ænd hæv dəˈmɪn.jən ˈəʊ.və ðə fɪʃ əv ðə siː, ænd ˈəʊ.və ðə faʊl əv ðə ˈhɛv.ən, ænd ˈəʊ.və ˈɛv.ɹi ˈlɪv.ɪŋ θɪŋ ðæt ˈmoʊ.vəθ ʌpˈɒn ði ɜːθ]",
+    29: "[ænd ɡɒd sɛd, bɪˈhəʊld, aɪ hæv ˈɡɪv.ən juː ˈɛv.ɹi hɜːb ˈbeə.ɹɪŋ siːd, wɪtʃ ɪz ʌpˈɒn ðə feɪs əv ɔːl ði ɜːθ, ænd ˈɛv.ɹi tɹiː, ɪn ðə wɪtʃ ɪz ðə fɹuːt əv ə tɹiː jiːld.ɪŋ siːd; tə juː ɪt ʃæl biː fɔː miːt]",
+    30: "[ænd tə ˈɛv.ɹi biːst əv ði ɜːθ, ænd tə ˈɛv.ɹi faʊl əv ðə ˈhɛv.ən, ænd tə ˈɛv.ɹi θɪŋ ðæt ˈkɹiː.pəθ ʌpˈɒn ði ɜːθ, wɛə.rɪn ðɛə ɹɪz laɪf, aɪ hæv ˈɡɪv.ən ˈɛv.ɹi ɡɹiːn hɜːb fɔː miːt: ænd ɪt wɒz səʊ]",
+    31: "[ænd ɡɒd sɔː ˈɛv.ɹi θɪŋ ðæt hiː hæd meɪd, ænd, bɪˈhəʊld, ɪt wɒz vɛɹ.i ɡʊd. ænd ði ˈiːv.nɪŋ ænd ðə ˈmɔː.nɪŋ wɜː ðə sɪksθ deɪ]"
   };
 
   frIpaMap: Record<number, string> = {
     1: "[o kɔ.mɑ̃s.mɑ̃, djø kʁe.a le sjø e la tɛʁ]",
-    2: "[la tɛʁ etɛ ɛ̃.fɔʁm e vid; il i avɛ de te.nɛbʁ a la syʁ.fas də l‿a.bim, e l‿ɛs.pʁi də djø sə mu.vɛ o.dy.sy de z‿o]",
+    2: "[la tɛʁ etɛ ɛ̃.fɔʁm e vid; il i avɛ de te.nɛbʁ a la syʁ.fas də l‿a.bim, e l‿ɛs.pʁi də djø sə mu.vɛ o.də.sy de z‿o]",
     3: "[djø di: kə la ly.mjɛʁ swa! e la ly.mjɛʁ fy]",
     4: "[djø vi kə la ly.mjɛʁ etɛ bɔn; e djø se.pa.ʁa la ly.mjɛʁ d‿avɛk le te.nɛbʁ]",
     5: "[djø a.pə.la la ly.mjɛʁ ʒuʁ, e il a.pə.la le te.nɛbʁ nyi. ɛ̃.si, il i y œ̃ swaʁ, e il i y œ̃ ma.tɛ̃: sə fy lə pʁə.mje ʒuʁ]",
-    6: "[djø di: qu'il j‿e.y yne ɛ̃.pʁɛs.sjɔ̃ ɑ̃.tʁə le z‿o, e qu'ɛl sə.pa.ʁə le z‿o d‿avɛk le z‿o]",
-    7: "[e djø fi l‿ɛ̃.pʁɛs.sjɔ̃, e il se.pa.ʁa le z‿o ki sɔ̃ t‿o.də.su də l‿ɛ̃.pʁɛs.sjɔ̃ d‿avɛk le z‿o ki sɔ̃ t‿o.dy.sy də l‿ɛ̃.pʁɛs.sjɔ̃. e sə fy a.ĩ]",
-    8: "[djø a.pə.la l‿ɛ̃.pʁɛs.sjɔ̃ sjø. ɛ̃.si, il i y œ̃ swaʁ, e il i y œ̃ ma.tɛ̃: sə fy lə də.zjɛm ʒuʁ]",
-    9: "[djø di: kə le z‿o ki sɔ̃ o.də.su dy sjø sə ʁa.sɑ̃bl ɑ̃ œ̃ sœl ly, e kə l‿e.lɛ.mɑ̃ sɛk pa.ʁɛs. e sə fy a.ĩ]",
-    10: "[djø a.pə.la l‿e.lɛ.mɑ̃ sɛk tɛʁ, e il a.pə.la l‿a.sɑ̃.blə.mɑ̃ de z‿o mɛʁ. djø vi kə c‿etɛ bɔ̃]",
-    11: "[pwi djø di: kə la tɛʁ pʁo.dɥiz də la vaʁv vɛʁt, de z‿ɛʁb pɔʁ.tɑ̃ də la sə.mɑ̃s, de z‿aʁbʁ fʁyi.tje pɔʁ.tɑ̃ dy fʁyi se.lɔ̃ lœʁ ɛs.pɛs e e.jɑ̃ ɑ̃ e.y lœʁ sə.mɑ̃s syʁ la tɛʁ. e sə fy a.ĩ]",
-    12: "[la tɛʁ pʁo.dɥi.zi də la vaʁv vɛʁt, de z‿ɛʁb pɔʁ.tɑ̃ də la sə.mɑ̃s se.lɔ̃ lœʁ ɛs.pɛs, e de z‿aʁbʁ pɔʁ.tɑ̃ dy fʁyi e e.jɑ̃ ɑ̃ e.y lœʁ sə.mɑ̃s se.lɔ̃ lœʁ ɛs.pɛs. djø vi kə c‿etɛ bɔ̃]",
+    6: "[djø di: qu'il y ait une étendue entre les eaux, et qu'elle sépare les eaux d'avec les eaux]",
+    7: "[et djø fit l'étendue, et il sépara les eaux qui sont au-dessous de l'étendue d'avec les eaux qui sont au-dessus de l'étendue. et cela fut ainsi]",
+    8: "[djø a.pə.la l'étendue ciel. ainsi, il y eut un soir, et il y eut un matin: ce fut le second jour]",
+    9: "[djø di: que les eaux qui sont au-dessous du ciel se rassemblent en un seul lieu, et que le sec paraisse. et cela fut ainsi]",
+    10: "[djø a.pə.la le sec terre, et il appela l'amas des eaux mers. djø vit que cela était bon]",
+    11: "[djø di: que la terre produise de la verdure, de l'herbe portant de la semence, des arbres fruitiers donnant du fruit selon leur espèce et ayant en eux leur semence sur la terre. et cela fut ainsi]",
+    12: "[la tɛʁ pʁɔ.dɥi.zi də la vɛʁ.dyʁ, də l'herbe portant de la semence selon son espèce, et des arbres donnant du fruit et ayant en eux leur semence selon leur espèce. djø vit que cela était bon]",
     13: "[ɛ̃.si, il i y œ̃ swaʁ, e il i y œ̃ ma.tɛ̃: sə fy lə tʁwa.zjɛm ʒuʁ]",
-    14: "[djø di: qu'il j‿e.y de ly.mi.nɛʁ ɑ̃ l‿ɛ̃.pʁɛs.sjɔ̃ dy sjø, pɔʁ sə.pa.ʁe lə ʒuʁ d‿avɛk la nyi; kə ce swa de siɲ pɔʁ le tɑ̃, le ʒuʁ e le z‿a.ne]",
-    15: "[e qu'il se.ʁv də ly.mi.nɛʁ ɑ̃ l‿ɛ̃.pʁɛs.sjɔ̃ dy sjø pɔʁ e.kla.ʁe la tɛʁ. e sə fy a.ĩ]",
-    16: "[djø fi le də ɡʁɑ̃ ly.mi.nɛʁ, lə ɡʁɑ̃ ly.mi.nɛʁ pɔʁ pʁe.si.de au ʒuʁ, e lə pə.ti ly.mi.nɛʁ pɔʁ pʁe.si.de a la nyi; il fi aus.si le z‿e.twal]",
-    17: "[djø le pla.sa ɑ̃ l‿ɛ̃.pʁɛs.sjɔ̃ dy sjø, pɔʁ e.kla.ʁe la tɛʁ]",
-    18: "[pɔʁ pʁe.si.de au ʒuʁ e a la nyi, e pɔʁ sə.pa.ʁe la ly.mjɛʁ d‿avɛk le te.nɛbʁ. djø vi kə c‿etɛ bɔ̃]",
+    14: "[djø di: qu'il y ait des luminaires dans l'étendue du ciel, pour séparer le jour d'avec la nuit; que ce soient des signes pour marquer les époques, les jours et les années]",
+    15: "[et qu'ils servent de luminaires dans l'étendue du ciel, pour éclairer la terre. et cela fut ainsi]",
+    16: "[djø fit les deux grands luminaires, le plus grand luminaire pour présider au jour, et le plus petit luminaire pour présider à la nuit; il fit aussi les étoiles]",
+    17: "[djø les plaça dans l'étendue du ciel, pour éclairer la terre]",
+    18: "[pour présider au jour et à la nuit, et pour séparer la lumière d'avec les ténèbres. djø vit que cela était bon]",
     19: "[ɛ̃.si, il i y œ̃ swaʁ, e il i y œ̃ ma.tɛ̃: sə fy lə ka.tʁi.jɛm ʒuʁ]",
-    20: "[djø di: kə le z‿o pʁo.dɥiz ɑ̃ a.bɔ̃.dɑ̃s de z‿a.ni.mo vi.vɑ̃, e kə de z‿o.zo vol au-də.sy də la tɛʁ vers l‿ɛ̃.pʁɛs.sjɔ̃ dy sjø]",
-    21: "[djø kʁe.a le ɡʁɑ̃ po.i.sɔ̃ e tous le z‿e.tʁə vi.vɑ̃ ki mu.v e ki pe.pl le z‿o se.lɔ̃ lœʁ ɛs.pɛs; il kʁe.a aus.si tous le z‿o.zo e.le se.lɔ̃ lœʁ ɛs.pɛs. djø vi kə c‿etɛ bɔ̃]",
-    22: "[djø le be.ni, ɑ̃ di.sɑ̃: so.je fe.kɔ̃, myl.ti.pli.je, e ʁɛm.pli.se le z‿o de mɛʁ; e kə le z‿o.zo myl.ti.pli syʁ la tɛʁ]",
+    20: "[djø di: que les eaux produisent en abondance des animaux vivants, et que des oiseaux volent sur la terre vers l'étendue du ciel]",
+    21: "[djø kʁe.a les grands poissons et tous les êtres vivants qui se meuvent et que les eaux produisirent en abondance selon leurs espèces; il créa aussi tout oiseau ailé selon son espèce. djø vit que cela était bon]",
+    22: "[djø les bénit, en disant: soyez féconds, multipliez, et remplissez les eaux des mers; et que les oiseaux multiplient sur la terre]",
     23: "[ɛ̃.si, il i y œ̃ swaʁ, e il i y œ̃ ma.tɛ̃: sə fy lə sɛ̃.kjɛm ʒuʁ]",
-    24: "[djø di: kə la tɛʁ pʁo.dɥiz de z‿e.tʁə vi.vɑ̃ se.lɔ̃ lœʁ ɛs.pɛs, dy bɛ.taj, de ʁɛp.til, e de z‿a.ni.mo ter.ɛstʁ se.lɔ̃ lœʁ ɛs.pɛs. e sə fy a.ĩ]",
-    25: "[djø fi le z‿a.ni.mo ter.ɛstʁ se.lɔ̃ lœʁ ɛs.pɛs, lə bɛ.taj se.lɔ̃ sɔ̃ n‿ɛs.pɛs, e tous le ʁɛp.til də la tɛʁ se.lɔ̃ lœʁ ɛs.pɛs. djø vi kə c‿etɛ bɔ̃]",
-    26: "[pwi djø di: fa.sɔ̃ l‿ɔm a no.tʁə i.maʒ, se.lɔ̃ no.tʁə ʁɛs.ɑ̃.blɑ̃s, e qu'il do.min syʁ le po.i.sɔ̃ də la mɛʁ, syʁ le z‿o.zo dy sjø, syʁ lə bɛ.taj, syʁ tou.tə la tɛʁ, e syʁ tous le ʁɛp.til ki ʁɑ̃p syʁ la tɛʁ]",
-    27: "[djø kʁe.a l‿ɔm a sɔ̃ n‿i.maʒ, il lə kʁe.a a l‿i.maʒ də djø, il kʁe.a l‿ɔm e la fam]",
-    28: "[djø le be.ni, e djø lœʁ di: so.je fe.kɔ̃, myl.ti.pli.je, ʁɛm.pli.se la tɛʁ, e l‿a.sy.ʒɛ.ti.se; e do.mi.ne syʁ le po.i.sɔ̃ də la mɛʁ, syʁ le z‿o.zo dy sjø, e syʁ tout a.ni.mal ki mu.v syʁ la tɛʁ]",
-    29: "[e djø di: vo.i.si, ʒə vu dɔn tou.tə eʁb pɔʁ.tɑ̃ də la sə.mɑ̃s e ki est a la syʁ.fas də tou.tə la tɛʁ, e tout aʁbʁ e.jɑ̃ ɑ̃ lui dy fʁyi d‿aʁbʁ e pɔʁ.tɑ̃ də la sə.mɑ̃s: ce sə.ʁa vo.tʁə ny.tʁi.tyʁ]",
-    30: "[e a tout a.ni.mal də la tɛʁ, a tout o.zo dy sjø, e a tout ce ki ʁɑ̃p syʁ la tɛʁ, e.jɑ̃ ɑ̃ soi œ̃ sɔwf də vi, ʒə dɔn tou.tə eʁb vɛʁt pɔʁ ny.tʁi.tyʁ. e sə fy a.ĩ]",
+    24: "[djø di: que la terre produise des êtres vivants selon leur espèce, du bétail, des reptiles et des animaux terrestres selon leur espèce. et cela fut ainsi]",
+    25: "[djø fit les animaux terrestres selon leur espèce, le bétail selon son espèce, et tous les reptiles du sol selon leur espèce. djø vit que cela était bon]",
+    26: "[djø di: faisons l'homme à notre image, selon notre ressemblance, et qu'il domine sur les poissons de la mer, sur les oiseaux du ciel, sur le bétail, sur toute la terre, et sur tous les reptiles qui rampent sur la terre]",
+    27: "[djø kʁe.a l'homme à son image, il le créa à l'image de djø, il créa l'homme et la femme]",
+    28: "[djø les bénit, et djø leur dit: soyez féconds, multipliez, remplissez la terre, et l'assujettissez; et dominez sur les poissons de la mer, sur les oiseaux du ciel, et sur tout animal qui se meut sur la terre]",
+    29: "[djø di: voici, je vous donne toute herbe portant de la semence e qui est à la surface de toute la terre, et tout arbre ayant en lui du fruit d'arbre e portant de la semence: ce sera votre nourriture]",
+    30: "[et à tout animal de la terre, à tout oiseau du ciel, et à tout ce qui se meut sur la terre, ayant en soi souffle de vie, je donne toute herbe verte pour nourriture. et cela fut ainsi]",
     31: "[djø vi tout ce k‿il a.vɛ fai; e vo.i.si, c‿etɛ tʁɛ bɔ̃. ɛ̃.si, il i y œ̃ swaʁ, e il i y œ̃ ma.tɛ̃: sə fy lə si.zi.jɛm ʒuʁ]"
   };
 
@@ -555,13 +621,14 @@ export class WordModalComponent {
     const clean = rawWord.replace(/[.,;!?:""''「」。（）]/g, '').trim();
     const punct = rawWord.substring(clean.length);
 
+    // KANJI_DICT with precise okurigana-aware furigana readings
     const KANJI_DICT: Record<string, string> = {
-      '初': 'はじめ', '神': 'かみ', '天': 'てん', '地': 'ち', '創': 'そう', '造': 'ぞう',
+      '初': 'はじ', '神': 'かみ', '天': 'てん', '地': 'ち', '創': 'そう', '造': 'つく',
       '形': 'かたち', '何': 'なに', '大': 'おお', '水': 'みず', '上': 'うえ', '霊': 'れい',
-      '動': 'うご', '仰': 'おお', '光': 'ひかり', '良': 'よ', '見': 'み', '分': '分け',
+      '動': 'うご', '仰': 'おお', '光': 'ひかり', '良': 'よ', '見': 'み', '分': 'わ',
       '昼': 'ひる', '名': 'な', '夜': 'よる', '夕': 'ゆう', '朝': 'あさ', '日': 'にち',
       '空': 'ぞら', '間': 'あいだ', '下': 'した', '一': 'いっ', '所': 'しょ', '集': 'あつ',
-      '現': 'あらわ', '陸': 'りく', '海': 'うみ', '植': 'しょく', '物': 'ぶつ', '種': 'たね',
+      '現': 'あらわ', '陸': 'りく', '海': 'うみ', '植': 'しょく', '物': 'もの', '種': 'たね',
       '生': 'しょう', '草': 'くさ', '実': 'み', '結': 'むす', '果': 'か', '樹': 'じゅ',
       '類': 'るい', '木': 'き', '年': 'とし', '照': 'てら', '二': 'ふた', '司': 'つかさ',
       '小': 'ちい', '星': 'ほし', '置': 'お', '群': 'むれ', '鳥': 'とり', '飛': 'と',
@@ -571,9 +638,48 @@ export class WordModalComponent {
       '常': 'じょう', '私': 'わたし', '言': 'い', '面': 'おもて'
     };
 
+    const COMPOUND_DICT: Record<string, [string, string][]> = {
+      '第一日': [['第', 'だい'], ['一', 'いち'], ['日', 'にち']],
+      '第二日': [['第', 'だい'], ['二', 'に'], ['日', 'にち']],
+      '第三日': [['第', 'だい'], ['三', 'さん'], ['日', 'にち']],
+      '第四日': [['第', 'だい'], ['四', 'よん'], ['日', 'にち']],
+      '第五日': [['第', 'だい'], ['五', 'ご'], ['日', 'にち']],
+      '第六日': [['第', 'だい'], ['六', 'ろく'], ['日', 'にち']],
+      '創造': [['創', 'そう'], ['造', 'ぞう']],
+      '大空': [['大', 'おお'], ['空', 'ぞら']],
+      '一所': [['一', 'いっ'], ['所', 'しょ']],
+      '植物': [['植', 'しょく'], ['物', 'ぶつ']],
+      '果樹': [['果', 'か'], ['樹', 'じゅ']],
+      '種類': [['種', 'しゅ'], ['類', 'るい']],
+      '季節': [['季', 'き'], ['節', 'せつ']],
+      '祝福': [['祝', 'しゅく'], ['福', 'ふく']],
+      '家畜': [['家', 'か'], ['畜', 'ちく']],
+      'ご自身': [['ご', ''], ['自', 'じ'], ['身', 'しん']],
+      '全体': [['全', 'ぜん'], ['体', 'たい']],
+      '食物': [['食', 'しょく'], ['物', 'もつ']],
+      '全地': [['全', 'ぜん'], ['地', 'ち']],
+      '非常': [['非', 'ひ'], ['常', 'じょう']],
+      '大水': [['大', 'おお'], ['水', 'みず']],
+      '男と女': [['男', 'おとこ'], ['と', ''], ['女', 'おんな']]
+    };
+
     const segments: { text: string; furigana: string; isKanji: boolean }[] = [];
     let i = 0;
     while (i < clean.length) {
+      let foundComp = false;
+      for (const comp in COMPOUND_DICT) {
+        if (clean.substring(i).startsWith(comp)) {
+          for (const [ch, f] of COMPOUND_DICT[comp]) {
+            const isK = /[一-龯]/.test(ch);
+            segments.push({ text: ch, furigana: isK ? f : '', isKanji: isK });
+          }
+          i += comp.length;
+          foundComp = true;
+          break;
+        }
+      }
+      if (foundComp) continue;
+
       const ch = clean[i];
       if (/[一-龯]/.test(ch)) {
         const f = KANJI_DICT[ch] || '';

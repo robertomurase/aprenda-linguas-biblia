@@ -31,6 +31,7 @@ export class AppStateService {
   showRomaji = signal<boolean>(true);
   showFurigana = signal<boolean>(true);
   highlightSaved = signal<boolean>(true);
+  playbackSpeed = signal<number>(1.0);
 
   activeTab = signal<'reader' | 'vocabulary' | 'settings'>('reader');
   activeWordModal = signal<{ token: WordToken; lang: SupportedLanguage; verse?: Verse } | null>(null);
@@ -106,6 +107,12 @@ export class AppStateService {
         this.isLoading.set(false);
       }
     });
+  }
+
+  
+  setPlaybackSpeed(speed: number | string): void {
+    this.playbackSpeed.set(Number(speed));
+    this.saveToStorage();
   }
 
   setSelectedPassage(passageId: string): void {
@@ -238,6 +245,7 @@ export class AppStateService {
       localStorage.setItem('biblia_viewMode', this.viewMode());
       localStorage.setItem('biblia_showRomaji', JSON.stringify(this.showRomaji()));
       localStorage.setItem('biblia_showFurigana', JSON.stringify(this.showFurigana()));
+      localStorage.setItem('biblia_playbackSpeed', JSON.stringify(this.playbackSpeed()));
     } catch (e) {}
   }
 
@@ -258,6 +266,8 @@ export class AppStateService {
       if (sr !== null) this.showRomaji.set(JSON.parse(sr));
       const sf = localStorage.getItem('biblia_showFurigana');
       if (sf !== null) this.showFurigana.set(JSON.parse(sf));
+      const ps = localStorage.getItem('biblia_playbackSpeed');
+      if (ps !== null) this.playbackSpeed.set(JSON.parse(ps));
     } catch (e) {}
   }
 }
