@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AppStateService } from '../../../../core/services/app-state.service';
 import { SpeechService } from '../../../../core/services/speech.service';
 
-import { Verse, SupportedLanguage, VerseTranslation } from '../../../../core/models/bible.model';
+import { Verse, WordToken, SupportedLanguage, VerseTranslation } from '../../../../core/models/bible.model';
 
 @Component({
   selector: 'app-reader-page',
@@ -115,13 +115,13 @@ import { Verse, SupportedLanguage, VerseTranslation } from '../../../../core/mod
         <p class="banner-desc">{{ p.description }}</p>
       </div>
 
-      <!-- VERSES LIST RENDERING FULL VERSES + PRONUNCIATION DIRECTLY BELOW -->
+      <!-- VERSES LIST RENDERING -->
       <div class="verses-list">
         <div *ngFor="let verse of filteredVerses()" class="verse-card" (click)="onVerseClick(verse, appState.studyLang())" [class.completed]="appState.isVerseCompleted(verse.id)">
           
           <div class="verse-header">
             <span class="verse-num">Versículo {{ verse.verseNumber }}</span>
-            <button class="btn-check" (click)="appState.toggleVerseCompleted(verse.id)">
+            <button class="btn-check" (click)="$event.stopPropagation(); appState.toggleVerseCompleted(verse.id)">
               {{ appState.isVerseCompleted(verse.id) ? '✓ Concluído' : 'Marcar como Lido' }}
             </button>
           </div>
@@ -157,7 +157,7 @@ import { Verse, SupportedLanguage, VerseTranslation } from '../../../../core/mod
         </div>
       </div>
 
-      <!-- TEMPLATE REUSÁVEL: VERSE FULL TEXT + PRONUNCIATION DIRECTLY BELOW -->
+      <!-- TEMPLATE REUSÁVEL DE BLUTOS DE VERSÍCULO -->
       <ng-template #verseBlock let-verse="verse" let-lang="lang">
         <div class="lang-block">
           
@@ -165,39 +165,41 @@ import { Verse, SupportedLanguage, VerseTranslation } from '../../../../core/mod
             <span class="badge-lang" [ngClass]="'lang-' + lang">
               {{ getLangCodeLabel(lang) }}
             </span>
-            <button class="btn-speak-sm" (click)="speak(getVerseText(verse, lang), lang)">
+            <button class="btn-speak-sm" (click)="$event.stopPropagation(); speak(getVerseText(verse, lang), lang)">
               🔊 Ouvir
             </button>
           </div>
 
-          <!-- FULL VERSE SENTENCE TEXT -->
-          <div class="verse-full-text" [attr.lang]="lang">
-            {{ getVerseText(verse, lang) }}
-          </div>
-
-          <!-- PRONUNCIATION / TRANSLITERATION DIRECTLY BELOW -->
-          <div class="verse-pronunciation-card">
-            
-            <!-- JAPANESE (JA) PRONUNCIATION (ROMAJI + KANA) -->
-            <ng-container *ngIf="lang === 'ja'">
-              <div *ngIf="appState.showRomaji()" class="pron-row romaji-row">
-                <span class="pron-tag tag-romaji">Romaji</span>
-                <span class="pron-val">{{ getVerseRomaji(verse) }}</span>
-              </div>
-              <div *ngIf="appState.showFurigana()" class="pron-row kana-row">
-                <span class="pron-tag tag-kana">Hiragana</span>
-                <span class="pron-val kana-val">{{ getVerseKana(verse) }}</span>
+          <!-- JAPANESE RENDERING: FURIGANA ON TOP OF KANJI, ROMAJI DIRECTLY BELOW KANJI -->
+          <div *ngIf="lang === 'ja'" class="ja-verse-words-container">
+            <ng-container *ngFor="let t of getVerseTokens(verse, 'ja')">
+              <div class="ja-word-box">
+                <div class="ja-kanji-row">
+                  <ng-container *ngFor="let seg of getJapaneseSegments(t.rawWord)">
+                    <ruby *ngIf="seg.isKanji && appState.showFurigana(); else plainSeg">
+                      {{ seg.text }}<rt>{{ seg.furigana }}</rt>
+                    </ruby>
+                    <ng-template #plainSeg>{{ seg.text }}</ng-template>
+                  </ng-container>
+                </div>
+                <div *ngIf="appState.showRomaji() && t.romajiReading" class="ja-romaji-below">
+                  {{ t.romajiReading }}
+                </div>
               </div>
             </ng-container>
+          </div>
 
-            <!-- PORTUGUÊS, INGLÊS, FRANCÊS (IPA / PHONETIC PRONUNCIATION) -->
-            <ng-container *ngIf="lang !== 'ja'">
+          <!-- OTHER LANGUAGES: FULL TEXT SENTENCE WITH PHONETIC PRONUNCIATION BELOW -->
+          <div *ngIf="lang !== 'ja'" class="verse-non-ja-container">
+            <div class="verse-full-text" [attr.lang]="lang">
+              {{ getVerseText(verse, lang) }}
+            </div>
+            <div class="verse-pronunciation-card">
               <div class="pron-row phonetic-row">
                 <span class="pron-tag tag-ipa">Pronúncia</span>
                 <span class="pron-val ipa-val">{{ getVersePhonetic(verse, lang) }}</span>
               </div>
-            </ng-container>
-
+            </div>
           </div>
 
         </div>
@@ -429,6 +431,12 @@ import { Verse, SupportedLanguage, VerseTranslation } from '../../../../core/mod
       border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .verse-card:hover {
+      border-color: #f97316;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.08);
     }
     .verse-card.completed {
       border-left: 4px solid #22c55e;
@@ -495,7 +503,66 @@ import { Verse, SupportedLanguage, VerseTranslation } from '../../../../core/mod
     }
     .btn-speak-sm:hover { background: #e2e8f0; }
 
-    /* FULL VERSE TYPOGRAPHY */
+    /* JAPANESE WORDS INLINE CONTAINER WITH FURIGANA ON TOP & ROMAJI BELOW */
+    .ja-verse-words-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.4rem 0.35rem;
+      line-height: 1.3;
+    }
+
+    .ja-word-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.15rem 0.25rem;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .ja-word-box:hover {
+      background: #fef3c7;
+    }
+
+    .ja-kanji-row {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: flex-end;
+    }
+
+    ruby {
+      display: inline-flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      line-height: 1;
+    }
+
+    rt {
+      font-size: 0.65rem;
+      color: #92400e;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .ja-romaji-below {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #2563eb;
+      line-height: 1.1;
+      margin-top: 3px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* NON-JAPANESE FULL VERSE TYPOGRAPHY */
+    .verse-non-ja-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
     .verse-full-text {
       font-size: 1.05rem;
       font-weight: 600;
@@ -504,16 +571,14 @@ import { Verse, SupportedLanguage, VerseTranslation } from '../../../../core/mod
       word-break: break-word;
     }
 
-    /* PRONUNCIATION CARD DIRECTLY BELOW VERSE TEXT */
     .verse-pronunciation-card {
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 0.6rem 0.85rem;
+      padding: 0.5rem 0.75rem;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
-      margin-top: 0.25rem;
     }
 
     .pron-row {
@@ -532,18 +597,12 @@ import { Verse, SupportedLanguage, VerseTranslation } from '../../../../core/mod
       white-space: nowrap;
       margin-top: 0.1rem;
     }
-    .tag-romaji { background: #dbeafe; color: #1e40af; }
-    .tag-kana { background: #fef3c7; color: #92400e; }
     .tag-ipa { background: #f1f5f9; color: #334155; }
 
     .pron-val {
       font-size: 0.88rem;
       font-weight: 600;
-      color: #2563eb;
       line-height: 1.45;
-    }
-    .kana-val {
-      color: #b45309;
     }
     .ipa-val {
       color: #334155;
@@ -566,134 +625,6 @@ export class ReaderPageComponent {
   get passages() { return this.appState.passages(); }
   searchQuery = '';
   filterMode = signal<'all' | 'unread' | 'completed'>('all');
-
-  // Complete verse-level Romaji and Kana reading map for Japanese (Genesis 1:1-31)
-  jaVerseMap: Record<number, { romaji: string; kana: string }> = {
-  "1": {
-    "romaji": "Hajime ni Kami wa Ten to Chi wo sōzō shita.",
-    "kana": "はじめに かみは てんと ちを そうぞうした。"
-  },
-  "2": {
-    "romaji": "Chi wa katachi ga naku, nani mo nakatta. Yami ga ōmizu no ue ni ari, Kami no rei ga mizu no ue wo ugokite ita.",
-    "kana": "ちは かたちがなく、なにもなかった。やみが おおみずの うえに あり、かみの れいが みずの うえを うごいていた。"
-  },
-  "3": {
-    "romaji": "Kami wa ōserareta. \"Hikari ga are.\" Suruto hikari ga atta.",
-    "kana": "かみは おおせられた。「ひかりが あれ。」すると ひかりが あった。"
-  },
-  "4": {
-    "romaji": "Kami wa hikari wo yoshi to mirareta. Kami wa hikari to yami wo wakerareta.",
-    "kana": "かみは ひかりを よしと みられた。かみは ひかりと やみを わけられた。"
-  },
-  "5": {
-    "romaji": "Kami wa hikari wo hiru to naduke, yami wo yoru to nadukerareta. Yū ga ari, asa ga atta. Dai-ichi nichi.",
-    "kana": "かみは ひかりを ひると なづけ、やみを よると なづけられた。ゆうが あり、あさが あった。だいいちにち。"
-  },
-  "6": {
-    "romaji": "Kami wa ōserareta. \"Ōzora ga mizu no aida wo tsukuri, mizu to mizu to wo wakeyo.\"",
-    "kana": "かみは おおせられた。「おおぞらが みずの あいだを つくり、みずと みずとを わけよ。」"
-  },
-  "7": {
-    "romaji": "Kami wa ōzora wo tsukuri, ōzora no shita no mizu to, ōzora no ue no mizu to wo wakerareta. Sono yō ni natta.",
-    "kana": "かみは おおぞらを つくり、おおぞらの したの みずと、おおぞらの うえの みずとを わけられた。そのようになった。"
-  },
-  "8": {
-    "romaji": "Kami wa ōzora wo Ten to nadukerareta. Yū ga ari, asa ga atta. Dai-ni nichi.",
-    "kana": "かみは おおぞらを てんと なづけられた。ゆうが あり、あさが あった。だいににち。"
-  },
-  "9": {
-    "romaji": "Kami wa ōserareta. \"Ten no shita no mizu ga issho ni atsumari, kawaita chi ga arawareyo.\" Sono yō ni natta.",
-    "kana": "かみは おおせられた。「てんの したの みずが いっしょに あつまり、かわいた ちは あらわれよ。」そのようになった。"
-  },
-  "10": {
-    "romaji": "Kami wa kawaita chi wo Riku to naduke, mizu no atsumatta tokoro wo Umi to nadukerareta. Kami wa sore wo yoshi to mirareta.",
-    "kana": "かみは かわいた ちを りくと なづけ、みずの あつまった ところを うみと なづけられた。かみは それを よしと みられた。"
-  },
-  "11": {
-    "romaji": "Kami wa ōserareta. \"Chi wa shokubutsu wo, tane wo shōjiru kusa, tane no aru mi wo musubu kaju wo, sorezore no shurui ni shitagatte chi no ue ni shōzeyo.\" Sono yō ni natta.",
-    "kana": "かみは おおせられた。「ちは しょくぶつを、たねを しょうじる くさ、たねの ある みを むすぶ かじゅを、それぞれ の しゅるいに したがって ちの うえに しょうぜよ。」そのようになった。"
-  },
-  "12": {
-    "romaji": "Chi wa shokubutsu wo, sunawachi tane wo shōjiru kusa wo, sorezore no shurui ni shitagatte, mata tane no aru mi wo musubu ki wo, sorezore no shurui ni shitagatte shōjisaseta. Kami wa sore wo yoshi to mirareta.",
-    "kana": "ちは しょくぶつを、すなわち たねを しょうじる くさを、それぞれの しゅるいに したがって、また たねの ある みを むすぶ きを、それぞれの しゅるいに したがって しょうじさせた。かみは それを よしと みられた。"
-  },
-  "13": {
-    "romaji": "Yū ga ari, asa ga atta. Dai-san nichi.",
-    "kana": "ゆうが あり、あさが あった。だいさんにち。"
-  },
-  "14": {
-    "romaji": "Kami wa ōserareta. \"Ten no ōzora ni hikaru mono ga atte, hiru to yoru to wo wakeyo. Kisetsu, hi, toshi no tame no shirushi to nare.\"",
-    "kana": "かみは おおせられた。「てんの おおぞらに ひかる ものが あって、ひると よるとを わけよ。きせつ、ひ、としの ための しるしと なれ。」"
-  },
-  "15": {
-    "romaji": "\"Sorerawa ten no ōzora de hikaru mono tonari, chi no ue wo terase.\" Sono yō ni natta.",
-    "kana": "「それらは てんの おおぞらで ひかる ものとなり、ちの うえを てらせ。」そのようになった。"
-  },
-  "16": {
-    "romaji": "Kami wa futatsu no ōkina hikaru mono wo tsukurareta. Ōkī hō no hikaru mono ni wa hiru wo tsukasadorase, chiisai hō no hikaru mono ni wa yoru wo tsukasadorasereata. Mata hoshi wo tsukurareta.",
-    "kana": "かみは ふたつの おおきな ひかる ものを つくられた。おおきい ほうの ひかる ものには ひるを つかさどらせ、ちいさい ほうの ひかる ものには よるを つかさどらせられた。また ほしを つくられた。"
-  },
-  "17": {
-    "romaji": "Kami wa sorera wo ten no ōzora ni oki, chi no ue wo terasase,",
-    "kana": "かみは それらを てんの おおぞらに おき、ちの うえを てらさせ、"
-  },
-  "18": {
-    "romaji": "Hiru to yoru to wo tsukasadorase, hikari to yami to wo wakesaserareta. Kami wa sore wo yoshi to mirareta.",
-    "kana": "ひると よるとを つかさどらせ、ひかりと やみとを わけさせられた。かみは それを よしと みられた。"
-  },
-  "19": {
-    "romaji": "Yū ga ari, asa ga atta. Dai-yon nichi.",
-    "kana": "ゆうが あり、あさが あった。だいよんにち。"
-  },
-  "20": {
-    "romaji": "Kami wa ōserareta. \"Mizu wa ikimono no mure wo muragari shōjisaseyo. Tori wa chi no ue, ten no ōzora wo tobe.\"",
-    "kana": "かみは おおせられた。「みずは いきものの むれを むらがり しょうじさせよ。とりは ちの うえ、てんの おおぞらを とべ。」"
-  },
-  "21": {
-    "romaji": "Kami wa ōkina umi no kemono to, mizu ni muragaru subete no ugoku ikimono to wo, sorezore no shurui ni shitagatte sōzō shi, mata tsubasa no aru subete no tori wo, sorezore no shurui ni shitagatte sōzō sareta. Kami wa sore wo yoshi to mirareta.",
-    "kana": "かみは おおきな うみの けものと、みずに むらがる すべての うごく いきものとを、それぞれの しゅるいに したがって そうぞうし、また つばさの ある すべての とりを、それぞれの しゅるいに したがって そうぞうされた。かみは それを よしと みられた。"
-  },
-  "22": {
-    "romaji": "Kami wa sorera wo shukufuku shite ōserareta. \"Umeyo, fueyo, umi no mizu ni michiyo. Tori wa chi ni fueyo.\"",
-    "kana": "かみは それらを しゅくふくして おおせられた。「うめよ、ふえよ、うみの みずに みちよ。とりは ちに ふえよ。」"
-  },
-  "23": {
-    "romaji": "Yū ga ari, asa ga atta. Dai-go nichi.",
-    "kana": "ゆうが あり、あさが あった。だいごにち。"
-  },
-  "24": {
-    "romaji": "Kami wa ōserareta. \"Chi wa ikimono wo, kachiku ya, hau mono, chi no kemono wo, sorezore no shurui ni shitagatte shōzeyo.\" Sono yō ni natta.",
-    "kana": "かみは おおせられた。「ちは いきものを、かちくや、はうもの、ちの けものを、それぞれの しゅるいに したがって しょうぜよ。」そのようになった。"
-  },
-  "25": {
-    "romaji": "Kami wa chi no kemono wo sorezore no shurui ni shitagatte, kachiku wo sorezore no shurui ni shitagatte, mata chi wo hau subete no mono wo sorezore no shurui ni shitagatte tsukurareta. Kami wa sore wo yoshi to mirareta.",
-    "kana": "かみは ちの けものを それぞれの しゅるいに したがって、かちくを それぞれの しゅるいに したがって、また ちを はう すべての ものを それぞれの しゅるいに したがって つくられた。かみは それを よしと みられた。"
-  },
-  "26": {
-    "romaji": "Kami wa ōserareta. \"Saa, hito wo wareware no katachi to shite, wareware no likeness ni tsukurō. Karera ni, umi no sakana, ten no tori, kachiku, chi zentai, chi no ue wo hau subete no mono wo osamesaseyō.\"",
-    "kana": "かみは おおせられた。「さあ、ひとを われわれの かたちとして、われわれの かたちに つくろう。かれらに、うみの さかな、てんの とり、かちく、ち ぜんたい、ちの うえを はう すべての ものを おさめさせよう。」"
-  },
-  "27": {
-    "romaji": "Kami wa hito wo go-jishin no katachi to shite sōzō sareta. Kami no katachi to shite hito wo sōzō shi, otoko to onna ni karera wo sōzō sareta.",
-    "kana": "かみは ひとを ごじしんの かたちとして そうぞうされた。かみの かたちとして ひとを そうぞうし、おとこと おんなに かれらを そうぞうされた。"
-  },
-  "28": {
-    "romaji": "Kami wa karera wo shukufuku sareta. Kami wa karera ni ōserareta. \"Umeyo, fueyo, chi ni michiyo. Chi wo shitagaeyo. Umi no sakana, ten no tori, chi no ue wo hau subete no ikimono wo osameyo.\"",
-    "kana": "かみは かれらを しゅくふくされた。かみは かれらに おおせられた。「うめよ、ふえよ、ちに みちよ。ちを したがえよ。うみの さかな、てんの とり、ちの うえを はう すべての いきものを おさめよ。」"
-  },
-  "29": {
-    "romaji": "Kami wa ōserareta. \"Miyo, zenchi no ue ni aru tane wo shōjiru subete no kusa to, tane no aru mi wo musubu subete no ki wo, anatagata ni ataeru. Sore ga anatagata no shokumotsu to naru.\"",
-    "kana": "かみは おおせられた。「みよ、ぜんちの うえにある たねを しょうじる すべての くさと、たねの ある みを むすぶ すべての きを、あなたがたに あたえる。それが あなたがたの しょくもつと なる。」"
-  },
-  "30": {
-    "romaji": "\"Mata, chi no subete no kemono, ten no subete no tori, chi no ue wo hau subete no ikimono, sunawachi inochi no aru subete no mono ni, subete no midori no kusa wo shokumotsu to shite ataeru.\" Sono yō ni natta.",
-    "kana": "「また、ちの すべての けもの、てんの すべての とり、ちの うえを はう すべての いきもの、すなわち いのちの ある すべての ものに、すべての みどりの くさを しょくもつとして あたえる。」そのようになった。"
-  },
-  "31": {
-    "romaji": "Kami wa tsukurareta subete no mono wo mirareta. Miyo, sore wa hijō ni yokatta. Yū ga ari, asa ga atta. Dai-roku nichi.",
-    "kana": "かみは つくられた すべての ものを みられた。みよ、それは ひじょうに よかった。ゆうが あり、あさが あった。だいろくにち。"
-  }
-};
 
   constructor(
     public appState: AppStateService,
@@ -733,27 +664,290 @@ export class ReaderPageComponent {
     return trans?.fullText || '';
   }
 
-  getVerseRomaji(verse: Verse): string {
-    const vNum = verse.verseNumber;
-    if (this.jaVerseMap[vNum]) {
-      return this.jaVerseMap[vNum].romaji;
+  getVerseTokens(verse: Verse, lang: SupportedLanguage): WordToken[] {
+    const trans = verse?.translations?.[lang] || verse?.translations?.['pt'];
+    if (!trans) return [];
+
+    const rawTokens = trans.tokens || [];
+    if (lang === 'ja') {
+      return rawTokens.map(t => {
+        const [f, r] = this.getJapaneseReadings(t.rawWord);
+        return {
+          ...t,
+          furiganaReading: f,
+          romajiReading: r
+        };
+      });
     }
-    return 'Hajime ni Kami wa Ten to Chi wo sōzō shita.';
+    return rawTokens;
   }
 
-  getVerseKana(verse: Verse): string {
-    const vNum = verse.verseNumber;
-    if (this.jaVerseMap[vNum]) {
-      return this.jaVerseMap[vNum].kana;
+  getJapaneseSegments(rawWord: string): { text: string; furigana: string; isKanji: boolean }[] {
+    if (!rawWord) return [];
+    
+    const clean = rawWord.replace(/[.,;!?:""''「」。（）]/g, '').trim();
+    const punct = rawWord.substring(clean.length);
+
+    const KANJI_DICT: Record<string, string> = {
+      '初': 'はじめ', '神': 'かみ', '天': 'てん', '地': 'ち', '創': 'そう', '造': 'ぞう',
+      '形': 'かたち', '何': 'なに', '大': 'おお', '水': 'みず', '上': 'うえ', '霊': 'れい',
+      '動': 'うご', '仰': 'おお', '光': 'ひかり', '良': 'よ', '見': 'み', '分': '分け',
+      '昼': 'ひる', '名': 'な', '夜': 'よる', '夕': 'ゆう', '朝': 'あさ', '日': 'にち',
+      '空': 'ぞら', '間': 'あいだ', '下': 'した', '一': 'いっ', '所': 'しょ', '集': 'あつ',
+      '現': 'あらわ', '陸': 'りく', '海': 'うみ', '植': 'しょく', '物': 'ぶつ', '種': 'たね',
+      '生': 'しょう', '草': 'くさ', '実': 'み', '結': 'むす', '果': 'か', '樹': 'じゅ',
+      '類': 'るい', '木': 'き', '年': 'とし', '照': 'てら', '二': 'ふた', '司': 'つかさ',
+      '小': 'ちい', '星': 'ほし', '置': 'お', '群': 'むれ', '鳥': 'とり', '飛': 'と',
+      '獣': 'けもの', '翼': 'つばさ', '祝': 'しゅく', '福': 'ふく', '満': 'み', '家': 'か',
+      '畜': 'ちく', '従': 'したが', '人': 'ひと', '男': 'おとこ', '女': 'おんな', '身': 'じしん',
+      '治': 'おさ', '与': 'あた', '食': 'しょく', '緑': 'みどり', '全': 'ぜん', '非': 'ひ',
+      '常': 'じょう', '私': 'わたし', '言': 'い', '面': 'おもて'
+    };
+
+    const COMPOUND_DICT: Record<string, [string, string][]> = {
+      '第一日': [['第', 'だい'], ['一', 'いち'], ['日', 'にち']],
+      '第二日': [['第', 'だい'], ['二', 'に'], ['日', 'にち']],
+      '第三日': [['第', 'だい'], ['三', 'さん'], ['日', 'にち']],
+      '第四日': [['第', 'だい'], ['四', 'よん'], ['日', 'にち']],
+      '第五日': [['第', 'だい'], ['五', 'ご'], ['日', 'にち']],
+      '第六日': [['第', 'だい'], ['六', 'ろく'], ['日', 'にち']],
+      '大空': [['大', 'おお'], ['空', 'ぞら']],
+      '一所': [['一', 'いっ'], ['所', 'しょ']],
+      '植物': [['植', 'しょく'], ['物', 'ぶつ']],
+      '果樹': [['果', 'か'], ['樹', 'じゅ']],
+      '種類': [['種', 'しゅ'], ['類', 'るい']],
+      '季節': [['季', 'き'], ['節', 'せつ']],
+      '二つ': [['二', 'ふた'], ['つ', '']],
+      '生き物': [['生', 'い'], ['き', ''], ['物', 'もの']],
+      '祝福': [['祝', 'しゅく'], ['福', 'ふく']],
+      '家畜': [['家', 'か'], ['畜', 'ちく']],
+      'ご自身': [['ご', ''], ['自', 'じ'], ['身', 'しん']],
+      '全体': [['全', 'ぜん'], ['体', 'たい']],
+      '食物': [['食', 'しょく'], ['物', 'もつ']],
+      '全地': [['全', 'ぜん'], ['地', 'ち']],
+      '非常': [['非', 'ひ'], ['常', 'じょう']],
+      '大水': [['大', 'おお'], ['水', 'みず']],
+      '創造': [['創', 'そう'], ['造', 'ぞう']],
+      '男と女': [['男', 'おとこ'], ['と', ''], ['女', 'おんな']]
+    };
+
+    const segments: { text: string; furigana: string; isKanji: boolean }[] = [];
+    let i = 0;
+    while (i < clean.length) {
+      let foundCompound = false;
+      for (const comp in COMPOUND_DICT) {
+        if (clean.substring(i).startsWith(comp)) {
+          for (const [ch, f] of COMPOUND_DICT[comp]) {
+            const isK = /[一-龯]/.test(ch);
+            segments.push({ text: ch, furigana: isK ? f : '', isKanji: isK });
+          }
+          i += comp.length;
+          foundCompound = true;
+          break;
+        }
+      }
+      if (foundCompound) continue;
+
+      const ch = clean[i];
+      if (/[一-龯]/.test(ch)) {
+        const f = KANJI_DICT[ch] || '';
+        segments.push({ text: ch, furigana: f, isKanji: true });
+      } else {
+        if (segments.length > 0 && !segments[segments.length - 1].isKanji) {
+          segments[segments.length - 1].text += ch;
+        } else {
+          segments.push({ text: ch, furigana: '', isKanji: false });
+        }
+      }
+      i++;
     }
-    return 'はじめに かみは てんと ちを そうぞうした。';
+
+    if (punct && segments.length > 0) {
+      segments[segments.length - 1].text += punct;
+    }
+
+    return segments;
+  }
+
+  private getJapaneseReadings(rawWord: string): [string, string] {
+    if (!rawWord) return ['', ''];
+    const clean = rawWord.replace(/[.,;!?:""''「」。（）]/g, '').trim();
+    if (!clean) return ['', ''];
+
+    const JA_DICT: Record<string, [string, string]> = {
+      '初めに': ['はじめに', 'Hajime ni'],
+      '神は': ['かみは', 'Kami wa'],
+      '神の': ['かみの', 'Kami no'],
+      '神が': ['かみが', 'Kami ga'],
+      '神を': ['かみを', 'Kami wo'],
+      '神に': ['かみに', 'Kami ni'],
+      '神と': ['かみと', 'Kami to'],
+      '神': ['かみ', 'Kami'],
+      '言われた。': ['いわれた。', 'Iwareta.'],
+      '言われた': ['いわれた', 'Iwareta'],
+      '天と': ['てんと', 'Ten to'],
+      '天の': ['てんの', 'Ten no'],
+      '天に': ['てんに', 'Ten ni'],
+      '天': ['てん', 'Ten'],
+      '地を': ['ちを', 'Chi wo'],
+      '地は': ['ちは', 'Chi wa'],
+      '地に': ['ちに', 'Chi ni'],
+      '地の': ['ちの', 'Chi no'],
+      '地': ['ち', 'Chi'],
+      '全地の': ['ぜんちの', 'Zenchi no'],
+      '全地': ['ぜんち', 'Zenchi'],
+      '創造した': ['そうぞうした', 'Sōzō shita'],
+      '創造された': ['そうぞうされた', 'Sōzō sareta'],
+      '創造': ['そうぞう', 'Sōzō'],
+      '形がなく': ['かたちがなく', 'Katachi ga naku'],
+      '何もなかった': ['なにもなかった', 'Nani mo nakatta'],
+      '大水の': ['おおみずの', 'Ōmizu no'],
+      '上を': ['うえを', 'ue wo'],
+      '上に': ['うえに', 'ue ni'],
+      '霊が': ['れいが', 'Rei ga'],
+      '水の': ['みずの', 'Mizu no'],
+      '水の上に': ['みずのうえに', 'Mizu no ue ni'],
+      '水の上を': ['みずのうえを', 'Mizu no ue wo'],
+      '動いていた': ['うごいていた', 'Ugokite ita'],
+      '仰せられた': ['おおせられた', 'Ōserareta'],
+      '光があれ': ['ひかりがあれ', 'Hikari ga are'],
+      '光があった': ['ひかりがあった', 'Hikari ga atta'],
+      '光を': ['ひかりを', 'Hikari wo'],
+      '光と': ['ひかりと', 'Hikari to'],
+      '光る': ['ひかる', 'Hikaru'],
+      '良しと': ['よしと', 'Yoshi to'],
+      '見られた': ['みられた', 'Mirareta'],
+      '分けられた': ['わけられた', 'Wakerareta'],
+      '分けよ': ['わけよ', 'Wakeyo'],
+      '昼と': ['ひると', 'Hiru to'],
+      '昼を': ['ひるを', 'Hiru wo'],
+      '名づけられた': ['なづけられた', 'Nadukerareta'],
+      '夜と': ['よると', 'Yoru to'],
+      '夜を': ['よるを', 'Yoru wo'],
+      '夕があり': ['ゆうがあり', 'Yū ga ari'],
+      '朝があった': ['あさがあった', 'Asa ga atta'],
+      '第一日': ['だいいちにち', 'Dai-ichi nichi'],
+      '第二日': ['だいににち', 'Dai-ni nichi'],
+      '第三日': ['だいさんにち', 'Dai-san nichi'],
+      '第四日': ['だいよんにち', 'Dai-yon nichi'],
+      '第五日': ['だいごにち', 'Dai-go nichi'],
+      '第六日': ['だいろくにち', 'Dai-roku nichi'],
+      '大空が': ['おおぞらが', 'Ōzora ga'],
+      '大空を': ['おおぞらを', 'Ōzora wo'],
+      '大空の': ['おおぞらの', 'Ōzora no'],
+      '大空': ['おおぞら', 'Ōzora'],
+      '一所に': ['いっしょに', 'Issho ni'],
+      '集まった': ['あつまった', 'Atsumatta'],
+      '現れよ': ['あらわれよ', 'Arawareyo'],
+      '陸と': ['りくと', 'Riku to'],
+      '海と': ['うみと', 'Umi to'],
+      '海の': ['うみの', 'Umi no'],
+      '海': ['うみ', 'Umi'],
+      '植物を': ['しょくぶつを', 'Shokubutsu wo'],
+      '種のある': ['たねのある', 'Tane no aru'],
+      '実を結ぶ': ['みをむすぶ', 'Mi wo musubu'],
+      '果樹を': ['かじゅを', 'Kaju wo'],
+      '木を': ['きを', 'Ki wo'],
+      '物には': ['ものには', 'Mono ni wa'],
+      '物を': ['ものを', 'Mono wo'],
+      '物': ['もの', 'Mono'],
+      '二つの': ['ふたつの', 'Futatsu no'],
+      '大きな': ['おおきな', 'Ōkina'],
+      '造られた': ['つくられた', 'Tsukurareta'],
+      '造ろう': ['つくろう', 'Tsukurō'],
+      '司らせ': ['つかさどらせ', 'Tsukasadorase'],
+      '小さい': ['ちいさい', 'Chiisai'],
+      'ほうの': ['ほうの', 'hō no'],
+      '星を': ['ほしを', 'Hoshi wo'],
+      '生き物を': ['いきものを', 'Ikimono wo'],
+      '鳥は': ['とりは', 'Tori wa'],
+      '獣と': ['けものと', 'Kemono to'],
+      '祝福して': ['しゅくふくして', 'Shukufuku shite'],
+      '生めよ': ['うめよ', 'Umeyo'],
+      '増えよ': ['ふえよ', 'Fueyo'],
+      '満ちよ': ['みちよ', 'Michiyo'],
+      '家畜': ['かちく', 'Kachiku'],
+      '従えよ': ['したがえよ', 'Shitagaeyo'],
+      '人': ['ひと', 'Hito'],
+      '男と女': ['おとことおんな', 'Otoko to onna'],
+      '食物': ['しょくもつ', 'Shokumotsu'],
+      '非常に': ['ひじょうに', 'Hijō ni'],
+      '良かった': ['よかった', 'Yokatta'],
+      'すべて': ['すべて', 'Subete'],
+      'やみが': ['やみが', 'Yami ga'],
+      'すると': ['すると', 'suruto']
+    };
+
+    if (JA_DICT[clean]) return JA_DICT[clean];
+
+    const KANJI_CHAR_MAP: Record<string, [string, string]> = {
+      '初': ['はじめ', 'Hajime'], '神': ['かみ', 'Kami'], '天': ['てん', 'Ten'],
+      '地': ['ち', 'Chi'], '創': ['そう', 'Sō'], '造': ['ぞう', 'zō'],
+      '形': ['かたち', 'Katachi'], '何': ['なに', 'Nani'], '大': ['おお', 'Ō'],
+      '水': ['みず', 'Mizu'], '上': ['うえ', 'ue'], '霊': ['れい', 'Rei'],
+      '動': ['うご', 'Ugo'], '仰': ['おお', 'Ō'], '光': ['ひかり', 'Hikari'],
+      '良': ['よ', 'Yo'], '見': ['み', 'Mi'], '分': ['わけ', 'Wake'],
+      '昼': ['ひる', 'Hiru'], '名': ['な', 'Na'], '夜': ['よる', 'Yoru'],
+      '夕': ['ゆう', 'Yū'], '朝': ['あさ', 'Asa'], '日': ['にち', 'nichi'],
+      '空': ['ぞら', 'zora'], '間': ['あいだ', 'aida'], '下': ['した', 'shita'],
+      '一': ['いっ', 'is'], '所': ['しょ', 'sho'], '集': ['あつ', 'Atsu'],
+      '現': ['あらわ', 'Arawa'], '陸': ['りく', 'Riku'], '海': ['うみ', 'Umi'],
+      '植': ['しょく', 'Shoku'], '物': ['ぶつ', 'butsu'], '種': ['たね', 'Tane'],
+      '生': ['しょう', 'Shō'], '草': ['くさ', 'Kusa'], '実': ['み', 'Mi'],
+      '結': ['むす', 'musu'], '果': ['か', 'Ka'], '樹': ['じゅ', 'ju'],
+      '類': ['るい', 'rui'], '木': ['き', 'Ki'], '年': ['とし', 'Toshi'],
+      '照': ['てら', 'Tera'], '二': ['ふた', 'Futa'], '司': ['つかさ', 'Tsukasa'],
+      '小': ['ちい', 'Chii'], '星': ['ほし', 'Hoshi'], '置': ['お', 'O'],
+      '群': ['むれ', 'Mure'], '鳥': ['とり', 'Tori'], '飛': ['と', 'To'],
+      '獣': ['けもの', 'Kemono'], '翼': ['つばさ', 'Tsubasa'], '祝': ['しゅく', 'Shuku'],
+      '福': ['ふく', 'fuku'], '満': ['み', 'Mi'], '家': ['か', 'Ka'],
+      '畜': ['ちく', 'chiku'], '従': ['したが', 'Shitaga'], '人': ['ひと', 'Hito'],
+      '男': ['おとこ', 'Otoko'], '女': ['おんな', 'Onna'], '身': ['しん', 'shin'],
+      '治': ['おさ', 'Osa'], '与': ['あた', 'Ata'], '食': ['しょく', 'Shoku'],
+      '緑': ['みどり', 'Midori'], '全': ['ぜん', 'Zen'], '非': ['ひ', 'Hi'],
+      '常': ['じょう', 'jō']
+    };
+
+    const KANA_MAP: Record<string, string> = {
+      'あ':'a','い':'i','う':'u','え':'e','お':'o',
+      'か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko',
+      'さ':'sa','し':'shi','す':'su','せ':'se','そ':'so',
+      'た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to',
+      'な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no',
+      'は':'wa','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
+      'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo',
+      'や':'ya','ゆ':'yu','よ':'yo',
+      'ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro',
+      'わ':'wa','を':'wo','ん':'n',
+      'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go',
+      'ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo',
+      'だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do',
+      'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo',
+      'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po',
+      'っ':'','ー':''
+    };
+
+    let fReading = '';
+    let rReading = '';
+
+    for (const ch of clean) {
+      if (KANJI_CHAR_MAP[ch]) {
+        fReading += KANJI_CHAR_MAP[ch][0];
+        rReading += KANJI_CHAR_MAP[ch][1];
+      } else if (KANA_MAP[ch]) {
+        fReading += ch;
+        rReading += KANA_MAP[ch];
+      }
+    }
+
+    rReading = rReading.replace(/\s+/g, ' ').trim();
+    return [fReading || clean, rReading || ''];
   }
 
   getVersePhonetic(verse: Verse, lang: SupportedLanguage): string {
     const text = this.getVerseText(verse, lang);
     if (!text) return '—';
 
-    // Format clean phonetic IPA guide line for PT, EN, FR
     const cleanText = text.replace(/[.,;:!?()"''«»「」『』\u3001\u3002、。]/g, '').trim().toLowerCase();
     return `/${cleanText}/`;
   }
@@ -764,10 +958,6 @@ export class ReaderPageComponent {
     const query = this.searchQuery.trim().toLowerCase();
     if (query) {
       list = list.filter((v: Verse) => {
-        const jaRom = this.getVerseRomaji(v).toLowerCase();
-        const jaKana = this.getVerseKana(v).toLowerCase();
-        if (jaRom.includes(query) || jaKana.includes(query)) return true;
-
         return Object.values(v.translations).some((trans: VerseTranslation) => {
           return trans.fullText.toLowerCase().includes(query);
         });
@@ -783,6 +973,10 @@ export class ReaderPageComponent {
     return list;
   });
 
+  onVerseClick(verse: Verse, lang: SupportedLanguage): void {
+    this.appState.openVerseModal(verse, lang);
+  }
+
   speak(text: string, lang: SupportedLanguage): void {
     this.speech.speak(text, lang);
   }
@@ -794,11 +988,7 @@ export class ReaderPageComponent {
     this.speech.speak(fullPassageText, lang);
   }
 
-    onVerseClick(verse: Verse, lang: SupportedLanguage): void {
-    this.appState.openVerseModal(verse, lang);
-  }
-
-togglePassageCompleted(p: any): void {
+  togglePassageCompleted(p: any): void {
     const verses = this.appState.verses().filter(v => v.passageId === p.id);
     const allDone = verses.every(v => this.appState.isVerseCompleted(v.id));
     verses.forEach(v => {
