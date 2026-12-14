@@ -33,7 +33,8 @@ export class AppStateService {
   highlightSaved = signal<boolean>(true);
 
   activeTab = signal<'reader' | 'vocabulary' | 'settings'>('reader');
-  activeWordModal = signal<{ token: WordToken; lang: SupportedLanguage } | null>(null);
+  activeWordModal = signal<{ token: WordToken; lang: SupportedLanguage; verse?: Verse } | null>(null);
+  activeVerseModal = signal<{ verse: Verse; lang: SupportedLanguage } | null>(null);
 
   // Computeds & Aliases
   totalVersesInDb = computed(() => this.verses().length || 19);
@@ -170,8 +171,14 @@ export class AppStateService {
     return this.completedVerses().includes(verseId);
   }
 
-  openWordModal(token: WordToken, lang: SupportedLanguage): void {
-    this.activeWordModal.set({ token, lang });
+  openWordModal(token: WordToken, lang: SupportedLanguage, verse?: Verse): void {
+    this.activeWordModal.set({ token, lang, verse });
+  }
+
+  openVerseModal(verse: Verse, lang: SupportedLanguage): void {
+    this.activeVerseModal.set({ verse, lang });
+    const dummyToken: WordToken = { index: 0, rawWord: 'Gênesis 1:' + verse.verseNumber, conceptId: verse.id };
+    this.activeWordModal.set({ token: dummyToken, lang, verse });
   }
 
   openConceptModal(conceptIdOrItem: any): void {
@@ -182,6 +189,7 @@ export class AppStateService {
 
   closeWordModal(): void {
     this.activeWordModal.set(null);
+    this.activeVerseModal.set(null);
   }
 
   closeConceptModal(): void {

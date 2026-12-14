@@ -117,7 +117,7 @@ import { Verse, SupportedLanguage, VerseTranslation } from '../../../../core/mod
 
       <!-- VERSES LIST RENDERING FULL VERSES + PRONUNCIATION DIRECTLY BELOW -->
       <div class="verses-list">
-        <div *ngFor="let verse of filteredVerses()" class="verse-card" [class.completed]="appState.isVerseCompleted(verse.id)">
+        <div *ngFor="let verse of filteredVerses()" class="verse-card" (click)="onVerseClick(verse, appState.studyLang())" [class.completed]="appState.isVerseCompleted(verse.id)">
           
           <div class="verse-header">
             <span class="verse-num">Versículo {{ verse.verseNumber }}</span>
@@ -794,7 +794,11 @@ export class ReaderPageComponent {
     this.speech.speak(fullPassageText, lang);
   }
 
-  togglePassageCompleted(p: any): void {
+    onVerseClick(verse: Verse, lang: SupportedLanguage): void {
+    this.appState.openVerseModal(verse, lang);
+  }
+
+togglePassageCompleted(p: any): void {
     const verses = this.appState.verses().filter(v => v.passageId === p.id);
     const allDone = verses.every(v => this.appState.isVerseCompleted(v.id));
     verses.forEach(v => {
