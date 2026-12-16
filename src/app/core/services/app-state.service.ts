@@ -15,7 +15,7 @@ export class AppStateService {
   isTursoConnected = signal<boolean>(false);
   isLoading = signal<boolean>(false);
 
-  selectedPassageId = signal<string>('gen-1-1-31');
+  selectedPassageId = signal<string>('gen-1');
   completedVerses = signal<string[]>([]);
   savedVocab = signal<SavedVocabItem[]>([]);
   
@@ -38,7 +38,7 @@ export class AppStateService {
   activeVerseModal = signal<{ verse: Verse; lang: SupportedLanguage } | null>(null);
 
   // Computeds & Aliases
-  totalVersesInDb = computed(() => this.verses().length || 19);
+  totalVersesInDb = computed(() => this.verses().length || 1533);
   completedCount = computed(() => this.completedVerses().length);
   completedPercentage = computed(() => Math.round((this.completedCount() / this.totalVersesInDb()) * 100));
   
@@ -70,8 +70,8 @@ export class AppStateService {
         }
         let targetId = this.selectedPassageId();
         if (targetId === 'gen-1-1-5' || !this.passages().some(p => p.id === targetId)) {
-          targetId = 'gen-1-1-31';
-          this.selectedPassageId.set('gen-1-1-31');
+          targetId = 'gen-1';
+          this.selectedPassageId.set('gen-1');
         }
         this.loadPassageVersesFromTurso(targetId);
       },

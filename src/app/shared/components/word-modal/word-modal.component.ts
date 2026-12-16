@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { AppStateService } from '../../../core/services/app-state.service';
 import { SpeechService } from '../../../core/services/speech.service';
 import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.model';
+import { GEN2_TEXTS, GEN3_TEXTS } from '../../../core/data/bible-data';
 
 @Component({
   selector: 'app-word-modal',
@@ -16,7 +17,7 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
         <div class="modal-header">
           <div class="modal-title-group">
             <span class="badge-lang" [ngClass]="'lang-' + activeLang">{{ activeLang | uppercase }}</span>
-            <h3>Gênesis 1:{{ v.verseNumber }} — Análise Interlinear</h3>
+            <h3>Gênesis {{ v.chapter || 1 }}:{{ v.verseNumber }} — Análise Interlinear</h3>
           </div>
           <button class="btn-close" (click)="closeModal()">✕</button>
         </div>
@@ -24,22 +25,12 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
         <!-- Body -->
         <div class="modal-body">
           
-          <div class="analysis-section">
-            <div class="section-label">CLASSE GRAMATICAL E CONTEXTO DO VERSÍCULO</div>
-            <div class="analysis-value">{{ getAnalysis(v.verseNumber).grammar }}</div>
-          </div>
-
-          <div class="analysis-section">
-            <div class="section-label">SIGNIFICADO E SENTIDO NO VERSÍCULO</div>
-            <div class="analysis-value">{{ getAnalysis(v.verseNumber).meaning }}</div>
-          </div>
-
-          <!-- AUDIO PLAYBACK SPEED REGULATION IN MODAL -->
+          <!-- SPEED SELECTOR IN MODAL -->
           <div class="analysis-section">
             <div class="section-label">VELOCIDADE DO ÁUDIO DA LEITURA</div>
-            <div class="speed-buttons-row">
+            <div class="speed-btn-group">
               <button *ngFor="let s of [0.5, 0.75, 1.0, 1.25, 1.5]"
-                      class="btn-modal-speed"
+                      class="btn-speed"
                       [class.active]="appState.playbackSpeed() === s"
                       (click)="appState.setPlaybackSpeed(s)">
                 {{ s }}x
@@ -47,12 +38,24 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
             </div>
           </div>
 
+          <div class="analysis-section">
+            <div class="section-label">CLASSE GRAMATICAL E CONTEXTO DO VERSÍCULO</div>
+                      <div class="analysis-section">
+            <div class="section-label">CLASSE GRAMATICAL E CONTEXTO DO VERSÍCULO</div>
+            <div class="analysis-value">{{ getAnalysis(v.verseNumber, v.chapter).grammar }}</div>
+          </div>
+
+          <div class="analysis-section">
+            <div class="section-label">SIGNIFICADO E SENTIDO NO VERSÍCULO</div>
+            <div class="analysis-value">{{ getAnalysis(v.verseNumber, v.chapter).meaning }}</div>
+          </div>
+
           <!-- Parallel Verse Translations & Pronunciations Grid -->
           <div class="analysis-section">
             <div class="section-label">TRADUÇÕES E PRONÚNCIAS PARALELAS DO VERSÍCULO</div>
             <div class="equiv-grid">
               
-              <!-- PT (NO PRONUNCIATION / IPA NEEDED FOR PT) -->
+              <!-- PT (NO PRONUNCIATION / IPA LINE) -->
               <div class="equiv-card" (click)="selectLanguage('pt')" [class.active-card]="activeLang === 'pt'">
                 <div class="card-lang-header">
                   <span class="badge-lang lang-pt">PT · NVI</span>
@@ -113,13 +116,13 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
           <!-- Root Note -->
           <div class="root-note-box">
             <div class="root-note-title">RAÍZ BÍBLICA E ETIMOLOGIA (STRONG)</div>
-            <div class="root-note-content">{{ getAnalysis(v.verseNumber).root_note }}</div>
+            <div class="root-note-content">{{ getAnalysis(v.verseNumber, v.chapter).root_note }}</div>
           </div>
 
           <!-- Linguistic Note -->
           <div class="ling-note-box">
             <div class="ling-note-title">NOTA LINGUÍSTICA E GRAMÁTICA</div>
-            <div class="ling-note-content">{{ getAnalysis(v.verseNumber).linguistic_note }}</div>
+            <div class="ling-note-content">{{ getAnalysis(v.verseNumber, v.chapter).linguistic_note }}</div>
           </div>
 
         </div>
@@ -214,30 +217,27 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
       line-height: 1.5;
     }
 
-    /* SPEED REGULATION BUTTONS ROW IN MODAL */
-    .speed-buttons-row {
+    .speed-btn-group {
       display: flex;
-      align-items: center;
       gap: 0.5rem;
-      margin-top: 0.25rem;
     }
-    .btn-modal-speed {
-      background: #f8fafc;
+    .btn-speed {
+      flex: 1;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
       border: 1px solid #cbd5e1;
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
+      background: #f8fafc;
       font-size: 0.8rem;
       font-weight: 700;
       color: #475569;
       cursor: pointer;
-      transition: all 0.2s;
     }
-    .btn-modal-speed.active {
+    .btn-speed.active {
       background: #f97316;
       color: #ffffff;
       border-color: #ea580c;
     }
-    
+
     .equiv-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -290,13 +290,12 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
       font-family: system-ui, -apple-system, sans-serif;
     }
 
-    /* JAPANESE WORDS IN MODAL CONTAINER WITH FURIGANA ON TOP & ROMAJI BELOW */
     .ja-modal-words-container {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      gap: 0.4rem 0.35rem;
-      line-height: 1.3;
+      gap: 0.45rem 0.35rem;
+      line-height: 1;
       margin-top: 0.2rem;
     }
 
@@ -304,8 +303,9 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      padding: 0.15rem 0.25rem;
-      border-radius: 6px;
+      padding: 0.1rem 0.2rem;
+      border-radius: 4px;
+      vertical-align: bottom;
     }
 
     .ja-kanji-row {
@@ -314,26 +314,35 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
       color: #0f172a;
       display: inline-flex;
       align-items: flex-end;
+      line-height: 1;
     }
 
     ruby {
       display: inline-flex;
       flex-direction: column-reverse;
       align-items: center;
+      justify-content: flex-end;
+      vertical-align: bottom;
       line-height: 1;
+      margin: 0;
+      padding: 0;
     }
 
     rt {
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       color: #92400e;
       font-weight: 700;
       line-height: 1;
       margin-bottom: 2px;
+      height: 0.7rem;
+      text-align: center;
+      display: block;
     }
 
     .plain-seg {
-      line-height: 1;
       display: inline-block;
+      vertical-align: bottom;
+      line-height: 1;
     }
 
     .ja-romaji-below {
@@ -342,6 +351,7 @@ import { Verse, SupportedLanguage, WordToken } from '../../../core/models/bible.
       color: #2563eb;
       margin-top: 2px;
       line-height: 1;
+      text-align: center;
       white-space: nowrap;
     }
 
@@ -453,30 +463,306 @@ export class WordModalComponent {
     }
   };
 
-  enIpaMap: Record<number, string> = {
-    1: "[ɪn ðə bɪˈɡɪn.ɪŋ ɡɒd kɹiːˈeɪ.tɪd ðə ˈhɛv.ənz ænd ði ɜːθ]",
-    2: "[naʊ ði ɜːθ wɒz ˈfɔːm.ləs ænd ˈɛm.pti, ˈdɑːk.nəs wɒz ˈəʊ.və ðə ˈsɜː.fɪs əv ðə diːp]",
-    3: "[ænd ɡɒd sɛd, lɛt ðɛə biː laɪt, ænd ðɛə wɒz laɪt]",
-    4: "[ɡɒd sɔː ðæt ðə laɪt wɒz ɡʊd, ænd hiː se.pə.ɹeɪ.tɪd ðə laɪt frɒm ðə ˈdɑːk.nəs]",
-    5: "[ɡɒd kɔːld ðə laɪt deɪ, ænd ðə ˈdɑːk.nəs hiː kɔːld naɪt. ænd ðɛə wɒz ˈiːv.nɪŋ, ænd ðɛə wɒz ˈmɔː.nɪŋ]",
-    6: "[ænd ɡɒd sɛd, lɛt ðɛə biː ə vaʊlt bɪˈtwiːn ðə ˈwɔː.təz tʊ se.pə.ɹeɪt ˈwɔː.tə frɒm ˈwɔː.tə]",
-    7: "[səʊ ɡɒd meɪd ðə vaʊlt ænd se.pə.ɹeɪ.tɪd ðə ˈwɔː.tə ˈʌn.də ðə vaʊlt frɒm ðə ˈwɔː.tə əˈbʌv ɪt]",
-    8: "[ɡɒd kɔːld ðə vaʊlt skaɪ. ænd ðɛə wɒz ˈiːv.nɪŋ, ænd ðɛə wɒz ˈmɔː.nɪŋ—ðə sɛk.ənd deɪ]",
-    9: "[ænd ɡɒd sɛd, lɛt ðə ˈwɔː.tə ˈʌn.də ðə skaɪ biː ɡæð.əd tʊ wʌn pleɪs, ænd lɛt dry ɡraʊnd əˈpɪə]",
-    10: "[ɡɒd kɔːld ðə dry ɡraʊnd lænd, ænd ðə ɡæð.əd ˈwɔː.təz hiː kɔːld siːz. ænd ɡɒd sɔː ðæt ɪt wɒz ɡʊd]"
+  JA_DICT: Record<string, [string, string]> = {
+    '「': ['', ''],
+    '」': ['', ''],
+    'あなた': ['あなた', 'anata'],
+    'あなたがたの': ['あなたがたの', 'anatagata no'],
+    'あなた方に': ['あなたがたに', 'anatagata ni'],
+    'あり': ['あり', 'ari'],
+    'ある': ['ある', 'aru'],
+    'かたちとして': ['かたちとして', 'katachi to shite'],
+    'かわいた': ['かわいた', 'kawaita'],
+    'が': ['が', 'ga'],
+    'さあ': ['さあ', 'saa'],
+    'すなわち': ['すなわち', 'sunawachi'],
+    'すなわちいのちのあるすべてのものに': ['すなわちいのちのあるすべてのものに', 'sunawachi inochi no aru subete no mono ni'],
+    'すべて': ['すべて', 'subete'],
+    'すると': ['すると', 'suruto'],
+    'そのようになった': ['そのようになった', 'sono yō ni natta'],
+    'それがあなた': ['それがあなた', 'sore ga anata'],
+    'それぞれの': ['それぞれの', 'sorezore no'],
+    'それは': ['それは', 'sore wa'],
+    'それらは': ['それらは', 'sorera wa'],
+    'それらを': ['それらを', 'sorera wo'],
+    'それを': ['それを', 'sore wo'],
+    'ためのしるしとなれ': ['ためのしるしとなれ', 'tame no shirushi to nare'],
+    'つくり': ['つくり', 'tsukuri'],
+    'で': ['で', 'de'],
+    'と': ['と', 'to'],
+    'として': ['として', 'to shite'],
+    'となる。': ['となる。', 'to naru.'],
+    'となる': ['となる', 'to naru'],
+    'とを': ['とを', 'to wo'],
+    'に': ['に', 'ni'],
+    'の': ['の', 'no'],
+    'のものを': ['のものを', 'no mono wo'],
+    'はうすべての': ['はうすべての', 'hau subete no'],
+    'はうすべてのものを': ['はうすべてのものを', 'hau subete no mono wo'],
+    'はうすべてのものをそれぞれの': ['はうすべてのものをそれぞれの', 'hau subete no mono wo sorezore no'],
+    'はうもの': ['はうもの', 'hau mono'],
+    'ほうの': ['ほうの', 'hō no'],
+    'また': ['また', 'mata'],
+    'やみ': ['やみ', 'yami'],
+    'やみが': ['やみが', 'yami ga'],
+    'られた': ['られた', 'rareta'],
+    'われわれのの': ['われわれの', 'wareware no'],
+    'を': ['を', 'wo'],
+    'をご': ['をご', 'wo go'],
+    'をわれわれののかたちとして': ['をわれわれのかたちとして', 'wo wareware no katachi to shite'],
+    '一所に': ['いっしょに', 'issho ni'],
+    '上': ['うえ', 'ue'],
+    '上に': ['うえに', 'ue ni'],
+    '上を': ['うえを', 'ue wo'],
+    '下': ['した', 'shita'],
+    '与える': ['あたえる', 'ataeru'],
+    '与えた。': ['あたえた。', 'ataeta.'],
+    '与えた': ['あたえた', 'ataeta'],
+    '二つの': ['ふたつの', 'futatsu no'],
+    '人': ['ひと', 'hito'],
+    '仰せられた': ['おおせられた', 'ōserareta'],
+    '休まれた': ['やすまれた', 'yasumareta'],
+    '光': ['ひかり', 'hikari'],
+    '光があれ': ['ひかりがあれ', 'hikari ga are'],
+    '光があった': ['ひかりがあった', 'hikari ga atta'],
+    '光と': ['ひかりと', 'hikari to'],
+    '光を': ['ひかりを', 'hikari wo'],
+    '光る': ['ひかる', 'hikaru'],
+    '全地': ['ぜんち', 'zenchi'],
+    '全地の': ['ぜんちの', 'zenchi no'],
+    '初めに': ['はじめに', 'Hajime ni'],
+    '動いていた': ['うごいていた', 'ugokite ita'],
+    '動く': ['うごく', 'ugoku'],
+    '動物': ['どうぶつ', 'dōbutsu'],
+    '名づけられた': ['なづけられた', 'nadukerareta'],
+    '名づけ': ['なづけ', 'naduke'],
+    '命': ['いのち', 'inochi'],
+    '地': ['ち', 'chi'],
+    '地に': ['ちに', 'chi ni'],
+    '地は': ['ちは', 'chi wa'],
+    '地の': ['ちの', 'chi no'],
+    '地を': ['ちを', 'chi wo'],
+    '天': ['てん', 'ten'],
+    '天に': ['てんに', 'ten ni'],
+    '天の': ['てんの', 'ten no'],
+    '天と': ['てんと', 'ten to'],
+    '季節': ['きせつ', 'kisetsu'],
+    '実': ['み', 'mi'],
+    '実を結ぶ': ['みをむすぶ', 'mi wo musubu'],
+    '家畜': ['かちく', 'kachiku'],
+    '家畜を': ['かちくを', 'kachiku wo'],
+    '家畜や': ['かちくや', 'kachiku ya'],
+    '小': ['しょう', 'shō'],
+    '小さい': ['ちいさい', 'chiisai'],
+    '年': ['とし', 'toshi'],
+    '年の': ['としの', 'toshi no'],
+    '形': ['かたち', 'katachi'],
+    '形がなく': ['かたちがなく', 'katachi ga naku'],
+    '日': ['ひ', 'hi'],
+    '星': ['ほし', 'hoshi'],
+    '星を': ['ほしを', 'hoshi wo'],
+    '朝': ['あさ', 'asa'],
+    '朝があった': ['あすが あった', 'asa ga atta'],
+    '木': ['き', 'ki'],
+    '木を': ['きを', 'ki wo'],
+    '果樹': ['かじゅ', 'kaju'],
+    '果樹を': ['かじゅを', 'kaju wo'],
+    '大空': ['おおぞら', 'ōzora'],
+    '大空が': ['おおぞらが', 'ōzora ga'],
+    '大空に': ['おおぞらに', 'ōzora ni'],
+    '大空の': ['おおぞらの', 'ōzora no'],
+    '大空を': ['おおぞらを', 'ōzora wo'],
+    '大水': ['おおみず', 'ōmizu'],
+    '大水の': ['おおみずの', 'ōmizu no'],
+    '大きいほうの': ['おおきいほうの', 'ōkii hō no'],
+    '大きな': ['おおきな', 'ōkina'],
+    '夕': ['ゆう', 'yū'],
+    '夕があり': ['ゆうがあり', 'yū ga ari'],
+    '夜': ['よる', 'yoru'],
+    '夜と': ['よると', 'yoru to'],
+    '夜を': ['よるを', 'yoru wo'],
+    '彼らに': ['かれらに', 'karera ni'],
+    '彼らを': ['かれらを', 'karera wo'],
+    '第二日': ['だいににち', 'Dai-ni nichi'],
+    '第三日': ['だいさんにち', 'Dai-san nichi'],
+    '第四日': ['だいよんにち', 'Dai-yon nichi'],
+    '第五日': ['だいごにち', 'Dai-go nichi'],
+    '第六日': ['だいろくにち', 'Dai-roku nichi'],
+    '第一日': ['だいいちにち', 'Dai-ichi nichi'],
+    '水': ['みず', 'mizu'],
+    '水が': ['みずが', 'mizu ga'],
+    '水に': ['みずに', 'mizu ni'],
+    '水と': ['みずと', 'mizu to'],
+    '水の': ['みずの', 'mizu no'],
+    '水は': ['みずは', 'mizu wa'],
+    '海': ['うみ', 'umi'],
+    '海に': ['うみに', 'umi ni'],
+    '海の': ['うみの', 'umi no'],
+    '海と': ['うみと', 'umi to'],
+    '海の水に': ['うみのみずに', 'umi no mizu ni'],
+    '満ちよ': ['みちよ', 'michiyo'],
+    '物': ['もの', 'mono'],
+    '物があって': ['ものがあって', 'mono ga atte'],
+    '物となり': ['ものとなり', 'mono tonari'],
+    '物には': ['ものには', 'mono ni wa'],
+    '物を': ['ものを', 'mono wo'],
+    '男': ['おとこ', 'otoko'],
+    '男と女': ['おとことおんな', 'otoko to onna'],
+    '祝': ['いわ', 'iwa'],
+    '祝福': ['しゅくふく', 'shukufuku'],
+    '祝福された': ['しゅくふくされた', 'shukufuku sareta'],
+    '祝福して': ['しゅくふくして', 'shukufuku shite'],
+    '神': ['かみ', 'Kami'],
+    '神が': ['かみが', 'Kami ga'],
+    '神と': ['かみと', 'Kami to'],
+    '神の': ['かみの', 'Kami no'],
+    '神に': ['かみに', 'Kami ni'],
+    '神は': ['かみは', 'Kami wa'],
+    '神を': ['かみを', 'Kami wo'],
+    '私': ['わたし', 'watashi'],
+    '植物': ['しょくぶつ', 'shokubutsu'],
+    '植物を': ['しょくぶつを', 'shokubutsu wo'],
+    '草': ['くさ', 'kusa'],
+    '種類に': ['しゅるいに', 'shurui ni'],
+    'ご自身': ['ごじしん', 'go-jishin'],
+    '全体': ['ぜんたい', 'zentai'],
+    '分けさせられた': ['わけさせられた', 'wakesaserareta'],
+    '分けよ': ['わけよ', 'wakeyo'],
+    '分けられた': ['分けられた', 'wakerareta'],
+    '創造された': ['そうぞうされた', 'sōzō sareta'],
+    '創造し': ['そうぞうし', 'sōzō shi'],
+    '創造した': ['そうぞうした', 'sōzō shita'],
+    '司らせ': ['つかさどらせ', 'tsukasadorase'],
+    '司らせられた': ['つかさどらせられた', 'tsukasadorasereata'],
+    '増えよ': ['ふえよ', 'fueyo'],
+    '従えよ': ['したがえよ', 'shitagaeyo'],
+    '昼と': ['ひると', 'hiru to'],
+    '昼を': ['ひるを', 'hiru wo'],
+    '昼': ['ひる', 'hiru'],
+    '治めさせよう': ['おさめさせよう', 'osamesaseyō'],
+    '治めよ': ['おさめよ', 'osameyo'],
+    '照らさせ': ['てらさせ', 'terasase'],
+    '照らせ': ['てらせ', 'terase'],
+    '現れよ': ['あらわれよ', 'arawareyo'],
+    '生き物': ['いきもの', 'ikimono'],
+    '生き物の': ['いきものの', 'ikimono no'],
+    '生き物を': ['いきものを', 'ikimono wo'],
+    '生じさせた': ['しょうじさせた', 'shōjisaseta'],
+    '生じる': ['しょうじる', 'shōjiru'],
+    '生ぜよ': ['しょうぜよ', 'shōzeyo'],
+    '生めよ': ['うめよ', 'umeyo'],
+    '種': ['たね', 'tane'],
+    '種のある': ['たねのある', 'tane no aru'],
+    '種を': ['たねを', 'tane wo'],
+    '間をつくり': ['あいだをつくり', 'aida wo tsukuri'],
+    '間を': ['あいだを', 'aida wo'],
+    '類にしたがって': ['るいにしたがって', 'rui ni shitagatte'],
+    '飛べ': ['とべ', 'tobe'],
+    '鳥': ['とり', 'tori'],
+    '鳥は': ['とりは', 'tori wa'],
+    '獣': ['けもの', 'kemono'],
+    '獣と': ['けものと', 'kemono to'],
+    '獣を': ['けものを', 'kemono wo'],
+    '翼': ['つばさ', 'tsubasa'],
+    '翼のある': ['つばさのある', 'tsubasa no aru'],
+    '身': ['み', 'mi'],
+    '自身のかたちとして': ['じしんのかたちとして', 'jishin no katachi to shite'],
+    '置き': ['おき', 'oki'],
+    '群れを': ['むれを', 'mure wo'],
+    '群がり': ['むらがり', 'muragari'],
+    '群がる': ['むらがる', 'muragaru'],
+    '食物': ['しょくもつ', 'shokumotsu'],
+    '見られた': ['みられた', 'mirareta'],
+    '見よ': ['みよ', 'miyo'],
+    '見よ。': ['みよ。', 'miyo.'],
+    '言われた。': ['いわれた。', 'iwareta.'],
+    '言われた': ['いわれた', 'iwareta'],
+    '面': ['おもて', 'omote'],
+    '面にある': ['おもてにある', 'omote ni aru'],
+    '方': ['ほう', 'hō'],
+    '方に': ['ほうに', 'hō ni'],
+    '何もなかった': ['なにもなかった', 'nani mo nakatta'],
+    '所を': ['ところを', 'tokoro wo'],
+    '生じさせよ': ['しょうじさせよ', 'shōjisaseyo'],
+    '緑の': ['みどもの', 'midori no'],
+    '良かった': ['よかった', 'yokatta'],
+    '良しと': ['よしと', 'yoshi to'],
+    '造られた': ['つくられた', 'tsukurareta'],
+    '造ろう': ['つくろう', 'tsukurō'],
+    '陸と': ['りくと', 'riku to'],
+    '集まった': ['あつまった', 'atsumatta'],
+    '集まり': ['あつまり', 'atsumari'],
+    '霊が': ['れいが', 'rei ga'],
+    '非常に': ['ひじょうに', 'hijō ni'],
+    '魚': ['さかな', 'sakana']
+  };
+
+    enIpaMap: Record<number, string> = {
+    1: "(in dâ biguining gód criêitid dâ hévêns endi di êrth)",
+    2: "(náu dâ êrth uós fórmles endi émpiti, dárknes uós ôver dâ sêrfas óv dâ díp, endi dâ spírit óv gód uós hávêring ôver dâ uótêrz)",
+    3: "(endi gód séd, 'lét dèr bí láit,' endi dèr uós láit)",
+    4: "(gód só dæt dâ láit uós gúd, endi hí séparêitid dâ láit fróm dâ dárknes)",
+    5: "(gód kóld dâ láit 'dêi,' endi dâ dárknes hí kóld 'náit.' endi dèr uós ívning, endi dèr uós mórning—dâ fêrst dêi)",
+    6: "(endi gód séd, 'lét dèr bí ê vólt bituín dâ uótêrz tu séparêit uótêr fróm uótêr.')",
+    7: "(sô gód mêid dâ vólt endi séparêitid dâ uótêr ándêr dâ vólt fróm dâ uótêr abáv it. endi it uós sô)",
+    8: "(gód kóld dâ vólt 'skái.' endi dèr uós ívning, endi dèr uós mórning—dâ sékond dêi)",
+    9: "(endi gód séd, 'lét dâ uótêr ándêr dâ skái bí gædêrd tu uán plêis, endi lét drái gráund apíer.' endi it uós sô)",
+    10: "(gód kóld dâ drái gráund 'lænd,' endi dâ gædêrd uótêrz hí kóld 'sís.' endi gód só dæt it uós gúd)",
+    11: "(dên gód séd, 'lét dâ lænd prodús vedjetêichan: síd-béring plænts endi trís ón dâ lænd dæt bèr frút uith síd in it, akórding tu dèr vêrias káiends.' endi it uós sô)",
+    12: "(dâ lænd prodúst vedjetêichan: plænts béring síd akórding tu dèr káiends endi trís béring frút uith síd in it akórding tu dèr káiends. endi gód só dæt it uós gúd)",
+    13: "(endi dèr uós ívning, endi dèr uós mórning—dâ thêrd dêi)",
+    14: "(endi gód séd, 'lét dèr bí láits in dâ vólt óv dâ skái tu séparêit dâ dêi fróm dâ náit, endi lét dêm sêrv æz sáiens tu márk sêikred táims, endi dêis endi yíers,')",
+    15: "('endi lét dêm bí láits in dâ vólt óv dâ skái tu giv láit ón dâ êrth.' endi it uós sô)",
+    16: "(gód mêid tú grêit láits—dâ grêitêr láit tu gávêrn dâ dêi endi dâ léser láit tu gávêrn dâ náit. hí ólsô mêid dâ stárs)",
+    17: "(gód sét dêm in dâ vólt óv dâ skái tu giv láit ón dâ êrth,)",
+    18: "(tu gávêrn dâ dêi endi dâ náit, endi tu séparêit láit fróm dâ dárknes. endi gód só dæt it uós gúd)",
+    19: "(endi dèr uós ívning, endi dèr uós mórning—dâ fórth dêi)",
+    20: "(endi gód séd, 'lét dâ uótêr tím uith líving kríachêrz, endi lét bêrds flái abáv dâ êrth acrós dâ vólt óv dâ skái.')",
+    21: "(sô gód criêitid dâ grêit kríachêrz óv dâ sí endi évri líving thing uith uítch dâ uótêr tíms endi dæt múvs abáut in it, akórding tu dèr káiends, endi évri uíngd bêrd akórding tu its káiend. endi gód só dæt it uós gúd)",
+    22: "(gód blésid dêm endi séd, 'bí frútful endi inkrís in námbr endi fil dâ uótêr in dâ sís, endi lét dâ bêrds inkrís ón dâ êrth.')",
+    23: "(endi dèr uós ívning, endi dèr uós mórning—dâ fífth dêi)",
+    24: "(endi gód séd, 'lét dâ lænd prodús líving kríachêrz akórding tu dèr káiends: dâ láivstok, dâ kríachêrz dæt múv alóng dâ gráund, endi dâ uáiold ǽnimals, ítch akórding tu its káiend.' endi it uós sô)",
+    25: "(gód mêid dâ uáiold ǽnimals akórding tu dèr káiends, dâ láivstok akórding tu dèr káiends, endi ól dâ kríachêrz dæt múv alóng dâ gráund akórding tu dèr káiends. endi gód só dæt it uós gúd)",
+    26: "(dên gód séd, 'lét ás mêik mænkaíend in áur ímadj, in áur láiknes, sô dæt dhêi mêi rúl ôver dâ fish in dâ sí endi dâ bêrds in dâ skái, ôver dâ láivstok endi ól dâ uáiold ǽnimals, endi ôver ól dâ kríachêrz dæt múv alóng dâ gráund.')",
+    27: "(sô gód criêitid mænkaíend in híz ôun ímadj, in dâ ímadj óv gód hí criêitid dêm; mêiol endi fímêiol hí criêitid dêm)",
+    28: "(gód blésid dêm endi séd tu dêm, 'bí frútful endi inkrís in námbr; fil dâ êrth endi sabdú it. rúl ôver dâ fish in dâ sí endi dâ bêrds in dâ skái endi ôver évri líving kríachêr dæt múvs ón dâ gráund.')",
+    29: "(dên gód séd, ái giv yú évri síd-béring plænt ón dâ fêis óv dâ hôul êrth endi évri trí dæt hæz frút uith síd in it. dhêi uíl bí yúorz fór fúd)",
+    30: "(endi tu ól dâ bísts óv dâ êrth endi ól dâ bêrds in dâ skái endi ól dâ kríachêrz dæt múv alóng dâ gráund—évriting dæt hæz dâ bréth óv láif in it—ái giv évri grín plænt fór fúd. endi it uós sô)",
+    31: "(gód só ól dæt hí hæd mêid, endi it uós véri gúd. endi dèr uós ívning, endi dèr uós mórning—dâ síksth dêi)"
   };
 
   frIpaMap: Record<number, string> = {
-    1: "[o kɔ.mɑ̃s.mɑ̃, djø kʁe.a le sjø e la tɛʁ]",
-    2: "[la tɛʁ etɛ ɛ̃.fɔʁm e vid; il i avɛ dɛ te.nɛbʁ a la syʁ.fas də l‿a.bim]",
-    3: "[djø di: kə la ly.mjɛʁ swa! e la ly.mjɛʁ fy]",
-    4: "[djø vi kə la ly.mjɛʁ etɛ bɔn; e djø se.pa.ʁa la ly.mjɛʁ d‿avɛk le te.nɛbʁ]",
-    5: "[djø a.pə.la la ly.mjɛʁ ʒuʁ, e il a.pə.la le te.nɛbʁ nyi. e il i y œ̃ swaʁ, e il i y œ̃ ma.tɛ̃]",
-    6: "[djø di: k‿il j aje œ̃ fɛʁ.ma.mɑ̃ ɑ̃.tʁə le z.o, e qu‿il se.pa.ʁa le z.o d‿avɛk le z.o]",
-    7: "[e djø fi le fɛʁ.ma.mɑ̃, e il se.pa.ʁa le z.o ki sɔ̃t au-də.su dy fɛʁ.ma.mɑ̃]",
-    8: "[djø a.pə.la le fɛʁ.ma.mɑ̃ sjɛl. e il i y œ̃ swaʁ, e il i y œ̃ ma.tɛ̃: sə fy le se.kɔ̃ ʒuʁ]",
-    9: "[djø di: kə le z.o ki sɔ̃t au-də.su dy sjɛl se ʁas.sɑ̃blɛ̃t ɑ̃ œ̃ sœl ly, e kə le sɛk pa.ʁɛs]",
-    10: "[djø a.pə.la le sɛk tɛʁ, e il a.pə.la le ʁas.sɛm.blə.mɑ̃ des z.o mɛʁ. djø vi kə s‿etɛ bɔ̃]"
+    1: "(ô komãsmã, diê kréâ lê siê ê lâ têr)",
+    2: "(lâ têr etê ẽfôrm ê vid; il i avê dê tênêbrâ â lâ sürfas dâ labim, ê lêspri dâ diê sê muvê ô-dsü dê zô)",
+    3: "(diê di: kê lâ lümiêr suâ! Ê lâ lümiêr fü)",
+    4: "(diê vi kê lâ lümiêr etê bon; ê diê séparâ lâ lümiêr davêk lê tênêbr)",
+    5: "(diê apêlâ lâ lümiêr jur, ê il apêlâ lê tênêbr nüi. Ẽsi, il i ü ẽ suar, ê il i ü ẽ matẽ: sê fü lê prômê jur)",
+    6: "(diê di: kil i ê ün étãdü ãtr lê zô, ê kêl sépar lê zô davêk lê zô)",
+    7: "(ê diê fi létãdü, ê il séparâ lê zô ki sõ ô-dsû dâ létãdü davêk lê zô ki sõ ô-dsü dâ létãdü. Ê sôlâ fü ẽsi)",
+    8: "(diê apêlâ létãdü siêl. Ẽsi, il i ü ẽ suar, ê il i ü ẽ matẽ: sê fü lê sôgõ jur)",
+    9: "(diê di: kê lê zô ki sõ ô-dsû dü siêl sê rasãblẽ ã nẽ sœl liê, ê kê lê sêk parês. Ê sôlâ fü ẽsi)",
+    10: "(diê apêlâ lê sêk têr, ê il apêlâ lamâ dê zô mêr. Diê vi kê sôlâ etê bõ)",
+    11: "(püi diê di: kê lâ têr prôdüiz dâ lâ vêrdür, dâ lêrb portã dâ lâ sômãs, dê zarbr früitiê donã dü früi sôlõ lœr êspɛs ê êjã ã nœ lœr sômãs sür lâ têr. Ê sôlâ fü ẽsi)",
+    12: "(lâ têr prôdüizi dâ lâ vêrdür, dâ lêrb portã dâ lâ sômãs sôlõ sõ êspɛs, ê dê zarbr donã dü früi ê êjã ã nœ lœr sômãs sôlõ lœr êspɛs. Diê vi kê sôlâ etê bõ)",
+    13: "(ẽsi, il i ü ẽ suar, ê il i ü ẽ matẽ: sê fü lê trôaziêm jur)",
+    14: "(diê di: kil i ê dê lüminêr dã létãdü dü siêl, pur séparê lê jur davêk lâ nüi; kê sê suã dê siñ pur markê lê zépok, lê jur ê lê zanê)",
+    15: "(ê kils sêrv dâ lüminêr dã létãdü dü siêl, pur êklêrê lâ têr. Ê sôlâ fü ẽsi)",
+    16: "(diê fi lê dœ grã lüminêr, lê plü grã lüminêr pur prézidê ô jur, ê lê plü ptit lüminêr pur prézidê â lâ nüi; il fi ôsi lê zêtual)",
+    17: "(diê lê plasâ dã létãdü dü siêl, pur êklêrê lâ têr)",
+    18: "(pur prézidê ô jur ê â lâ nüi, ê pur séparê lâ lümiêr davêk lê tênêbr. Diê vi kê sôlâ etê bõ)",
+    19: "(ẽsi, il i ü ẽ suar, ê il i ü ẽ matẽ: sê fü lê katriêm jur)",
+    20: "(diê di: kê lê zô prôdüiz ã nabõdãs dê zanimô vivã, ê kê dê zuazô vol sür lâ têr vêr létãdü dü siêl)",
+    21: "(diê kréâ lê grã puasõ ê tu lê zanimô vivã ki sê mœv ê kê lê zô prôdüizir ã nabõdãs sôlõ lœr zêspɛs; il kréâ ôsi tut uazô êlê sôlõ sõ êspɛs. Diê vi kê sôlâ etê bõ)",
+    22: "(diê lê béni, ã dizã: suajê fékõ, mültipliê, ê rãplisê lê zô dê mêr; ê kê lê zuazô mültipli sür lâ têr)",
+    23: "(ẽsi, il i ü ẽ suar, ê il i ü ẽ matẽ: sê fü lêẽkiêm jur)",
+    24: "(diê di: kê lâ têr prôdüiz dê zanimô vivã sôlõ lœr êspɛs, dü bêtaj, dê rɛptil ê dê zanimô têrêstr, sôlõ lœr êspɛs. Ê sôlâ fü ẽsi)",
+    25: "(diê fi lê zanimô dâ lâ têr sôlõ lœr êspɛs, lê bêtaj sôlõ sõ êspɛs, ê tu lê rɛptil dâ lâ têr sôlõ lœr êspɛs. Diê vi kê sôlâ etê bõ)",
+    26: "(püi diê di: fêzõ lom â notr imaj, sôlõ notr rêsãblãs, ê kil domin sür lê puasõ dâ lâ mêr, sür lê zuazô dü siêl, sür lê bêtaj, sür tut lâ têr, ê sür tu lê rɛptil ki rãp sür lâ têr)",
+    27: "(diê kréâ lom â sõ imaj, il lê kréâ â limaj dâ diê, il kréâ lom ê lâ fam)",
+    28: "(diê lê béni, ê diê lœr di: suajê fékõ, mültipliê, rãplisê lâ têr, ê lasüjêtisê; ê dominê sür lê puasõ dâ lâ mêr, sür lê zuazô dü siêl, ê sür tut animô ki sê mœ sür lâ têr)",
+    29: "(ê diê di: vuasi, jê vu don tut êrb portã dâ lâ sômãs ê ki ɛ tâ lâ sürfas dâ tut lâ têr, ê tut arbr êjã ã lüi dü früi darbr ê portã dâ lâ sômãs: sê sôrâ votr nuritür)",
+    30: "(ê â tut animô dâ lâ têr, â tut uazô dü siêl, ê â tut sê ki sê mœ sür lâ têr, êjã ã suâ ẽ sufl dâ vi, jê don tut êrb vêrt pur nuritür. Ê sôlâ fü ẽsi)",
+    31: "(diê vi tu sê kil avê fê; ê vuasi, sôlâ etê trê bõ. Ẽsi, il i ü ẽ suar, ê il i ü ẽ matẽ: sê fü lê siziêm jur)"
   };
 
   constructor(
@@ -499,7 +785,7 @@ export class WordModalComponent {
     return modal?.lang || 'pt';
   }
 
-  getAnalysis(vNum: number) {
+  getAnalysis(vNum: number, chNum: number = 1) {
     const s = String(vNum);
     return this.analysisMap[s] || {
       grammar: "Estrutura Sintática e Teológica de Gênesis 1:" + vNum,
@@ -512,6 +798,41 @@ export class WordModalComponent {
   getVerseText(verse: Verse, lang: SupportedLanguage): string {
     const trans = verse?.translations?.[lang] || verse?.translations?.['pt'];
     return trans?.fullText || '';
+  }
+
+  getJapaneseWordRomaji(rawWord: string): string {
+    if (!rawWord) return '';
+    const clean = rawWord.replace(/[.,;!?:""''「」。（）]/g, '').trim();
+    if (!clean) return '';
+
+    if (this.JA_DICT[clean]) {
+      return this.JA_DICT[clean][1];
+    }
+
+    const kanaMap: Record<string, string> = {
+      'あ':'a','い':'i','う':'u','え':'e','お':'o',
+      'か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko',
+      'さ':'sa','し':'shi','す':'su','せ':'se','そ':'so',
+      'た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to',
+      'な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no',
+      'は':'wa','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
+      'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo',
+      'や':'ya','ゆ':'yu','よ':'yo',
+      'ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro',
+      'わ':'wa','を':'wo','ん':'n',
+      'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go',
+      'ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo',
+      'だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do',
+      'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo',
+      'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po'
+    };
+
+    let rom = '';
+    for (const ch of clean) {
+      if (kanaMap[ch]) rom += kanaMap[ch];
+      else rom += ch;
+    }
+    return rom;
   }
 
   getVerseTokens(verse: Verse, lang: SupportedLanguage): WordToken[] {
@@ -529,33 +850,33 @@ export class WordModalComponent {
 
   getJapaneseSegments(rawWord: string): { text: string; furigana: string; isKanji: boolean }[] {
     if (!rawWord) return [];
-    
     const clean = rawWord.replace(/[.,;!?:""''「」。（）]/g, '').trim();
     const punct = rawWord.substring(clean.length);
 
-    const KANJI_DICT: Record<string, string> = {
-      '初': 'はじ', '神': 'かみ', '天': 'てん', '地': 'ち', '創': 'そう', '造': 'つく',
-      '形': 'かたち', '何': 'なに', '大': 'おお', '水': 'みず', '上': 'うえ', '霊': 'れい',
-      '動': 'うご', '仰': 'おお', '光': 'ひかり', '良': 'よ', '見': 'み', '分': 'わ',
-      '昼': 'ひる', '名': 'な', '夜': 'よる', '夕': 'ゆう', '朝': 'あさ', '日': 'にち',
-      '空': 'ぞら', '間': 'あいだ', '下': 'した', '一': 'いっ', '所': 'しょ', '集': 'あつ',
-      '現': 'あらわ', '陸': 'りく', '海': 'うみ', '植': 'しょく', '物': 'もの', '種': 'たね',
-      '生': 'しょう', '草': 'くさ', '実': 'み', '結': 'むす', '果': 'か', '樹': 'じゅ',
-      '類': 'るい', '木': 'き', '年': 'とし', '照': 'てら', '二': 'ふた', '司': 'つかさ',
-      '小': 'ちい', '星': 'ほし', '置': 'お', '群': 'むれ', '鳥': 'とり', '飛': 'と',
-      '獣': 'けもの', '翼': 'つばさ', '祝': 'しゅく', '福': 'ふく', '満': 'み', '家': 'か',
-      '畜': 'ちく', '従': 'したが', '人': 'ひと', '男': 'おとこ', '女': 'おんな', '身': 'じしん',
-      '治': 'おさ', '与': 'あた', '食': 'しょく', '緑': 'みどり', '全': 'ぜん', '非': 'ひ',
-      '常': 'じょう', '私': 'わたし', '言': 'い', '面': 'おもて'
-    };
+    if (this.JA_DICT[clean]) {
+      const fullReading = this.JA_DICT[clean][0];
+      const match = clean.match(/^([\u4e00-\u9faf]+)([\u3040-\u309f]*)$/);
+      if (match) {
+        const kanjiPart = match[1];
+        const suffix = match[2];
+        if (suffix && fullReading.endsWith(suffix)) {
+          const kanjiReading = fullReading.substring(0, fullReading.length - suffix.length);
+          return [
+            { text: kanjiPart, furigana: kanjiReading, isKanji: true },
+            { text: suffix + punct, furigana: '', isKanji: false }
+          ];
+        } else if (!suffix) {
+          return [{ text: kanjiPart + punct, furigana: fullReading, isKanji: true }];
+        }
+      }
+    }
 
     const segments: { text: string; furigana: string; isKanji: boolean }[] = [];
     let i = 0;
     while (i < clean.length) {
       const ch = clean[i];
-      if (/[一-龯]/.test(ch)) {
-        const f = KANJI_DICT[ch] || '';
-        segments.push({ text: ch, furigana: f, isKanji: true });
+      if (/[\u4e00-\u9faf]/.test(ch)) {
+        segments.push({ text: ch, furigana: '', isKanji: true });
       } else {
         if (segments.length > 0 && !segments[segments.length - 1].isKanji) {
           segments[segments.length - 1].text += ch;
@@ -565,206 +886,142 @@ export class WordModalComponent {
       }
       i++;
     }
-
     if (punct && segments.length > 0) {
       segments[segments.length - 1].text += punct;
     }
-
     return segments;
   }
 
-  getJapaneseWordRomaji(rawWord: string): string {
-    if (!rawWord) return '';
-    const clean = rawWord.replace(/[.,;!?:""''「」。（）]/g, '').trim();
-    if (!clean) return '';
+  getVersePhonetic(verse: Verse, lang: SupportedLanguage): string {
+    if (!verse) return '';
+    const chNum = verse.chapter || 1;
+    const vNum = verse.verseNumber || 1;
 
-    const DICT: Record<string, string> = {
-      '初めに': 'Hajime ni',
-      '神は': 'Kami wa',
-      '神の': 'Kami no',
-      '神が': 'Kami ga',
-      '神を': 'Kami wo',
-      '神に': 'Kami ni',
-      '神と': 'Kami to',
-      '神': 'Kami',
-      '言われた。': 'Iwareta.',
-      '言われた': 'Iwareta',
-      '私は、': 'Watashi wa,',
-      '私は': 'Watashi wa',
-      '私': 'Watashi',
-      '天と': 'Ten to',
-      '天の': 'Ten no',
-      '天に': 'Ten ni',
-      '天': 'Ten',
-      '地を': 'Chi wo',
-      '地は': 'Chi wa',
-      '地に': 'Chi ni',
-      '地の': 'Chi no',
-      '地': 'Chi',
-      '全地の': 'Zenchi no',
-      '全地': 'Zenchi',
-      '創造した': 'Sōzō shita',
-      '創造された': 'Sōzō sareta',
-      '創造し': 'Sōzō shi',
-      '創造': 'Sōzō',
-      '形がなく': 'Katachi ga naku',
-      '形が': 'Katachi ga',
-      '形': 'Katachi',
-      '何もなかった': 'Nani mo nakatta',
-      '何も': 'Nani mo',
-      '大水の': 'Ōmizu no',
-      '大水': 'Ōmizu',
-      '上を': 'ue wo',
-      '上に': 'ue ni',
-      '上': 'ue',
-      '霊가': 'rei ga',
-      '霊が': 'rei ga',
-      '霊': 'rei',
-      '水の': 'mizu no',
-      '水は': 'mizu wa',
-      '水に': 'mizu ni',
-      '水と': 'mizu to',
-      '水': 'mizu',
-      '動いていた': 'ugokite ita',
-      '仰せられた': 'ōserareta',
-      '光があれ': 'hikari ga are',
-      '光があった': 'hikari ga atta',
-      '光を': 'hikari wo',
-      '光と': 'hikari to',
-      '光る': 'hikaru',
-      '光': 'hikari',
-      '良しと': 'yoshi to',
-      '見られた': 'mirareta',
-      '分けられた': 'wakerareta',
-      '分けよ': 'wakeyo',
-      '分けさせられた': 'wakesaserareta',
-      '分ける': 'wakeru',
-      '昼と': 'hiru to',
-      '昼を': 'hiru wo',
-      '昼': 'hiru',
-      '名づけられた': 'nadukerareta',
-      '名づけ': 'naduke',
-      '夜と': 'yoru to',
-      '夜を': 'yoru wo',
-      '夜': 'yoru',
-      '夕があり': 'yū ga ari',
-      '夕': 'yū',
-      '朝があった': 'asa ga atta',
-      '朝': 'asa',
-      '第一日': 'Dai-ichi nichi',
-      '第二日': 'Dai-ni nichi',
-      '第三日': 'Dai-san nichi',
-      '第四日': 'Dai-yon nichi',
-      '第五日': 'Dai-go nichi',
-      '第六日': 'Dai-roku nichi',
-      '大空が': 'ōzora ga',
-      '大空を': 'ōzora wo',
-      '大空に': 'ōzora ni',
-      '大空の': 'ōzora no',
-      '大空': 'ōzora',
-      '間をつくり': 'aida wo tsukuri',
-      '間を': 'aida wo',
-      '下': 'shita',
-      '一所に': 'issho ni',
-      '集まり': 'atsumari',
-      '集まった': 'atsumatta',
-      '現れよ': 'arawareyo',
-      '陸と': 'riku to',
-      '所を': 'tokoro wo',
-      '海と': 'umi to',
-      '海の': 'umi no',
-      '海に': 'umi ni',
-      '海': 'umi',
-      '植物を': 'shokubutsu wo',
-      '植物': 'shokubutsu',
-      '種を': 'tane wo',
-      '種のある': 'tane no aru',
-      '種': 'tane',
-      '生じる': 'shōjiru',
-      '草': 'kusa',
-      '実を結ぶ': 'mi wo musubu',
-      '実を': 'mi wo',
-      '果樹を': 'kaju wo',
-      '果樹': 'kaju',
-      '種類に': 'shurui ni',
-      '生ぜよ': 'shōzeyo',
-      '生じさせた': 'shōjisaseta',
-      '木を': 'ki wo',
-      '木': 'ki',
-      '物があって': 'mono ga atte',
-      '物となり': 'mono tonari',
-      '物を': 'mono wo',
-      '物には': 'mono ni wa',
-      '物': 'mono',
-      '季節': 'kisetsu',
-      '年の': 'toshi no',
-      '日': 'hi',
-      '照らせ': 'terase',
-      '照らさせ': 'terasase',
-      '二つの': 'futatsu no',
-      '大きな': 'ōkina',
-      '造られた': 'tsukurareta',
-      '造ろう': 'tsukurō',
-      '司らせ': 'tsukasadorase',
-      '司らせられた': 'tsukasadorasereata',
-      '小さい': 'chiisai',
-      'ほうの': 'hō no',
-      '星を': 'hoshi wo',
-      '星': 'hoshi',
-      '置き': 'oki',
-      '生き物の': 'ikimono no',
-      '生き物を': 'ikimono wo',
-      '生き物': 'ikimono',
-      '群れを': 'mure wo',
-      '群がり': 'muragari',
-      '群がる': 'muragaru',
-      '鳥は': 'tori wa',
-      '鳥': 'tori',
-      '飛べ': 'tobe',
-      '獣と': 'kemono to',
-      '獣を': 'kemono wo',
-      '獣': 'kemono',
-      '動く': 'ugoku',
-      '翼のある': 'tsubasa no aru',
-      '祝福して': 'shukufuku shite',
-      '祝福された': 'shukufuku sareta',
-      '生めよ': 'umeyo',
-      '増えよ': 'fueyo',
-      '満ちよ': 'michiyo',
-      '家畜や': 'kachiku ya',
-      '家畜を': 'kachiku wo',
-      '家畜': 'kachiku',
-      '従えよ': 'shitagaeyo',
-      '人': 'hito',
-      '男と女': 'otoko to onna',
-      'ご自身': 'go-jishin',
-      '全体': 'zentai',
-      '治めさせよう': 'osamesaseyō',
-      '治めよ': 'osameyo',
-      '与える': 'ataeru',
-      '食物': 'shokumotsu',
-      '緑の': 'midori no',
-      '非常に': 'hijō ni',
-      '良かった': 'yokatta',
-      ' newspaper ': '',
-      'すべて': 'subete',
-      'やみが': 'yami ga',
-      'やみ': 'yami',
-      'すると': 'suruto',
-      'それらは': 'sorera wa',
-      'そのようになった': 'sono yō ni natta'
-    };
+    if (chNum === 1) {
+      if (lang === 'en') return this.enIpaMap[vNum] || this.generateEnPhonetic(this.getVerseText(verse, 'en'));
+      if (lang === 'fr') return this.frIpaMap[vNum] || this.generateFrPhonetic(this.getVerseText(verse, 'fr'));
+    } else if (chNum === 2) {
+      if (GEN2_TEXTS && (GEN2_TEXTS as any)[vNum]) {
+        const item = (GEN2_TEXTS as any)[vNum];
+        if (lang === 'en' && item.en_phon) return item.en_phon;
+        if (lang === 'fr' && item.fr_phon) return item.fr_phon;
+      }
+    } else if (chNum === 3) {
+      if (GEN3_TEXTS && (GEN3_TEXTS as any)[vNum]) {
+        const item = (GEN3_TEXTS as any)[vNum];
+        if (lang === 'en' && item.en_phon) return item.en_phon;
+        if (lang === 'fr' && item.fr_phon) return item.fr_phon;
+      }
+    }
 
-    if (DICT[clean]) return DICT[clean];
-    return clean;
+    if (lang === 'en') return this.generateEnPhonetic(this.getVerseText(verse, 'en'));
+    if (lang === 'fr') return this.generateFrPhonetic(this.getVerseText(verse, 'fr'));
+    return '';
   }
 
-  getVersePhonetic(verse: Verse, lang: SupportedLanguage): string {
-    if (lang === 'pt') return '';
-    const vNum = verse?.verseNumber || 1;
-    if (lang === 'en') return this.enIpaMap[vNum] || '[ɪn ðə bɪˈɡɪn.ɪŋ ɡɒd kɹiːˈeɪ.tɪd ðə ˈhɛv.ənz ænd ði ɜːθ]';
-    if (lang === 'fr') return this.frIpaMap[vNum] || '[o kɔ.mɑ̃s.mɑ̃, djø kʁe.a le sjø e la tɛʁ]';
-    return '';
+generateEnPhonetic(text: string): string {
+    if (!text) return '';
+    const wordMap: Record<string, string> = {
+      'in': 'in', 'the': 'dâ', 'beginning': 'biguining', 'god': 'gód', 'created': 'criêitid',
+      'heavens': 'hévêns', 'and': 'endi', 'earth': 'êrth', 'now': 'náu', 'was': 'uós',
+      'formless': 'fórmles', 'empty': 'émpiti', 'darkness': 'dárknes', 'over': 'ôver',
+      'surface': 'sêrfas', 'of': 'óv', 'deep': 'díp', 'spirit': 'spírit', 'hovering': 'hávêring',
+      'waters': 'uótêrz', 'said': 'séd', 'let': 'lét', 'there': 'dèr', 'be': 'bí',
+      'light': 'láit', 'saw': 'só', 'that': 'dæt', 'good': 'gúd', 'separated': 'séparêitid',
+      'from': 'fróm', 'called': 'kóld', 'day': 'dêi', 'he': 'hí', 'night': 'náit',
+      'evening': 'ívning', 'morning': 'mórning', 'first': 'fêrst', 'second': 'sékond',
+      'third': 'thêrd', 'fourth': 'fórth', 'fifth': 'fífth', 'sixth': 'síksth',
+      'seventh': 'séventh', 'thus': 'dás', 'were': 'uêr', 'completed': 'komplítid',
+      'all': 'ól', 'their': 'dèr', 'vast': 'vást', 'array': 'arêi', 'by': 'bái',
+      'finished': 'fínisht', 'work': 'uêrk', 'had': 'hæd', 'been': 'bín', 'doing': 'dúing',
+      'so': 'sô', 'on': 'ón', 'rested': 'réstid', 'his': 'híz', 'blessed': 'blésid',
+      'made': 'mêid', 'it': 'it', 'holy': 'hôli', 'because': 'bikóz', 'creating': 'criêiting',
+      'done': 'dán', 'this': 'dís', 'is': 'iz', 'account': 'akáunt', 'when': 'uên',
+      'they': 'dhêi', 'lord': 'lórd', 'no': 'nô', 'shrub': 'shráb', 'yet': 'yét',
+      'appeared': 'apíerd', 'plant': 'plænt', 'sprung': 'spráng', 'up': 'áp', 'for': 'fór',
+      'not': 'nót', 'sent': 'sént', 'rain': 'rêin', 'but': 'bát', 'streams': 'stríms',
+      'came': 'kêim', 'watered': 'uótêrd', 'whole': 'hôul', 'ground': 'gráund',
+      'formed': 'fórmd', 'man': 'mæn', 'dust': 'dást', 'breathed': 'bríthd',
+      'into': 'íntu', 'nostrils': 'nóstrils', 'breath': 'bréth', 'life': 'láif',
+      'became': 'bikêim', 'living': 'líving', 'being': 'bíing', 'planted': 'plæntid',
+      'garden': 'gárdên', 'east': 'íst', 'eden': 'êden', 'put': 'pút', 'trees': 'trís',
+      'grow': 'grôu', 'out': 'áut', 'pleasing': 'plízing', 'eye': 'ái', 'food': 'fúd',
+      'middle': 'mídle', 'tree': 'trí', 'knowledge': 'nóledj', 'evil': 'ívil',
+      'river': 'rívêr', 'flowed': 'flôud', 'four': 'fór', 'headwaters': 'héduótêrz',
+      'gold': 'gôuld', 'aromatic': 'arômætik', 'resin': 'rézin', 'onyx': 'óniks',
+      'name': 'nêim', 'took': 'túk', 'take': 'têik', 'care': 'kèr', 'commanded': 'komændid',
+      'you': 'yú', 'are': 'ár', 'free': 'frí', 'eat': 'ít', 'any': 'éni', 'must': 'mást',
+      'die': 'dái', 'alone': 'alôun', 'make': 'mêik', 'helper': 'hélpêr', 'suitable': 'sútabl',
+      'brought': 'brót', 'see': 'sí', 'whatever': 'uatêvêr', 'birds': 'bêrds',
+      'wild': 'uáiold', 'animals': 'ǽnimals', 'beasts': 'bísts', 'cattle': 'kætl',
+      'flesh': 'flésh', 'bone': 'bôun', 'woman': 'uúman', 'wife': 'uáif', 'father': 'fádhêr',
+      'mother': 'mádhêr', 'united': 'iunáitid', 'one': 'uán', 'naked': 'nêikid',
+      'felt': 'félt', 'shame': 'shêim', 'serpent': 'sêrpênt', 'crafty': 'cræfti',
+      'really': 'ríali', 'touch': 'tátch', 'eyes': 'áis', 'opened': 'ôpênd',
+      'like': 'láik', 'knowing': 'nôuing', 'gaining': 'gêining', 'wisdom': 'uísdom',
+      'husband': 'hászband', 'realized': 'ríalaizd', 'sewed': 'sôud', 'fig': 'fig',
+      'leaves': 'lívz', 'together': 'tugédhêr', 'coverings': 'kávêrings', 'themselves': 'dhêmselvz',
+      'heard': 'hêrd', 'sound': 'sáund', 'walking': 'uóking', 'cool': 'kúl',
+      'hid': 'híd', 'among': 'amáng', 'afraid': 'afrêid', 'who': 'hú', 'told': 'tôuld',
+      'gave': 'gêiv', 'ate': 'êit'
+    };
+    const words = text.replace(/[^a-zA-Z'\s]/g, ' ').split(/\s+/);
+    const res: string[] = [];
+    for (const w of words) {
+      if (!w) continue;
+      const lower = w.toLowerCase();
+      if (wordMap[lower]) {
+        res.push(wordMap[lower]);
+      } else {
+        res.push(lower);
+      }
+    }
+    return '(' + res.join(' ') + ')';
+  }
+
+  generateFrPhonetic(text: string): string {
+    if (!text) return '';
+    const frWordMap: Record<string, string> = {
+      'ainsi': 'ẽsi', 'furent': 'füʁt', 'achevés': 'ashvê', 'les': 'lê', 'cieux': 'siê',
+      'et': 'ê', 'la': 'lâ', 'terre': 'têr', 'toute': 'tut', 'leur': 'lœʁ', 'armée': 'aʁmê',
+      'dieu': 'diê', 'acheva': 'ashvâ', 'au': 'ô', 'septième': 'sêtjɛm', 'jour': 'jur',
+      'son': 'sõ', 'œuvre': 'nœvʁâ', 'qu': 'k', 'il': 'il', 'avait': 'avê', 'faite': 'fɛt',
+      'se': 'sê', 'reposa': 'rêpôzâ', 'de': 'dâ', 'créée': 'kʁeê', 'bénit': 'bêni',
+      'le': 'lê', 'sanctifia': 'sãktifiâ', 'parce': 'paʁskê', 'ce': 'sê',
+      'voici': 'vuasi', 'origines': 'ôʁiʒin', 'des': 'dê', 'quand': 'kã',
+      'ils': 'ils', 'créés': 'kʁeê', 'lorsque': 'lɔʁskê', 'léternel': 'lêtɛʁnɛl', 'fit': 'fi',
+      'aucun': 'okẽ', 'arbuste': 'aʁbyst', 'champs': 'shã', 'nétait': 'nêtê', 'encore': 'ãkɔʁ',
+      'sur': 'sür', 'aucune': 'okyn', 'herbe': 'ɛʁb', 'ne': 'nê', 'germait': 'ʒɛʁmê',
+      'car': 'kaʁ', 'navait': 'navê', 'pas': 'pâ', 'fait': 'fê', 'pleuvoir': 'plœvuaʁ',
+      'mais': 'mê', 'une': 'ün', 'vapeur': 'vapœʁ', 'séleva': 'sêlvâ', 'arrosa': 'aʁôzâ',
+      'surface': 'süʁfas', 'du': 'dü', 'sol': 'sɔl', 'forma': 'fɔʁmâ', 'lhomme': 'lɔm',
+      'poussière': 'pusjɛʁ', 'souffla': 'suflâ', 'dans': 'dã', 'ses': 'sê', 'narines': 'naʁin',
+      'un': 'ẽ', 'souffle': 'sufl', 'vie': 'vi', 'devint': 'dêvẽ', 'être': 'ɛtʁ',
+      'vivant': 'vivã', 'planta': 'plãtâ', 'jardin': 'jaʁdẽ', 'en': 'ã', 'éden': 'êdɛn',
+      'côté': 'kotê', 'lorient': 'lôʁjã', 'y': 'i', 'mit': 'mi', 'pousser': 'pusê',
+      'espèce': 'ɛspɛs', 'agréables': 'agʁeabl', 'vue': 'vy', 'bons': 'bõ', 'manger': 'mãjê',
+      'larbre': 'laʁbʁ', 'milieu': 'mi.li.ø', 'connaissance': 'kɔnɛsãs', 'bien': 'bjɛ̃',
+      'mal': 'mal', 'fleuve': 'flœv', 'sortait': 'sɔʁtê', 'pour': 'puʁ', 'arroser': 'aʁôzê',
+      'là': 'lâ', 'divisait': 'divizê', 'quatre': 'katʁ', 'bras': 'bʁâ', 'nom': 'nõ',
+      'premier': 'pʁômje', 'pischon': 'pishõ', 'qui': 'ki', 'entoure': 'ãtuʁ',
+      'tout': 'tu', 'pays': 'pêi', 'havila': 'avila', 'où': 'u', 'trouve': 'tʁuv',
+      'lor': 'lɔʁ', 'or': 'ɔʁ', 'bdellium': 'bdêljɔm', 'pierre': 'pjɛʁ', 'donyx': 'dɔniks',
+      'second': 'sêgõ', 'gihon': 'giõ', 'éthiopie': 'etjôpi', 'troisième': 'tʁuazjɛm',
+      'hiddékel': 'idêkɛl', 'coule': 'kul', 'à': 'â', 'serpent': 'sèrpã', 'rusé': 'rüzê',
+      'femme': 'fam', 'meurez': 'mœʁe', 'point': 'puẽ'
+    };
+    const words = text.replace(/[^a-zA-ZàâäéèêëîïôöùûüçÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ'\s]/g, ' ').split(/\s+/);
+    const res: string[] = [];
+    for (const w of words) {
+      if (!w) continue;
+      const lower = w.toLowerCase().replace(/'/g, '');
+      if (frWordMap[lower]) {
+        res.push(frWordMap[lower]);
+      } else {
+        res.push(lower);
+      }
+    }
+    return '(' + res.join(' ') + ')';
   }
 
   closeModal(): void {

@@ -232,9 +232,359 @@ export const DICTIONARY_JA: Record<string, any> = {};
 
 export const PASSAGES: Passage[] = [
   {
+    id: 'gen-1',
+    reference: 'Gênesis 1:1–31',
+    title: 'A Criação do Mundo',
+    description: 'Narrativa completa dos seis dias da criação do universo, da terra, da vida e da humanidade.',
+    totalVerses: 31
+  },
+  {
+    id: 'gen-2',
+    reference: 'Gênesis 2:1–25',
+    title: 'O Jardim do Éden e a Humanidade',
+    description: 'A criação do homem e da mulher, o Jardim do Éden e a instituição do casamento.',
+    totalVerses: 25
+  },
+  {
+    id: 'gen-3',
+    reference: 'Gênesis 3:1–24',
+    title: 'A Queda da Humanidade',
+    description: 'A tentação pela serpente, a desobediência do homem, a promessa de redenção e a expulsão do Éden.',
+    totalVerses: 24
+  },
+  {
+    id: 'gen-4',
+    reference: 'Gênesis 4:1–26',
+    title: 'Caim e Abel',
+    description: 'O primeiro homicídio, a linhagem de Caim e o nascimento de Sete.',
+    totalVerses: 26
+  },
+  {
+    id: 'gen-5',
+    reference: 'Gênesis 5:1–32',
+    title: 'Genealogia de Adão a Noé',
+    description: 'A linhagem dos patriarcas pré-diluvianos de Adão até Noé e seus filhos.',
+    totalVerses: 32
+  },
+  {
+    id: 'gen-6',
+    reference: 'Gênesis 6:1–22',
+    title: 'A Corrupção da Terra e a Arca',
+    description: 'A maldade humana cresce sobre a terra, a ordem divina para construir a arca e a salvação de Noé.',
+    totalVerses: 22
+  },
+  {
+    id: 'gen-7',
+    reference: 'Gênesis 7:1–24',
+    title: 'O Dilúvio Sobre a Terra',
+    description: 'A entrada dos animais na arca, as fontes do grande abismo se rompem e a terra é coberta pelas águas.',
+    totalVerses: 24
+  },
+  {
+    id: 'gen-8',
+    reference: 'Gênesis 8:1–22',
+    title: 'O Fim do Dilúvio e a Promessa',
+    description: 'As águas diminuem, a pomba é solta, Noé sai da arca e oferece um sacrifício a Deus.',
+    totalVerses: 22
+  },
+  {
+    id: 'gen-9',
+    reference: 'Gênesis 9:1–29',
+    title: 'A Aliança com Noé e o Arco-Íris',
+    description: 'O pacto de Deus com a humanidade, o sinal do arco-íris e a bênção de Noé aos seus filhos.',
+    totalVerses: 29
+  },
+  {
+    id: 'gen-10',
+    reference: 'Gênesis 10:1–32',
+    title: 'A Tabela das Nações',
+    description: 'A descendência de Sem, Cão e Jafé e a formação dos povos antigos.',
+    totalVerses: 32
+  },
+  {
+    id: 'gen-11',
+    reference: 'Gênesis 11:1–32',
+    title: 'A Torre de Babel e a Linhagem de Abrão',
+    description: 'A confusão das línguas em Babel e a genealogia que leva a Abrão.',
+    totalVerses: 32
+  },
+  {
+    id: 'gen-12',
+    reference: 'Gênesis 12:1–20',
+    title: 'O Chamado e a Viagem de Abrão',
+    description: 'A promessa de Deus a Abrão, sua ida para Canaã e sua jornada ao Egito.',
+    totalVerses: 20
+  },
+  {
+    id: 'gen-13',
+    reference: 'Gênesis 13:1–18',
+    title: 'Abrão e Ló se Separam',
+    description: 'A prosperidade de Abrão e Ló, a escolha de Ló pelas campinas de Sodoma e a promessa reafirmada.',
+    totalVerses: 18
+  },
+  {
+    id: 'gen-14',
+    reference: 'Gênesis 14:1–24',
+    title: 'A Vitória de Abrão e Melquisedeque',
+    description: 'A guerra dos reis, o resgate de Ló e o encontro com o rei de Salém.',
+    totalVerses: 24
+  },
+  {
+    id: 'gen-15',
+    reference: 'Gênesis 15:1–21',
+    title: 'A Aliança de Deus com Abrão',
+    description: 'A visão de Abrão, a fé imputada por justiça e o pacto das metades.',
+    totalVerses: 21
+  },
+  {
+    id: 'gen-16',
+    reference: 'Gênesis 16:1–16',
+    title: 'Hagar e o Nascimento de Ismael',
+    description: 'A tentativa humana com Hagar, o encontro com o Anjo do Senhor e o nascimento de Ismael.',
+    totalVerses: 16
+  },
+  {
+    id: 'gen-17',
+    reference: 'Gênesis 17:1–27',
+    title: 'A Aliança da Circuncisão e Abraão',
+    description: 'Deus muda os nomes para Abraão e Sara, institui o sinal da circuncisão e promete Isaque.',
+    totalVerses: 27
+  },
+  {
+    id: 'gen-18',
+    reference: 'Gênesis 18:1–33',
+    title: 'Os Três Visitantes e Sodoma',
+    description: 'A hospitalidade em Manre, a promessa renovada e a intercessão de Abraão por Sodoma.',
+    totalVerses: 33
+  },
+  {
+    id: 'gen-19',
+    reference: 'Gênesis 19:1–38',
+    title: 'A Destruição de Sodoma e Gomorra',
+    description: 'Os anjos resgatam Ló, a chuva de enxofre e fogo e a origem de Moabe e Amom.',
+    totalVerses: 38
+  },
+  {
+    id: 'gen-20',
+    reference: 'Gênesis 20:1–18',
+    title: 'Abraão e Abimeleque em Gerar',
+    description: 'Abraão em Gerar, a repreensão a Abimeleque em sonho e a restauração da casa de Abimeleque.',
+    totalVerses: 18
+  },
+  {
+    id: 'gen-21',
+    reference: 'Gênesis 21:1–34',
+    title: 'O Nascimento de Isaque',
+    description: 'O cumprimento da promessa, a despedida de Hagar e Ismael e o pacto em Berseba.',
+    totalVerses: 34
+  },
+  {
+    id: 'gen-22',
+    reference: 'Gênesis 22:1–24',
+    title: 'A Prova de Abraão no Monte Moriá',
+    description: 'A suprema prova de fé, a provisão do cordeiro em lugar de Isaque e a bênção confirmada.',
+    totalVerses: 24
+  },
+  {
+    id: 'gen-23',
+    reference: 'Gênesis 23:1–20',
+    title: 'A Morte e Sepultamento de Sara',
+    description: 'A morte de Sara em Quiriate-Arba e a compra da caverna de Macpela.',
+    totalVerses: 20
+  },
+  {
+    id: 'gen-24',
+    reference: 'Gênesis 24:1–67',
+    title: 'Rebeca Escolhida para Isaque',
+    description: 'A missão do servo de Abraão em Padã-Aram, a resposta de Rebeca e o encontro com Isaque.',
+    totalVerses: 67
+  },
+  {
+    id: 'gen-25',
+    reference: 'Gênesis 25:1–34',
+    title: 'Morte de Abraão; Esaú e Jacó',
+    description: 'Os filhos de Quetura, a morte de Abraão, o nascimento dos gêmeos Esaú e Jacó e a venda da primogenitura.',
+    totalVerses: 34
+  },
+  {
+    id: 'gen-26',
+    reference: 'Gênesis 26:1–35',
+    title: 'Isaque em Gerar e a Aliança',
+    description: 'A fome na terra, a promessa renovada a Isaque, os conflitos pelos poços e a paz com Abimeleque.',
+    totalVerses: 35
+  },
+  {
+    id: 'gen-27',
+    reference: 'Gênesis 27:1–46',
+    title: 'Jacó Obtém a Bênção de Isaque',
+    description: 'A estratagema de Rebeca e Jacó para obter a bênção patriarcal e a ira de Esaú.',
+    totalVerses: 46
+  },
+  {
+    id: 'gen-28',
+    reference: 'Gênesis 28:1–22',
+    title: 'A Visão da Escada em Betel',
+    description: 'A fuga de Jacó para Padã-Aram, a visão da escada até o céu em Betel e o voto a Deus.',
+    totalVerses: 22
+  },
+  {
+    id: 'gen-29',
+    reference: 'Gênesis 29:1–35',
+    title: 'Jacó, Lia e Raquel em Padã-Aram',
+    description: 'Jacó encontra Raquel no poço, trabalha sete anos por ela, é enganado por Labão e casa com Lia e Raquel.',
+    totalVerses: 35
+  },
+  {
+    id: 'gen-30',
+    reference: 'Gênesis 30:1–43',
+    title: 'O Nascimento dos Filhos de Jacó',
+    description: 'As disputas entre Lia e Raquel, os nascimentos dos patriarcas e a prosperidade dos rebanhos de Jacó.',
+    totalVerses: 43
+  },
+  {
+    id: 'gen-31',
+    reference: 'Gênesis 31:1–55',
+    title: 'A Partida de Jacó e o Pacto com Labão',
+    description: 'Jacó foge de Labão com sua família e rebanhos, o confronto em Gileade e a aliança de paz.',
+    totalVerses: 55
+  },
+  {
+    id: 'gen-32',
+    reference: 'Gênesis 32:1–32',
+    title: 'Jacó Prepara-se e Luta em Peniel',
+    description: 'Jacó envia mensageiros a Esaú, teme o encontro e luta com Deus até a alvorada, recebendo o nome Israel.',
+    totalVerses: 32
+  },
+  {
+    id: 'gen-33',
+    reference: 'Gênesis 33:1–20',
+    title: 'O Reencontro de Jacó e Esaú',
+    description: 'O abraço reconciliador entre os irmãos e a chegada de Jacó a Siquém.',
+    totalVerses: 20
+  },
+  {
+    id: 'gen-34',
+    reference: 'Gênesis 34:1–31',
+    title: 'O Incidente em Siquém',
+    description: 'A violência contra Diná, a vingança de Simeão e Levi e a repreensão de Jacó.',
+    totalVerses: 31
+  },
+  {
+    id: 'gen-35',
+    reference: 'Gênesis 35:1–29',
+    title: 'Deus Abençoa Jacó em Betel',
+    description: 'A purificação da família de Jacó, a renovação do pacto em Betel, a morte de Raquel e o sepultamento de Isaque.',
+    totalVerses: 29
+  },
+  {
+    id: 'gen-36',
+    reference: 'Gênesis 36:1–43',
+    title: 'A Descendência e Reis de Edom',
+    description: 'As gerações de Esaú, seus chefes e os reis que governaram em Edom.',
+    totalVerses: 43
+  },
+  {
+    id: 'gen-37',
+    reference: 'Gênesis 37:1–36',
+    title: 'José e a Túnica Colorida',
+    description: 'Os sonhos de José, o ciúme dos irmãos, a venda de José aos midianitas e sua chegada ao Egito.',
+    totalVerses: 36
+  },
+  {
+    id: 'gen-38',
+    reference: 'Gênesis 38:1–30',
+    title: 'Judá e Tamar',
+    description: 'A história de Judá, a viuvez de Tamar, a gestação dos gêmeos Peres e Zerá.',
+    totalVerses: 30
+  },
+  {
+    id: 'gen-39',
+    reference: 'Gênesis 39:1–23',
+    title: 'José na Casa de Potifar',
+    description: 'A bênção do Senhor sobre José, a falsa acusação da mulher de Potifar e a prisão.',
+    totalVerses: 23
+  },
+  {
+    id: 'gen-40',
+    reference: 'Gênesis 40:1–23',
+    title: 'José Interpreta Sonhos na Prisão',
+    description: 'Os sonhos do copeiro-mor e do padeiro-mor na prisão e as interpretações exatas de José.',
+    totalVerses: 23
+  },
+  {
+    id: 'gen-41',
+    reference: 'Gênesis 41:1–57',
+    title: 'O Sonho de Faraó e a Ascensão de José',
+    description: 'Faraó tem sonhos com vacas e espigas, José interpreta os sete anos de fartura e fome e torna-se governador do Egito.',
+    totalVerses: 57
+  },
+  {
+    id: 'gen-42',
+    reference: 'Gênesis 42:1–38',
+    title: 'A Primeira Viagem dos Irmãos ao Egito',
+    description: 'A fome atinge Canaã, os irmãos de José vão comprar trigo no Egito e são testados por José.',
+    totalVerses: 38
+  },
+  {
+    id: 'gen-43',
+    reference: 'Gênesis 43:1–34',
+    title: 'A Segunda Viagem ao Egito',
+    description: 'Os irmãos retornam ao Egito levando Benjamim e são recebidos no banquete da casa de José.',
+    totalVerses: 34
+  },
+  {
+    id: 'gen-44',
+    reference: 'Gênesis 44:1–34',
+    title: 'A Prova da Taça de Prata',
+    description: 'A taça escondida na bagagem de Benjamim e o comovente discurso de intercessão de Judá.',
+    totalVerses: 34
+  },
+  {
+    id: 'gen-45',
+    reference: 'Gênesis 45:1–28',
+    title: 'José se Revela a Seus Irmãos',
+    description: 'José chora e revela sua identidade, perdoa seus irmãos e envia carros para buscar seu pai Jacó.',
+    totalVerses: 28
+  },
+  {
+    id: 'gen-46',
+    reference: 'Gênesis 46:1–34',
+    title: 'Jacó e sua Família Mudam para o Egito',
+    description: 'Deus fala a Jacó em Berseba, a lista da família de 70 pessoas e o emocionante reencontro com José em Gósen.',
+    totalVerses: 34
+  },
+  {
+    id: 'gen-47',
+    reference: 'Gênesis 47:1–31',
+    title: 'A Família em Gósen e a Fome no Egito',
+    description: 'Jacó abençoa Faraó, a administração sábia de José durante a fome e o juramento de não sepultar Jacó no Egito.',
+    totalVerses: 31
+  },
+  {
+    id: 'gen-48',
+    reference: 'Gênesis 48:1–22',
+    title: 'Jacó Abençoa Efraim e Manassés',
+    description: 'Jacó adoece, cruza as mãos para abençoar Efraim (o menor) antes de Manassés (o maior).',
+    totalVerses: 22
+  },
+  {
+    id: 'gen-49',
+    reference: 'Gênesis 49:1–33',
+    title: 'A Profecia e Bênção aos 12 Filhos',
+    description: 'As profecias finais de Jacó para cada uma das doze tribos de Israel e suas últimas instruções.',
+    totalVerses: 33
+  },
+  {
+    id: 'gen-50',
+    reference: 'Gênesis 50:1–26',
+    title: 'Sepultamento de Jacó e Morte de José',
+    description: 'O luto nacional no Egito, o sepultamento de Jacó na caverna de Macpela, o perdão aos irmãos e a morte de José.',
+    totalVerses: 26
+  },
+  {
     id: 'gen-1-1-31',
     reference: 'Gênesis 1:1–31',
-    title: 'A Criação do Mundo (Completo)',
+    title: 'A Criação do Mundo',
     description: 'Narrativa completa dos seis dias da criação do universo, da terra, da vida e da humanidade.',
     totalVerses: 31
   }
@@ -243,7 +593,7 @@ export const PASSAGES: Passage[] = [
 export const VERSES: Verse[] = [
   {
     "id": "gen-1-1",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 1,
     "translations": {
@@ -444,7 +794,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-2",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 2,
     "translations": {
@@ -930,7 +1280,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-3",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 3,
     "translations": {
@@ -1144,7 +1494,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-4",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 4,
     "translations": {
@@ -1465,7 +1815,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-5",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 5,
     "translations": {
@@ -1906,7 +2256,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-6",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 6,
     "translations": {
@@ -2250,7 +2600,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-7",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 7,
     "translations": {
@@ -2726,7 +3076,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-8",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 8,
     "translations": {
@@ -3057,7 +3407,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-9",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 9,
     "translations": {
@@ -3506,7 +3856,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-10",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 10,
     "translations": {
@@ -3902,7 +4252,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-11",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 11,
     "translations": {
@@ -4531,7 +4881,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-12",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 12,
     "translations": {
@@ -5157,7 +5507,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-13",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 13,
     "translations": {
@@ -5393,7 +5743,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-14",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 14,
     "translations": {
@@ -5997,7 +6347,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-15",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 15,
     "translations": {
@@ -6356,7 +6706,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-16",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 16,
     "translations": {
@@ -6892,7 +7242,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-17",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 17,
     "translations": {
@@ -7158,7 +7508,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-18",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 18,
     "translations": {
@@ -7584,7 +7934,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-19",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 19,
     "translations": {
@@ -7820,7 +8170,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-20",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 20,
     "translations": {
@@ -8264,7 +8614,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-21",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 21,
     "translations": {
@@ -9045,7 +9395,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-22",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 22,
     "translations": {
@@ -9494,7 +9844,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-23",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 23,
     "translations": {
@@ -9730,7 +10080,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-24",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 24,
     "translations": {
@@ -10279,7 +10629,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-25",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 25,
     "translations": {
@@ -10915,7 +11265,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-26",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 26,
     "translations": {
@@ -11739,7 +12089,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-27",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 27,
     "translations": {
@@ -12145,7 +12495,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-28",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 28,
     "translations": {
@@ -12899,7 +13249,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-29",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 29,
     "translations": {
@@ -13614,7 +13964,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-30",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 30,
     "translations": {
@@ -14368,7 +14718,7 @@ export const VERSES: Verse[] = [
   },
   {
     "id": "gen-1-31",
-    "passageId": "gen-1-1-31",
+    "passageId": "gen-1",
     "chapter": 1,
     "verseNumber": 31,
     "translations": {
@@ -14838,3 +15188,158 @@ export const VERSES: Verse[] = [
     }
   }
 ];
+
+
+export const GEN3_TEXTS: Record<number, { pt: string; en: string; ja: string; fr: string; en_phon: string; fr_phon: string }> = {
+      1: {
+        pt: "Ora, a serpente era o mais astuto de todos os animais selvagens que o Senhor Deus tinha feito. Ela perguntou à mulher: Foi isto mesmo que Deus disse: Não comam de nenhum fruto das árvores do jardim?",
+        en: "Now the serpent was more crafty than any of the wild animals the Lord God had made. He said to the woman, Did God really say, You must not eat from any tree in the garden?",
+        ja: "さて、蛇は主なる神が造られた野の生き物のうちで、最も賢かった。蛇は女に言った。「園のどの木からも食べてはならないと、場所に神が言われたのですか。」",
+        fr: "Le serpent était le plus rusé de tous les animaux des champs, que lÉternel Dieu avait faits. Il dit à la femme: Dieu a-t-il réellement dit: Vous ne mangerez pas de tous les arbres du jardin?",
+        en_phon: "(náu dâ sêrpênt uós mór cræfti dæn éni óv dâ uáiold ǽnimals dâ lórd gód hæd mêid. hí séd tu dâ uúman, did gód ríali sêi, yú mást nót ít fróm éni trí in dâ gárdên?)",
+        fr_phon: "(lê sèrpã etê lê plü rüzê dâ tu lê zanimô dê shã, kê létèrnêl diê avê fê. il di â lâ fam: diê a-t-il rêêlmã di: vu nê mãjrê pâ dâ tu lê zarbrâ dü jardẽ?)"
+      },
+      2: {
+        pt: "A mulher respondeu à serpente: Podemos comer do fruto das árvores do jardim,",
+        en: "The woman said to the serpent, We may eat fruit from the trees in the garden,",
+        ja: "女は蛇に言った。「私たちは園の木の実を食べてもよいのです。」",
+        fr: "La femme répondit au serpent: Nous mangeons du fruit des arbres du jardin.",
+        en_phon: "(dâ uúman séd tu dâ sêrpênt, uí mêi ít frút fróm dâ trís in dâ gárdên,)",
+        fr_phon: "(lâ fam rêpõdi ô sèrpã: nu mãjõ dü früi dê zarbrâ dü jardẽ.)"
+      },
+      3: {
+        pt: "mas Deus disse: Não comam do fruto da árvore que está no meio do jardim, nem toquem nele, para que não morram.",
+        en: "but God did say, You must not eat fruit from the tree that is in the middle of the garden, and you must not touch it, or you will die.",
+        ja: "「しかし、園の中央にある木の実については、『食べてはならない、触れてもならない、死ぬといけないからだ』と神はおっしゃいました。」",
+        fr: "Mais quant au fruit de larbre qui est au milieu du jardin, Dieu a dit: Vous nen mangerez point et vous ny toucherez point, de peur que vous ne meuriez.",
+        en_phon: "(bát gód did sêi, yú mást nót ít frút fróm dâ trí dæt iz in dâ mídle óv dâ gárdên, endi yú mást nót tátch it, ór yú uíl dái.)",
+        fr_phon: "(mê kã tô früi dâ larbrâ ki ɛ tô mi.li.ø dü jardẽ, diê a di: vu nã mãjrê puẽ ê vu ni tushrê puẽ, dâ pœʁ kê vu nê mœʁje)"
+      },
+      4: {
+        pt: "Disse a serpente à mulher: Certamente não morrerão!",
+        en: "You will not certainly die, the serpent said to the woman.",
+        ja: "そこで蛇は女に言った。「あなた方は決して死にません。」",
+        fr: "Alors le serpent dit à la femme: Vous ne meurez point;",
+        en_phon: "(yú uíl nót sêrtênli dái, dâ sêrpênt séd tu dâ uúman.)",
+        fr_phon: "(alɔʁ lê sèrpã di â lâ fam: vu nê mœʁe puẽ;)"
+      },
+      5: {
+        pt: "Deus sabe que, no dia em que dele comerem, seus olhos se abrirão, e vocês serão como Deus, conhecedores do bem e do mal.",
+        en: "For God knows that when you eat from it your eyes will be opened, and you will be like God, knowing good and evil.",
+        ja: "「それを食べるその日、あなたがたの目が開け、あなたがたが神のようになって善悪を知る者となることを、神は知っておられるのです。」",
+        fr: "mais Dieu sait que, le jour où vous en mangerez, vos yeux souvriront, et que vous serez comme des dieux, connaissant le bien et le mal.",
+        en_phon: "(fór gód nôus dæt uên yú ít fróm it yúr áis uíl bí ôpênd, endi yú uíl bí láik gód, nôuing gúd endi ívil.)",
+        fr_phon: "(mê diê sɛ kê, lê jur u vu zã mãjrê, vo ziœ suvʁiʁõ, ê kê vu sêʁe kɔm dê djœ, kɔnɛsã lê bjɛ̃ ê lê mal.)"
+      },
+      6: {
+        pt: "Quando a mulher viu que a árvore parecia agradável ao paladar, era atraente aos olhos e desejável para obter sabedoria, tomou do seu fruto, comeu-o e o deu também ao seu marido, que comeu.",
+        en: "When the woman saw that the fruit of the tree was good for food and pleasing to the eye, and also desirable for gaining wisdom, she took some and ate it. She also gave some to her husband, who was with her, and he ate it.",
+        ja: "そこで女がその木を見ると、それは食べるに良く、目にかない、賢くするのに好ましい木であった。女はその実を取って食べ、一緒にいた夫にも与えたので、夫も食べた。",
+        fr: "La femme vit que larbre était bon à manger et agréable à la vue, et quil était précieux pour ouvrir lintelligence; elle prit de son fruit, et en mangea; elle en donna aussi à son mari, qui était auprès delle, et il en mangea.",
+        en_phon: "(uên dâ uúman só dæt dâ frút óv dâ trí uós gúd fór fúd endi plízing tu dâ ái, endi ólsô dizáirabl fór gêining uísdom, shí túk sám endi êit it. shí ólsô gêiv sám tu hêr hászband, hú uós uith hêr, endi hí êit it.)",
+        fr_phon: "(lâ fam vi kê larbrâ etê bõ â mãjê ê agʁeabl â lâ vy, ê kil etê pʁêsjœ pur uvʁiʁ lintɛliʒãs; ɛl pʁi dâ sõ früi, ê ã mãja; ɛl ã dɔna osi a sõ maʁi, ki etê opʁɛ dɛl, ê il ã mãja.)"
+      },
+      7: {
+        pt: "Os olhos dos dois se abriram, e perceberam que estavam nus; então juntaram folhas de figueira e fizeram para si aventais.",
+        en: "Then the eyes of both of them were opened, and they realized they were naked; so they sewed fig leaves together and made coverings for themselves.",
+        ja: "こうしてふたりの目が開かれ、自分たちが裸であることを知った。そこで彼らは無花果の葉を綴り合わせて、自分たちのために腰覆いを作った。",
+        fr: "Les yeux de lun et de lautre souvrirent, ils connurent quils étaient nus, et ayant cousu des feuilles de figuier, ils sen firent des ceintures.",
+        en_phon: "(dên dâ áis óv bôuth óv dêm uêr ôpênd, endi dhêi ríalaizd dhêi uêr nêikid; sô dhêi sôud fig lívz tugédhêr endi mêid kávêrings fór dhêmselvz.)",
+        fr_phon: "(lê ziœ dâ lœ̃ ê dâ lotʁâ suvʁiʁõ, il kɔnyʁ kils etɛ ny, ê ɛjã kuzu dê fœj dâ fiɡje, il sã fiʁ dê sɛ̃tyʁ.)"
+      },
+      8: {
+        pt: "Ouvindo o homem e sua mulher o som do Senhor Deus que caminhava pelo jardim ao cair da tarde, esconderam-se da presença do Senhor Deus entre as árvores do jardim.",
+        en: "Then the man and his wife heard the sound of the Lord God as he was walking in the garden in the cool of the day, and they hid from the Lord God among the trees of the garden.",
+        ja: "夕方のそよ風が吹く頃、彼らは園を歩き回られる主なる神の声を聴いた。そこで人とその妻は、主なる神の御顔を避けて、園の木の間に身を隠した。",
+        fr: "Alors ils entendirent la voix de lÉternel Dieu, qui parcourait le jardin vers le soir, et lhomme et sa femme se cachèrent loin de la face de lÉternel Dieu, au milieu des arbres du jardin.",
+        en_phon: "(dên dâ mæn endi híz uáif hêrd dâ sáund óv dâ lórd gód æz hí uós uóking in dâ gárdên in dâ kúl óv dâ dêi, endi dhêi híd fróm dâ lórd gód amáng dâ trís óv dâ gárdên.)",
+        fr_phon: "(alɔʁ zils ãtãdiʁ lâ vua dâ letɛʁnɛl djœ, ki paʁkuʁɛ lê jaʁdẽ vɛʁ lê suaʁ, ê lɔm ê sa fam sê kasɛʁ luɛ̃ dâ lâ fas dâ letɛʁnɛl djœ, o mi.li.ø dê zaʁbʁâ dü jaʁdẽ.)"
+      },
+      9: {
+        pt: "Mas o Senhor Deus chamou o homem, perguntando: Onde está você?",
+        en: "But the Lord God called to the man, Where are you?",
+        ja: "主なる神は人に呼びかけ、「あなたはどこにいるのか」と言われた。",
+        fr: "Mais lÉternel Dieu appela lhomme, et lui dit: Où es-tu?",
+        en_phon: "(bát dâ lórd gód kóld tu dâ mæn, uèr ár yú?)",
+        fr_phon: "(mê letɛʁnɛl djø apela lɔm, ê lɥi di: u ɛ-ty?)"
+      },
+      10: {
+        pt: "Ele respondeu: Ouvi teu som no jardim, e tive medo porque estava nu; por isso me escondi.",
+        en: "He answered, I heard you in the garden, and I was afraid because I was naked; so I hid.",
+        ja: "彼は答えた。「園であなたの声を聴きました。私は裸だったので恐ろしくなり、身を隠しました。」",
+        fr: "Il répondit: Jai entendu ta voix dans le jardin, et jai eu peur, parce que je suis nu, et je me suis caché.",
+        en_phon: "(hí ǽnsêrd, ái hêrd yú in dâ gárdên, endi ái uós afrêid bikóz ái uós nêikid; sô ái híd.)",
+        fr_phon: "(il ʁepõdi: ʒɛ ãtãdy ta vua dã lê jaʁdẽ, ê ʒɛ y pœʁ, paʁskê ʒê sɥi ny, ê ʒê mê sɥi kasê.)"
+      }
+    };
+
+export const GEN2_TEXTS: Record<number, { pt: string; en: string; ja: string; fr: string; en_phon?: string; fr_phon?: string }> = {
+      1: {
+        pt: "Assim foram concluídos os céus e a terra, e todo o seu exército.",
+        en: "Thus the heavens and the earth were completed in all their vast array.",
+        ja: "こうして天と地と、その万象が完成された。",
+        fr: "Ainsi furent achevés les cieux et la terre, et toute leur armée.",
+        en_phon: "(dás dâ hévêns endi dâ êrth uêr komplítid in ól dèr vást arêi)",
+        fr_phon: "(ẽsi füʁt ashvê lê siê ê lâ têr, ê tut lœʁ aʁmê)"
+      },
+      2: {
+        pt: "No sétimo dia Deus já havia concluído a obra que realizara, e nesse dia descansou de toda a sua obra.",
+        en: "By the seventh day God had finished the work he had been doing; so on the seventh day he rested from all his work.",
+        ja: "神は第七日目に、その作業の完了を宣言し、その第七日目に、すべての作業を終えて休まれた。",
+        fr: "Dieu acheva au septième jour son œuvre, qu'il avait faite; et il se reposa au septième jour de toute son œuvre.",
+        en_phon: "(bái dâ séventh dêi gód hæd fínisht dâ uêrk hí hæd bín dúing; sô ón dâ séventh dêi hí réstid fróm ól híz uêrk)",
+        fr_phon: "(diê ashvâ ô sêtjɛm jur sõ nœvʁâ, kil avê fɛt; ê il sê rêpôzâ ô sêtjɛm jur dâ tut sõ nœvʁâ)"
+      },
+      3: {
+        pt: "Abençoou Deus o sétimo dia e o santificou, porque nele descansou de toda a obra da criação que realizara.",
+        en: "Then God blessed the seventh day and made it holy, because on it he rested from all the work of creating that he had done.",
+        ja: "神はその第七日目を祝福し、それを聖別された。その日に神が、創造のすべての作業を終えて休まれたからである。",
+        fr: "Dieu bénit le septième jour, et il le sanctifia, parce qu'en ce jour il se reposa de toute son œuvre qu'il avait créée.",
+        en_phon: "(dên gód blésid dâ séventh dêi endi mêid it hôli, bikóz ón it hí réstid fróm ól dâ uêrk óv criêiting dæt hí hæd dán)",
+        fr_phon: "(diê bêni lê sêtjɛm jur, ê il lê sãktifiâ, paʁskã sê jur il sê rêpôzâ dâ tut sõ nœvʁâ kil avê kʁeê)"
+      },
+      4: {
+        pt: "Esta é a história das origens dos céus e da terra, no tempo em que foram criados, quando o Senhor Deus fez a terra e os céus.",
+        en: "This is the account of the heavens and the earth when they were created, when the Lord God made the earth and the heavens.",
+        ja: "これが天と地の歴史である。それらが創造されたとき、主なる神が地と天を造られた。",
+        fr: "Voici les origines des cieux et de la terre, quand ils furent créés, lorsque l'Éternel Dieu fit la terre et les cieux.",
+        en_phon: "(dís iz dâ akáunt óv dâ hévêns endi dâ êrth uên dhêi uêr criêitid, uên dâ lórd gód mêid dâ êrth endi dâ hévêns)",
+        fr_phon: "(vuasi lê zôʁiʒin dê siê ê dâ lâ têr, kã zils füʁt kʁeê, lɔʁskê lêtɛʁnɛl diê fi lâ têr ê lê siê)"
+      },
+      5: {
+        pt: "Nenhuma erva do campo tinha ainda surgido na terra, e nenhuma planta do campo tinha ainda brotado, porque o Senhor Deus não tinha feito chover sobre a terra.",
+        en: "Now no shrub had yet appeared on the earth and no plant had yet sprung up, for the Lord God had not sent rain on the earth.",
+        ja: "地にはまだ一本の野の木もなく、一本の野の草も生えていなかった。主なる神が地の上に雨を降らせておられなかったからである。",
+        fr: "aucun arbuste des champs nétait encore sur la terre, et aucune herbe des champs ne germait encore: car lÉternel Dieu navait pas fait pleuvoir sur la terre."
+      },
+      6: {
+        pt: "Mas da terra subia uma neblina que regava toda a superfície do solo.",
+        en: "but streams came up from the earth and watered the whole surface of the ground.",
+        ja: "しかし、霧が地から立ち上り、地の全面を潤していた。",
+        fr: "Mais une vapeur séleva de la terre, et arrosa toute la surface du sol."
+      },
+      7: {
+        pt: "Então o Senhor Deus formou o homem do pó da terra e soprou em suas narinas o fôlego de vida, e o homem se tornou um ser vivente.",
+        en: "Then the Lord God formed a man from the dust of the ground and breathed into his nostrils the breath of life, and the man became a living being.",
+        ja: "主なる神は地のちりで人を形造り、その鼻に命の息を吹き込まれた。そこで人は生きものとなった。",
+        fr: "LÉternel Dieu forma lhomme de la poussière de la terre, il souffla dans ses narines un souffle de vie et lhomme devint un être vivant."
+      },
+      8: {
+        pt: "Ora, o Senhor Deus tinha plantado um jardim no Éden, para o lado do leste; e ali colocou o homem que formara.",
+        en: "Now the Lord God had planted a garden in the east, in Eden; and there he put the man he had formed.",
+        ja: "主なる神は東の方のエデンに園を設け、そこに造った人を置かれた。",
+        fr: "Puis lÉternel Dieu planta un jardin en Éden, du côté de lorient, et il y mit lhomme quil avait formed."
+      },
+      9: {
+        pt: "O Senhor Deus fez crescer do solo toda espécie de árvore agradável aos olhos e boa para alimento. No meio do jardim estavam a árvore da vida e a árvore do conhecimento do bem e do mal.",
+        en: "The Lord God made all kinds of trees grow out of the ground—trees that were pleasing to the eye and good for food. In the middle of the garden were the tree of life and the tree of the knowledge of good and evil.",
+        ja: "主なる神は、見るのに好ましく、食べるのに良いあらゆる木を地から生えさせ、園の中央には命の木、ならびに善悪の知識の木を生えさせられた。",
+        fr: "LÉternel Dieu fit pousser du sol des arbres de toute espèce, agréables à la vue et bons à manger, et larbre de la vie au milieu du jardin, et larbre de la connaissance du bien et du mal."
+      },
+      10: {
+        pt: "Um rio saía do Éden para regar o jardim e de lá se dividia em quatro braços.",
+        en: "A river watering the garden flowed from Eden; from there it was separated into four headwaters.",
+        ja: "川がエデンから流れ出て園を潤し、そこから分かれて四つの源流となっていた。",
+        fr: "Un fleuve sortait dÉden pour arroser le jardin, et de là il se divisait en quatre bras."
+      }
+    };
